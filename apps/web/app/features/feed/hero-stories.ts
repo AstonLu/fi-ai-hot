@@ -1,5 +1,6 @@
-// What the home page's banner shows: the best recent report of each category. A report whose event another
+// What the home page's banner shows: the best recent selected report of each category. A report whose event another
 // card holds (sameEvent) stays out, so one event does not take two places (2026-11-26: one bank's terms, twice).
+// Only selected reports: an unselected one scored below the bar (2026-12-04: a vendor's revenue, score 45, led the banner).
 import type { FeedItemSummary } from "@aihot/contracts/site";
 import { coverOf } from "./layout.ts";
 
@@ -7,11 +8,11 @@ export type HeroStory = Pick<FeedItemSummary, "id" | "title" | "summary" | "cate
 
 const MOST = 5;
 
-/** The highest scored report of each category, best first; null when fewer than two categories have one. */
+/** The highest scored selected report of each category, best first; null when fewer than two categories have one. */
 export function heroStories(items: readonly FeedItemSummary[]): HeroStory[] | null {
   const best = new Map<string, FeedItemSummary>();
   for (const item of items) {
-    if (item.sameEvent) continue;
+    if (item.sameEvent || !item.selected) continue;
     const before = item.category && best.get(item.category);
     if (item.category && (!before || (item.score ?? 0) > (before.score ?? 0))) best.set(item.category, item);
   }

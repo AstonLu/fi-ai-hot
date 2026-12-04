@@ -40,6 +40,9 @@ test("the banner holds the best report of each category, and needs two", () => {
   // A report of an event another card holds gives its category's place to the next report.
   const held = { ...of("d", "fin-reg", 90), sameEvent: { id: "b", title: "b" } };
   assert.deepEqual(heroStories([of("b", "fin-ai", 80), held, of("c", "fin-reg", 60)])?.map((s) => s.id), ["b", "c"]);
+  // An unselected report never takes a place, however high it scored.
+  const unselected = { ...of("e", "fin-reg", 95), selected: false };
+  assert.deepEqual(heroStories([of("b", "fin-ai", 80), unselected, of("c", "fin-reg", 60)])?.map((s) => s.id), ["b", "c"]);
 });
 
 test("a card is dated by its event when that came first, else by its publication, else by its collection", () => {

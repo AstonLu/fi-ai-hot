@@ -27,14 +27,16 @@ export async function loader({ request }: Route.LoaderArgs) {
   // A later page by its cursor: the foot's link for readers without JavaScript. A cursor that no longer fits starts over.
   const cursor = url.searchParams.get("cursor")?.trim().slice(0, 500) || null;
   const upstream = new Headers();
-  // The banner is drawn from everything tracked, so it has stories when few are selected; the page does without it when that fails.
-  const recent = cursor ? Promise.resolve(null) : apiGet<PoolResponse>(apiIn("/pool", locale), { signal: AbortSignal.any([request.signal, AbortSignal.timeout(2_000)]) }).then((r) => heroStories(r.items), () => null);
+  // The banner shows selected reports only: the recent pool's and this page's. The page does without it when the pool fails.
+  const recent = cursor ? Promise.resolve(null) : apiGet<PoolResponse>(apiIn("/pool", locale), { signal: AbortSignal.any([request.signal, AbortSignal.timeout(2_000)]) }).then((r) => r.items, () => []);
   const data = await loadOr404<TimelineResponse>(listPath(apiIn("/timeline", locale), { ...filterParams(filters), cursor }), { responseHeaders: upstream, signal: request.signal }).catch((error: unknown) => {
     if (cursor && (error as { init?: ResponseInit } | null)?.init?.status === 400) throw redirect(localizePath(listPath("/", filterParams(filters)), locale));
     throw error;
   });
   // A minute at most, here and on /all: new selections must not wait longer at the edge or in a browser.
-  return cachedPage(60, { data, filters, later: !!cursor, hero: await recent }, upstream);
+  const pool = await recent;
+  const hero = pool === null ? null : heroStories(uniqueById([...data.cards.map((c) => c.item), ...pool]));
+  return cachedPage(60, { data, filters, later: !!cursor, hero }, upstream);
 }
 
 export function meta({ loaderData, location }: Route.MetaArgs) {
@@ -67,4 +69,8 @@ export default function Home() {
       <Timeline initial={data} filters={data.filters} />
     </div>
   );
+}
+
+function uniqueById<T extends { id: string }>(items: T[]): T[] {
+  return [...new Map(items.map((item) => [item.id, item])).values()];
 }
