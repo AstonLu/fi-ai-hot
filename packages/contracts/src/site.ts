@@ -183,6 +183,8 @@ export interface SiteItemDetail extends ItemSummary {
   x: (Omit<XPostView, "text" | "translation" | "quoted"> & { quoted: QuotedPostView | null }) | null;
   /** Selected, but its fact's seat is held by this report: marked 同事件, without a reason of its own. */
   sameEvent?: { id: string; title: string } | null;
+  /** The day its event happened, as its card shows it (FeedItemSummary.eventDate): the page names it beside the publication time. */
+  eventDate?: string;
   readingMode: "full" | "summary-only";
   author: string | null;
   /** Whitelisted HTML of the language shown; the other one is null. */

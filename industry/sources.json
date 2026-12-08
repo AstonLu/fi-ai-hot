@@ -1186,6 +1186,7 @@
       "kind": "external",
       "config": {},
       "tier": "T2",
+      "selection_class": "social",
       "owner_entity_id": null,
       "participation_mode": "editorial",
       "interval_minutes": 1440,

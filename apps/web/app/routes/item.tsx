@@ -12,7 +12,7 @@ import { cachedPage, loadOr404, pagePathname } from "../lib/api.server";
 import { loadFollowups } from "../features/item/followups.server";
 import { pageReuse } from "../lib/page-reuse";
 import { articleLd, breadcrumbLd, pageMeta, siteUrl, titled, titleCacheSeconds } from "../lib/seo";
-import { cardSource, fullDateTime, timeAgo } from "../lib/format";
+import { cardSource, fullDateTime, monthDay, timeAgo } from "../lib/format";
 import { markRead } from "../lib/local-state";
 import { copyText } from "../lib/clipboard";
 import { SameEventBadge, SelectedBadge } from "../components/ui/Badge";
@@ -197,7 +197,7 @@ function Toast({ text }: { text: string | null }) {
 }
 
 /** Who published it and when: the source's icon and name as its card shows them, a relayed report's outlet included. */
-function SourceRow({ item, byline, at, dated, className = "" }: { item: Pick<FeedItemSummary, "source" | "channel"> & { x: Pick<NonNullable<FeedItemSummary["x"]>, "authorName" | "handle" | "avatarUrl" | "avatarSrcSet"> | null }; byline: string | null; at: string; dated: boolean; className?: string }) {
+function SourceRow({ item, byline, at, dated, eventDate, className = "" }: { item: Pick<FeedItemSummary, "source" | "channel"> & { x: Pick<NonNullable<FeedItemSummary["x"]>, "authorName" | "handle" | "avatarUrl" | "avatarSrcSet"> | null }; byline: string | null; at: string; dated: boolean; eventDate?: string; className?: string }) {
   const t = useT();
   const locale = useLocale();
   const post = item.channel === "x" ? item.x : null;
@@ -213,6 +213,7 @@ function SourceRow({ item, byline, at, dated, className = "" }: { item: Pick<Fee
         <time dateTime={at}>{fullDateTime(at)}</time>
       </span>
       <span className="empty:hidden" suppressHydrationWarning>{timeAgo(at, undefined, locale)}</span>
+      {eventDate && <span>{t("事件發生於 ", "Event on ")}<time dateTime={eventDate}>{monthDay(eventDate, undefined, locale)}</time></span>}
     </div>
   );
 }
@@ -430,7 +431,7 @@ function ItemView({ item, followups }: Loaded) {
         </div>
       </div>
         <article className="pb-6 pt-3 lg:pt-2 2xl:pt-1">
-          <SourceRow item={item} byline={byline} at={shownAt} dated={!!item.publishedAt} className={isPost ? "" : "mb-2"} />
+          <SourceRow item={item} byline={byline} at={shownAt} dated={!!item.publishedAt} eventDate={item.eventDate} className={isPost ? "" : "mb-2"} />
           {isPost ? <h1 className="sr-only">{item.title}</h1> : <h1 data-page-title="" className="text-ui-title-4 font-bold leading-[1.32] tracking-[-0.01em] text-ink lg:text-ui-display-2 lg:leading-[1.28]">{item.title}</h1>}
 
           {item.summary && (!isPost || item.summary.replace(/\s+/g, " ").trim() !== item.title) && (

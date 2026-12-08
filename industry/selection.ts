@@ -21,10 +21,14 @@ export const SELECTION = {
    * 只抬不降：分級門檻本來就更高的（媒體）不受影響。沒有類別的信源只按分級。
    *   ecosystem 生態與基礎設施：晶片與硬體、推理與雲服務、模型託管、開發框架與工具鏈、安全研究廠商、工程與開發者部落格
    *   leaderboard 評測榜單：給各家模型跑分、排名的評測機構
+   *   social 社群轉述：個人社群帳號轉述別人的報導（X 金融 AI 推送）。2026-12-08 三方評鑑都指出個人 X 帳號
+   *     轉述彭博專欄等二手消息進了輪播與日報看點；轉述稿在 T2 多落在 50–57 分，抬到 60 後只剩特別強的事件入選，
+   *     同事件有一手或媒體報導時由歸組選它當代表。
    */
   classes: {
     ecosystem: { label: "生態與基礎設施", threshold: 49 },
     leaderboard: { label: "評測榜單", threshold: 50 },
+    social: { label: "社群轉述", threshold: 60 },
   } as Record<string, { label: string; threshold: number }>,
   /**
    * 沒入選、但平均分高於這個數的資料，也用精選的寫法（內容理解：標題、摘要、推薦理由）來寫，
