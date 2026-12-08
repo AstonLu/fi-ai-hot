@@ -241,12 +241,12 @@
     },
     {
       "slug": "agent",
-      "name": "Agent 智慧體",
+      "name": "AI 代理",
       "group": "field",
       "tags": [
         "Agent"
       ],
-      "definition": "能自己拆任務、調工具、把活幹完的智慧體，涵蓋 Claude Code、Manus 等產品、框架與評測。"
+      "definition": "能自己拆任務、調工具、把事做完的 AI 代理：金融機構導入代理的案例，外部 AI 代理存取客戶帳戶與付款的責任歸屬、銀行條款與監理指引，以及相關產品、框架與評測。"
     },
     {
       "slug": "coding",
@@ -440,12 +440,12 @@
     },
     {
       "slug": "opinions",
-      "name": "大佬觀點",
+      "name": "觀點與訪談",
       "group": "genre",
       "tags": [
         "大佬觀點"
       ],
-      "definition": "行業關鍵人物的思考與交鋒：創始人訪談、研究者論戰與一線投資人判斷。"
+      "definition": "金融機構與監理機關主管、業界人士對 AI 的判斷與訪談：策略方向、風險看法與對業界的提醒。"
     },
     {
       "slug": "trends",

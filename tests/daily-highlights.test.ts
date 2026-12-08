@@ -8,10 +8,12 @@
 //   page, v1 and the Agent answer; a withdrawn one keeps its link; its own page does not name the daily that
 //   lists it;
 // - an issue with three highlights of its own, or a quiet day, is given reports it did not carry;
+// - an issue of two or more entries prints a brief (今日判讀) naming anything its entries do not, or none when the
+//   writer fails, or its brief changes which entries it carries;
 // - what the highlights showed keeps a later selection (one confirmed after the cutoff, an official post on the
 //   same news) out of the next issue's body, or comes back in the highlights of the week's next issues, also
 //   after its event was merged into another.
-import { editionAt, tag } from "./setup.ts";
+import { editionAt, pointModels, stub, tag } from "./setup.ts";
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -186,4 +188,31 @@ test("the highlights never keep a selection out of the next issue, and never sho
   const c = await content(next);
   assert.ok(c.sections.flatMap((s) => s.items).some((i) => i.itemId === official), "shown only as a highlight the day before");
   assert.deepEqual(c.picks?.map((p) => p.itemId), [fresh], "an event the week's highlights showed is not shown again");
+});
+
+test("an issue of two or more entries opens with its three-line brief, kept only when every line is grounded", async () => {
+  let brief = { change: "央行與銀行同日公布兩項新做法。", meaning: "國內銀行可對照自身流程檢視。", action: "請法遵與資訊單位本週盤點相關流程。" };
+  const server = await stub(() => ({ choices: [{ message: { content: JSON.stringify(brief) } }] }));
+  pointModels(server.url, ["deepseek-flash"]);
+  try {
+    const day = "2021-06-08";
+    await fact([await report("央行公布新做法", hoursBefore(day, 5), 90, true)]);
+    await fact([await report("銀行上線新系統", hoursBefore(day, 4), 88, true)]);
+    await composeDaily(day);
+    const c = await content(day) as Content & { overview?: string };
+    assert.equal(c.overview, [brief.change, brief.meaning, brief.action].join("\n"));
+    assert.equal((await loadReport("daily", day))?.overview, c.overview, "the page reads the brief as the issue's overview");
+
+    // A line naming a company the entries never name: the issue goes out with no brief, its entries unchanged.
+    brief = { ...brief, meaning: "可參考 Zelloq 的做法。" };
+    const next = "2021-06-09";
+    await fact([await report("另一家銀行試點", hoursBefore(next, 5), 90, true)]);
+    await fact([await report("監理機關徵詢意見", hoursBefore(next, 4), 88, true)]);
+    await composeDaily(next);
+    const d = await content(next) as Content & { overview?: string };
+    assert.equal(d.overview, undefined);
+    assert.equal(carried(d).length >= 2, true);
+  } finally {
+    await server.close();
+  }
 });

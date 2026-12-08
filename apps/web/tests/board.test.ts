@@ -52,6 +52,6 @@ test("a card is dated by its event when that came first, else by its publication
   assert.equal(at({ publishedAt: "2026-11-26T00:21:57Z", discoveredAt: collected }), "08:21");
   assert.equal(at({ publishedAt: "2026-11-24T13:35:08Z", discoveredAt: collected }), "11月24日");
   assert.equal(at({ publishedAt: null, discoveredAt: collected }), "13:17");
-  assert.equal(at({ publishedAt: "2026-11-20T21:05:45Z", discoveredAt: collected, eventDate: "2026-11-04" }), "11月4日");
+  assert.equal(at({ publishedAt: "2026-11-20T21:05:45Z", discoveredAt: collected, eventDate: "2026-11-04" }), "事件 11月4日");
   assert.equal(cardTime({ publishedAt: "2026-11-20T21:05:45Z", discoveredAt: collected, eventDate: "2026-11-04" }, now).dateTime, "2026-11-04");
 });

@@ -15,7 +15,7 @@ import { ENGLISH } from "@aihot/contracts/english";
 import { withSubject } from "@aihot/site";
 import { fakeApi, FIXTURE_AT, itemDetail, startWebServer, type WebServer } from "../apps/web/tests/web-server.ts";
 
-const agent = { slug: "agent", name: "Agent 智慧體" };
+const agent = { slug: "agent", name: "AI 代理" };
 const items: SiteItemDetail[] = [
   itemDetail({ id: "links-lead", title: "日報頭條", topics: [agent], daily: { key: "2026-11-07", lead: true } }),
   itemDetail({ id: "links-entry", title: "日報裡的一條", daily: { key: "2026-11-07", lead: false } }),
@@ -85,7 +85,7 @@ test("an article a daily carries links to that issue, first among its chips", as
 test("a tag that is a topic's own leads to the topic page, and not beside that topic's chip", async () => {
   const $ = await page("/items/links-tags");
   const hrefs = (text: string) => $("a").filter((_, el) => $(el).text() === text).toArray().map((el) => $(el).attr("href"));
-  assert.deepEqual(hrefs("Agent 智慧體"), ["/topics/agent"]);
+  assert.deepEqual(hrefs("AI 代理"), ["/topics/agent"]);
   assert.deepEqual(hrefs("#Agent"), []);
   assert.deepEqual(hrefs("#OpenAI"), ["/topics/openai"]);
   assert.deepEqual(hrefs("#框架"), [`/all?tag=${encodeURIComponent("框架")}`]);

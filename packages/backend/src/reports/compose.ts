@@ -1,8 +1,8 @@
 // Daily, weekly and monthly reports. Windows are Beijing calendar based and written into the report;
 // missed schedule points are caught up; regeneration creates a revision. What every issue carries is
-// decided by rule: a daily from edition.ts without a model; a weekly or monthly is compiled from its
-// dailies and a model only writes its overview and introductions, from the brief in the industry pack
-// (industry/prompts/report-period*.md).
+// decided by rule: a daily from edition.ts, where a model only writes its three-line brief (今日判讀,
+// industry/prompts/report-daily-brief.md); a weekly or monthly is compiled from its dailies and a model only
+// writes its overview and introductions, from the brief in the industry pack (industry/prompts/report-period*.md).
 import { z } from "zod";
 import { EDITION_TIMES, REPORTS, SITE } from "@aihot/site";
 import { PLAIN_TERMS, RELEASE } from "@aihot/industry/taxonomy";
@@ -18,7 +18,7 @@ import { shutdownSignal } from "../jobs/queue.ts";
 import { emit } from "../modules.ts";
 import { arrangeDaily, candidates, dailyEdition, dailyPicks, periodEntries, sectionKeyOf, SECTIONS, type Candidate, type EditionEntry } from "./edition.ts";
 
-export const REPORT_VERSION = promptVersion("report-period", "report-period-sections", "report-period-no-sections");
+export const REPORT_VERSION = promptVersion("report-period", "report-period-sections", "report-period-no-sections", "report-daily-brief");
 
 /**
  * The masthead's figures, counted in events: sources over every report its entries cite; releases
@@ -108,8 +108,10 @@ export async function composeDaily(date: string, reason?: string): Promise<{ key
   const [lead, ...rest] = issue.main;
   const highlights = rest.slice(0, DAILY_HIGHLIGHTS).map((e) => e.entry.itemId);
   const picks = lead ? await dailyPicks(date, start, end, [...issue.main, ...issue.flashes], DAILY_HIGHLIGHTS - highlights.length) : [];
+  const brief = lead ? await dailyBrief(date, issue.main.map((e) => e.entry)) : { text: null, receiptId: null };
   const content = {
     date,
+    ...(brief.text ? { overview: brief.text } : {}),
     lead: lead
       ? { title: lead.entry.title, leadParagraph: lead.entry.summary }
       : { title: REPORTS.quiet.title, leadParagraph: REPORTS.quiet.paragraph.replace("{start}", windowPoint(start)).replace("{end}", windowPoint(end)) },
@@ -125,8 +127,51 @@ export async function composeDaily(date: string, reason?: string): Promise<{ key
     windowEnd: end.toISOString(),
     generator: { version: REPORT_VERSION, ...edition.stats, ...issue.stats },
   };
-  await saveReport("daily", date, start, end, content, reason, []);
+  await saveReport("daily", date, start, end, content, reason, brief.receiptId !== null ? [brief.receiptId] : []);
   return { key: date, entries: issue.main.length };
+}
+
+/** The longest line of a daily's brief (今日判讀) kept; the prompt asks for 60, 60 and 50 characters. */
+const BRIEF_CHARS = { change: 80, meaning: 80, action: 70 } as const;
+
+export const BriefSchema = z.object({
+  change: z.string().max(400).catch(""),
+  meaning: z.string().max(400).catch(""),
+  action: z.string().max(400).catch(""),
+});
+
+/** The writer's brief for a daily's three lines: its entries as chosen and ordered by rule. */
+export function dailyBriefPrompt(date: string, entries: Array<Pick<EditionEntry["entry"], "title" | "summary">>) {
+  return {
+    system: promptText("report-daily-brief"),
+    user: `日期：${date}\n${entries.map((e, i) => `${i + 1}. ${e.title}｜${e.summary.slice(0, 160)}`).join("\n")}`,
+  };
+}
+
+/**
+ * A daily's brief (今日判讀): what changed today, what it means for the readers' own institutions, and one thing
+ * to ask for this week, one line each, written by a model from the issue's entries. Saved as the issue's overview,
+ * its lines joined by newlines. It is kept only whole: a line naming anything the entries do not name, or none
+ * that fits, leaves the issue without a brief, as does a writer that fails.
+ */
+async function dailyBrief(date: string, entries: Array<Pick<EditionEntry["entry"], "title" | "summary">>): Promise<{ text: string | null; receiptId: number | null }> {
+  if (entries.length < 2) return { text: null, receiptId: null };
+  const corpus = [date, ...entries.map((e) => `${e.title} ${e.summary}`)].join("\n");
+  try {
+    const res = await chatJson({
+      model: await modelFor("report"), purpose: "report_daily", subject: `report:daily:${date}`, promptVersion: REPORT_VERSION,
+      ...dailyBriefPrompt(date, entries), schema: BriefSchema, temperature: 0.3, maxTokens: 800,
+    });
+    const lines = (Object.keys(BRIEF_CHARS) as Array<keyof typeof BRIEF_CHARS>).map((k) => {
+      const fit = fitted(res.data[k], BRIEF_CHARS[k]);
+      return fit && grounded(fit, corpus) ? fit : null;
+    });
+    return { text: lines.every((l) => l !== null) ? lines.join("\n") : null, receiptId: res.receiptId };
+  } catch (error) {
+    if (shutdownSignal.signal.aborted) throw error;
+    console.error(JSON.stringify({ level: "warn", msg: "daily brief writer failed; the issue goes out without one", report: `daily:${date}`, error: logError(error) }));
+    return { text: null, receiptId: null };
+  }
 }
 
 /** A weekly's or monthly's size: the events it carries, chosen and ordered by rule. */

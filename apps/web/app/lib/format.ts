@@ -24,7 +24,7 @@ export function byBeijingDay<T>(list: readonly T[], at: (entry: T) => string): A
 
 /** "週六" / "Sat" of a calendar date (YYYY-MM-DD). */
 export function weekdayShort(date: string, locale: Locale = "zh"): string {
-  return locale === "en" ? weekdayEn(date).slice(0, 3) : beijingWeekday(date).replace(zh("星期"), zh("周"));
+  return locale === "en" ? weekdayEn(date).slice(0, 3) : beijingWeekday(date).replace(zh("星期"), zh("週"));
 }
 
 /** "星期六" / "Saturday" of a calendar date (YYYY-MM-DD). */
@@ -66,10 +66,12 @@ export function cardSource(source: SourceRef): { id?: string; name: string; icon
 
 /**
  * When a list card dates its report: the day of its event when that came before it was published (eventDate),
- * else when it was published, or collected when that is unknown. Today's reads as the time, an earlier one as the date.
+ * marked as the event's so it is not read as a late or misplaced report ("事件 10月30日"), else when it was
+ * published, or collected when that is unknown. Today's reads as the time, an earlier one as the date.
  */
 export function cardTime(item: Pick<FeedItemSummary, "publishedAt" | "discoveredAt" | "eventDate">, now = Date.now(), locale: Locale = "zh"): { dateTime: string; text: string } {
-  if (item.eventDate) return { dateTime: item.eventDate, text: monthDay(item.eventDate, now, locale) };
+  const t = translator(locale);
+  if (item.eventDate) return { dateTime: item.eventDate, text: t(`事件 ${monthDay(item.eventDate, now, locale)}`, `Event ${monthDay(item.eventDate, now, locale)}`) };
   const at = item.publishedAt ?? item.discoveredAt;
   const day = beijingDate(at);
   return { dateTime: at, text: day === beijingDate(now) ? beijingTime(at) : monthDay(day, now, locale) };
