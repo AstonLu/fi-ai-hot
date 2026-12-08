@@ -1,0 +1,87 @@
+# Deploys main to the Google Cloud VM after the Check workflow passes on it, or on demand.
+# GitHub's OIDC token is traded for a short-lived Google credential through Workload Identity Federation,
+# so no Google key is stored anywhere; the one-time Google Cloud side is deploy/gce/github-deploy-setup.sh.
+# Only GitHub-owned actions (none needed here); gcloud is preinstalled on GitHub's Ubuntu runners.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  # Printed at the end of deploy/gce/github-deploy-setup.sh. Not a secret.
+  GCP_PROJECT_NUMBER: ""
+  GCP_PROJECT: fi-ai-hot
+  GCP_ZONE: us-west1-b
+  GCP_VM: intel
+  GCP_POOL: github
+  GCP_PROVIDER: fi-ai-hot
+  DEPLOY_SA: github-deploy@fi-ai-hot.iam.gserviceaccount.com
+  SITE: https://fin-ai.astonlu.com
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Sign in to Google Cloud
+        run: |
+          if [ -z "$GCP_PROJECT_NUMBER" ]; then
+            echo "::error::GCP_PROJECT_NUMBER is empty: run deploy/gce/github-deploy-setup.sh once and put its number in this file"
+            exit 1
+          fi
+          provider="projects/$GCP_PROJECT_NUMBER/locations/global/workloadIdentityPools/$GCP_POOL/providers/$GCP_PROVIDER"
+          token="$RUNNER_TEMP/github-oidc"
+          curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://iam.googleapis.com/$provider" | jq -r .value > "$token"
+          jq -n --arg aud "//iam.googleapis.com/$provider" --arg sa "$DEPLOY_SA" --arg file "$token" '{
+            type: "external_account",
+            audience: $aud,
+            subject_token_type: "urn:ietf:params:oauth:token-type:jwt",
+            token_url: "https://sts.googleapis.com/v1/token",
+            service_account_impersonation_url: ("https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/" + $sa + ":generateAccessToken"),
+            credential_source: { file: $file }
+          }' > "$RUNNER_TEMP/gcp-cred.json"
+          gcloud auth login --cred-file="$RUNNER_TEMP/gcp-cred.json" --quiet
+          gcloud config set project "$GCP_PROJECT" --quiet
+
+      - name: Pull, rebuild and restart on the VM
+        # Signs in as its own user with a key that expires in 30 minutes, then works as the user who owns ~/intel.
+        run: |
+          gcloud compute ssh "github-deploy@$GCP_VM" --zone="$GCP_ZONE" --quiet \
+            --strict-host-key-checking=no --ssh-key-expire-after=30m --command='
+            set -eu
+            set -- /home/*/intel/.git
+            [ "$#" -eq 1 ] && [ -d "$1" ] || { echo "expected exactly one /home/*/intel checkout, found: $*"; exit 1; }
+            dir=${1%/.git}; owner=$(stat -c %U "$dir")
+            sudo -u "$owner" -H sh -c "
+              set -eu; cd \"$dir\"
+              git pull --ff-only
+              git log -1 --oneline
+              docker compose --profile https up -d --build
+              docker image prune -f >/dev/null
+              docker compose ps --format \"{{.Service}} {{.State}} {{.Status}}\"
+            "'
+
+      - name: Check the site answers
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS -o /dev/null "$SITE/" && curl -fsS -o /dev/null "$SITE/api/site/timeline"; then
+              echo "site is up"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::$SITE did not answer within 5 minutes of the restart"
+          exit 1

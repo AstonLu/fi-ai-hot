@@ -101,7 +101,21 @@ docker compose -f docker-compose.yml -f deploy/gce/compose.gce.yml --profile htt
 
 密碼至少 12 字，不要用 |、& 或 \。
 
-## 更新
+## 從 GitHub 自動部署
+
+設定好之後，main 上的 Check 通過就會自動部署到主機，不用再從自己的電腦連進主機。也可以在 GitHub 的 Actions 頁手動跑「Deploy」。
+
+流程是 `.github/workflows/deploy.yml`：GitHub 用它自己的身分憑證向 Google Cloud 換一張短期憑證（Workload Identity Federation），不存任何金鑰；再用 30 分鐘就失效的 SSH 金鑰連進主機，以 `~/intel` 擁有者的身分執行 `git pull` 與 `docker compose --profile https up -d --build`，最後確認網站有回應。
+
+一次性設定，在 Cloud Shell 以專案擁有者身分跑：
+
+```
+git clone https://github.com/AstonLu/fi-ai-hot.git && bash fi-ai-hot/deploy/gce/github-deploy-setup.sh
+```
+
+它建立只給這個 repo 的 main 部署流程用的身分，以及只能管 intel 這台主機的部署帳號，可以重跑。最後印出的專案編號填進 `deploy.yml` 的 `GCP_PROJECT_NUMBER`。
+
+## 手動更新
 
 推新的程式到 main，等 GitHub 打包完成，在主機上跑：
 
