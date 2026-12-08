@@ -113,7 +113,7 @@ docker compose -f docker-compose.yml -f deploy/gce/compose.gce.yml --profile htt
 git clone https://github.com/AstonLu/fi-ai-hot.git && bash fi-ai-hot/deploy/gce/github-deploy-setup.sh
 ```
 
-它建立只給這個 repo 的 main 部署流程用的身分，以及只能管 intel 這台主機的部署帳號，可以重跑。最後印出的專案編號填進 `deploy.yml` 的 `GCP_PROJECT_NUMBER`。
+它建立只給這個 repo 的 main 部署流程用的身分，以及只能管 intel 這台主機的部署帳號，可以重跑。最後印出的專案編號已填在 `deploy.yml` 的 `GCP_PROJECT_NUMBER`；換專案時改這裡。
 
 ## 手動更新
 

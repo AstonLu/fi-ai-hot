@@ -21,7 +21,7 @@ concurrency:
 
 env:
   # Printed at the end of deploy/gce/github-deploy-setup.sh. Not a secret.
-  GCP_PROJECT_NUMBER: ""
+  GCP_PROJECT_NUMBER: "113001353694"
   GCP_PROJECT: fi-ai-hot
   GCP_ZONE: us-west1-b
   GCP_VM: intel
