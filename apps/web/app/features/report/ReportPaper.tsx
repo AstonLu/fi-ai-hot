@@ -305,6 +305,31 @@ function Overview({ text }: { text: string }) {
   );
 }
 
+/**
+ * A daily's brief (今日判讀): what changed, what it means for a Taiwanese financial institution, and one thing to
+ * ask for this week, one line each (the overview's lines), above the front page so the first screen carries it.
+ */
+function DailyBrief({ text }: { text: string }) {
+  const t = useT();
+  const lines = text.split("\n").filter(Boolean);
+  const labels = [t("今日變化", "What changed"), t("對台灣金融業", "What it means"), t("可以先做", "What to do")];
+  if (lines.length !== labels.length) return <Overview text={text} />;
+  return (
+    <section aria-label={t("今日判讀", "Today's brief")} className="border-b border-line py-6 @[880px]:py-8">
+      <Kicker>{t("今日判讀", "Today's brief")}</Kicker>
+      <dl className="mt-4 grid max-w-[52em] gap-y-3 @[560px]:grid-cols-[7.5em_minmax(0,1fr)] @[560px]:gap-x-4">
+        {lines.map((line, i) => (
+          <div key={i} className="contents">
+            <dt className="text-ui-label font-semibold text-accent @[560px]:pt-1">{labels[i]}</dt>
+            <dd className="text-ui-body-plus leading-[1.8] text-ink-2">{line}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4 text-ui-caption text-ink-4">{t("依今日條目由 AI 整理，請以原文為準。", "Written by AI from today's stories; the originals are the record.")}</p>
+    </section>
+  );
+}
+
 /** The front page: the lead beside a column of today's highlights and the index of pages. */
 function FrontPage({ report, pages, leadStory, count }: { report: ReportDetail; pages: Page[]; leadStory: ReportCitation | null; count: number }) {
   const locale = useLocale();
@@ -538,6 +563,7 @@ export function ReportPaper({ report, index }: { report: ReportDetail; index: Re
       ) : (
         <>
           {!daily && leadStory && report.overview && <Overview text={report.overview} />}
+          {daily && report.overview && <DailyBrief text={report.overview} />}
           <FrontPage report={report} pages={pages} leadStory={leadStory} count={count} />
         </>
       )}
