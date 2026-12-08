@@ -1,4 +1,6 @@
 # Deploys main to the Google Cloud VM after the Check workflow passes on it, or on demand.
+# Run by hand with task "rescore", it instead re-scores the last N days on the VM (paid model calls, see scripts/rescore.ts).
+# Both live in this one file because the Google identity only trusts this workflow on main.
 # GitHub's OIDC token is traded for a short-lived Google credential through Workload Identity Federation,
 # so no Google key is stored anywhere; the one-time Google Cloud side is deploy/gce/github-deploy-setup.sh.
 # Only GitHub-owned actions (none needed here); gcloud is preinstalled on GitHub's Ubuntu runners.
@@ -10,6 +12,15 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      task:
+        description: deploy, or rescore the recent articles under the current prompts (paid model calls)
+        type: choice
+        options: [deploy, rescore]
+        default: deploy
+      days:
+        description: Days back to rescore (1 to 14), for task rescore
+        default: "3"
 
 permissions:
   contents: read
@@ -57,7 +68,25 @@ jobs:
           gcloud auth login --cred-file="$RUNNER_TEMP/gcp-cred.json" --quiet
           gcloud config set project "$GCP_PROJECT" --quiet
 
+      - name: Rescore recent articles on the VM
+        if: inputs.task == 'rescore'
+        env:
+          DAYS: ${{ inputs.days }}
+        run: |
+          case "$DAYS" in ''|*[!0-9]*) echo "::error::days must be a whole number"; exit 1;; esac
+          gcloud compute ssh "github-deploy@$GCP_VM" --zone="$GCP_ZONE" --quiet \
+            --strict-host-key-checking=no --ssh-key-expire-after=30m --command='
+            set -eu
+            set -- /home/*/intel/.git
+            [ "$#" -eq 1 ] && [ -d "$1" ] || { echo "expected exactly one /home/*/intel checkout, found: $*"; exit 1; }
+            dir=${1%/.git}; owner=$(stat -c %U "$dir")
+            sudo -u "$owner" -H sh -c "
+              set -eu; cd \"$dir\"
+              docker compose run --rm --no-deps --entrypoint node setup scripts/rescore.ts --days '"$DAYS"' --apply
+            "'
+
       - name: Pull, rebuild and restart on the VM
+        if: inputs.task != 'rescore'
         # Signs in as its own user with a key that expires in 30 minutes, then works as the user who owns ~/intel.
         # After the restart the live sources take the full text and selection class that industry/sources.json gives them.
         run: |
@@ -78,6 +107,7 @@ jobs:
             "'
 
       - name: Check the site answers
+        if: inputs.task != 'rescore'
         run: |
           for i in $(seq 1 20); do
             if curl -fsS -o /dev/null "$SITE/" && curl -fsS -o /dev/null "$SITE/api/site/timeline"; then
