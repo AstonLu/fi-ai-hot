@@ -103,7 +103,7 @@ docker compose -f docker-compose.yml -f deploy/gce/compose.gce.yml --profile htt
 
 ## 從 GitHub 自動部署
 
-設定好之後，main 上的 Check 通過就會自動部署到主機，不用再從自己的電腦連進主機。也可以在 GitHub 的 Actions 頁手動跑「Deploy」。
+設定好之後，main 上的 Check 通過就會自動部署到主機，不用再從自己的電腦連進主機。也可以在 GitHub 的 Actions 頁手動跑「Deploy」。手動跑時選 task「rescore」並填天數，會改在主機上把近幾天的文章用現行提示詞與門檻重評（`scripts/rescore.ts --apply`，每篇一次付費模型呼叫），不重建服務。
 
 流程是 `.github/workflows/deploy.yml`：GitHub 用它自己的身分憑證向 Google Cloud 換一張短期憑證（Workload Identity Federation），不存任何金鑰；再用 30 分鐘就失效的 SSH 金鑰連進主機，以 `~/intel` 擁有者的身分執行 `git pull` 與 `docker compose --profile https up -d --build`，最後確認網站有回應。
 
