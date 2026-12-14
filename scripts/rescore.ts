@@ -11,7 +11,8 @@ const apply = process.argv.includes("--apply");
 const at = process.argv.indexOf("--days");
 const days = at > 0 ? Number(process.argv[at + 1]) : 3;
 if (!Number.isFinite(days) || days <= 0 || days > 14) throw new Error("--days takes 1 to 14");
-const stamp = new Date().toISOString().slice(0, 10).replaceAll("-", "");
+// A key per run, to the minute: a second run on the same day re-queues the articles instead of matching the first run's jobs.
+const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
 try {
   const rows = await sql<{ id: string; title: string }[]>`
     SELECT id, title FROM articles
