@@ -1,0 +1,40 @@
+# Cold read before a pull request is merged: a second model reads only the diff, writes its own
+# summary of what changed, and a separate call compares that with the PR title and description.
+# If they disagree, or the review could not run, this check fails and the PR is not merged
+# automatically. Models come from GitHub Models through GITHUB_TOKEN, so no key is stored.
+# The script is .github/cold-read.mjs; its verdict is kept in one PR comment.
+name: Cold read
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+  models: read
+  pull-requests: write
+
+concurrency:
+  group: cold-read-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  cold-read:
+    # Pull requests from forks get a read-only token without model access; they are never merged automatically.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Cold read
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node .github/cold-read.mjs
