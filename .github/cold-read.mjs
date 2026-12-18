@@ -70,39 +70,49 @@ async function gh(path, init = {}) {
   return res.status === 204 ? null : res.json();
 }
 
-async function pickModels() {
-  const res = await fetch("https://models.github.ai/catalog/models", {
-    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
-  });
-  if (!res.ok) throw new Error(`GitHub Models catalog: ${res.status} ${await res.text()}`);
-  const ids = new Set((await res.json()).map((m) => m.id));
-  const first = (list) => list.find((id) => ids.has(id));
-  const summary = first(SUMMARY_MODELS);
-  const judge = first(JUDGE_MODELS);
-  if (!summary || !judge) throw new Error(`no listed model is offered; catalog has: ${[...ids].join(", ")}`);
-  return { summary, judge };
+// Tries the listed models in order and keeps the first one GitHub Models accepts, so a model that
+// is retired or not offered on this account falls through to the next.
+const chosen = {};
+async function ask(kind, list, system, user) {
+  const errors = [];
+  for (const model of chosen[kind] ? [chosen[kind]] : list) {
+    try {
+      const text = await call(model, system, user);
+      chosen[kind] = model;
+      return text;
+    } catch (e) {
+      if (!(e instanceof ModelUnavailable)) throw e;
+      errors.push(e.message);
+    }
+  }
+  throw new Error(`no listed model answered:\n${errors.join("\n")}`);
 }
 
-async function ask(model, system, user) {
+class ModelUnavailable extends Error {}
+
+async function call(model, system, user) {
   for (let attempt = 1; ; attempt++) {
     const res = await fetch("https://models.github.ai/inference/chat/completions", {
       method: "POST",
-      headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ model, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
     });
+    const raw = await res.text();
     if (res.ok) {
-      const text = (await res.json()).choices?.[0]?.message?.content ?? "";
+      let text = "";
+      try { text = JSON.parse(raw).choices?.[0]?.message?.content ?? ""; } catch { throw new Error(`${model}: not JSON: ${raw.slice(0, 300)}`); }
       if (text.trim()) return text.trim();
       throw new Error(`${model} answered with no text`);
     }
-    const detail = await res.text();
     if ((res.status === 429 || res.status >= 500) && attempt < 3) {
       const wait = Math.min(Number(res.headers.get("retry-after")) || 20, 60);
       console.log(`${model}: ${res.status}, retrying in ${wait}s`);
       await new Promise((r) => setTimeout(r, wait * 1000));
       continue;
     }
-    throw new Error(`${model}: ${res.status} ${detail.slice(0, 500)}`);
+    const msg = `${model}: ${res.status} ${raw.slice(0, 400)}`;
+    if ((res.status === 400 || res.status === 404) && /unknown|not found|unavailable|not supported|unsupported|does not exist/i.test(raw)) throw new ModelUnavailable(msg);
+    throw new Error(msg);
   }
 }
 
@@ -142,7 +152,7 @@ async function main() {
   const stat = git("diff", "--stat=120", range).trim();
 
   if (!BODY.trim()) {
-    return { verdict: "mismatch", note: "PR 說明是空的，沒有東西可以比對。", unsupported: [], unmentioned: [], stat, models: null, unread: [] };
+    return { verdict: "mismatch", note: "PR 說明是空的，沒有東西可以比對。", unsupported: [], unmentioned: [], stat, unread: [] };
   }
 
   // One piece per file, packed into chunks under the per-call budget.
@@ -159,12 +169,11 @@ async function main() {
   const read = chunks.slice(0, MAX_CHUNKS);
   const unread = chunks.slice(MAX_CHUNKS).flatMap((c) => [...c.matchAll(/^diff --git a\/(\S+)/gm)].map((m) => m[1]));
 
-  const models = await pickModels();
-  console.log(`models: summary ${models.summary}, judge ${models.judge}; ${files.length} files in ${chunks.length} chunks`);
+  console.log(`${files.length} files in ${chunks.length} chunks`);
 
   const parts = [];
   for (const [i, chunk] of read.entries()) {
-    parts.push(await ask(models.summary, SUMMARY_SYSTEM, `diff 第 ${i + 1}/${read.length} 段：\n\n${chunk}`));
+    parts.push(await ask("summary", SUMMARY_MODELS, SUMMARY_SYSTEM, `diff 第 ${i + 1}/${read.length} 段：\n\n${chunk}`));
   }
   const summary = parts.join("\n");
   console.log(`--- cold summary ---\n${summary}`);
@@ -179,7 +188,7 @@ B. 作者的 PR 標題與說明：
 標題：${TITLE}
 說明：
 ${cut(BODY, 1800)}`;
-  const answer = await ask(models.judge, JUDGE_SYSTEM, judgeInput);
+  const answer = await ask("judge", JUDGE_MODELS, JUDGE_SYSTEM, judgeInput);
   console.log(`--- judge ---\n${answer}`);
   const v = parseJson(answer);
   return {
@@ -187,7 +196,7 @@ ${cut(BODY, 1800)}`;
     note: String(v.note ?? ""),
     unsupported: Array.isArray(v.unsupported) ? v.unsupported.map(String) : [],
     unmentioned: Array.isArray(v.unmentioned) ? v.unmentioned.map(String) : [],
-    summary, stat, models, unread,
+    summary, stat, unread,
   };
 }
 
@@ -202,7 +211,7 @@ function render(r, error) {
     if (r.unread?.length) lines.push("", `沒有逐行讀到的檔案：${r.unread.join(", ")}`);
     if (r.summary) lines.push("", "<details><summary>只看 diff 寫出的改動摘要</summary>", "", r.summary, "", "</details>");
   }
-  const by = r?.models ? `摘要 ${r.models.summary}，比對 ${r.models.judge}` : "未呼叫模型";
+  const by = chosen.summary || chosen.judge ? `摘要 ${chosen.summary ?? "無"}，比對 ${chosen.judge ?? "無"}` : "未呼叫模型";
   lines.push("", "---", `_冷讀審查 · ${by} · ${HEAD?.slice(0, 7) ?? ""}_`);
   return lines.join("\n");
 }
