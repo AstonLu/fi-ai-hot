@@ -1,7 +1,7 @@
 # Cold read before a pull request is merged: a second model reads only the diff, writes its own
 # summary of what changed, and a separate call compares that with the PR title and description.
 # If they disagree, or the review could not run, this check fails and the PR is not merged
-# automatically. Models come from GitHub Models through GITHUB_TOKEN, so no key is stored.
+# automatically. The reviewer is Google Gemini, keyed by the repository secret COLD_READ_GEMINI_KEY.
 # The script is .github/cold-read.mjs; its verdict is kept in one PR comment.
 name: Cold read
 
@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: read
-  models: read
   pull-requests: write
 
 concurrency:
@@ -20,7 +19,7 @@ concurrency:
 
 jobs:
   cold-read:
-    # Pull requests from forks get a read-only token without model access; they are never merged automatically.
+    # Pull requests from forks get no secrets and are never merged automatically.
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -31,6 +30,7 @@ jobs:
       - name: Cold read
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          COLD_READ_GEMINI_KEY: ${{ secrets.COLD_READ_GEMINI_KEY }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
