@@ -1,7 +1,7 @@
 # Cold read before a pull request is merged: a second model reads only the diff, writes its own
 # summary of what changed, and a separate call compares that with the PR title and description.
 # If they disagree, or the review could not run, this check fails and the PR is not merged
-# automatically. The reviewer is Google Gemini, keyed by the repository secret COLD_READ_GEMINI_KEY.
+# automatically. The reviewer is Claude Haiku, keyed by the repository secret COLD_READ_ANTHROPIC_KEY.
 # The script is .github/cold-read.mjs; its verdict is kept in one PR comment.
 name: Cold read
 
@@ -30,7 +30,7 @@ jobs:
       - name: Cold read
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          COLD_READ_GEMINI_KEY: ${{ secrets.COLD_READ_GEMINI_KEY }}
+          COLD_READ_ANTHROPIC_KEY: ${{ secrets.COLD_READ_ANTHROPIC_KEY }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
