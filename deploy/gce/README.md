@@ -129,4 +129,4 @@ docker compose -f docker-compose.yml -f deploy/gce/compose.gce.yml --profile htt
 
 ## 記憶體
 
-`docker stats` 看各服務用量。e2-small 夠用；若改成 e2-micro 後經常頂到上限、網頁變很慢，就換回 e2-small。改法是先停機，在主控台「編輯」改機器類型，再開機。
+`docker stats` 看各服務用量。RSSHub 上限 384 MB。e2-small 夠用；若改成 e2-micro 後經常頂到上限、網頁變很慢，就換回 e2-small。改法是先停機，在主控台「編輯」改機器類型，再開機。
