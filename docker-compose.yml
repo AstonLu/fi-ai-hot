@@ -17,6 +17,8 @@ x-backend: &backend
     API_BASE_URL: http://api:3001
     # No proxy in front limits pushes to /api/ingest/items: the api does (per client and minute; 0 turns it off).
     INGEST_RATE_LIMIT: ${INGEST_RATE_LIMIT:-10}
+    # Sources may read the RSSHub service below at http://rsshub:1200/... (docs/sources.md).
+    PRIVATE_FEED_HOSTS: ${PRIVATE_FEED_HOSTS:-rsshub}
   volumes:
     - data:/data
   depends_on:
@@ -83,6 +85,19 @@ services:
     depends_on:
       api:
         condition: service_started
+
+  # RSSHub for sites without a feed of their own; reachable only inside this network, at http://rsshub:1200.
+  # Routes that need a browser or a login are not used, so the plain image with an in-memory cache is enough.
+  rsshub:
+    image: diygod/rsshub:latest
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      CACHE_TYPE: memory
+      CACHE_EXPIRE: "1800"
+      CACHE_CONTENT_EXPIRE: "7200"
+      NODE_OPTIONS: --max-old-space-size=256
+    mem_limit: 384m
 
   caddy:
     image: caddy:2-alpine
