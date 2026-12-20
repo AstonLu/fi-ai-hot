@@ -24,6 +24,9 @@ on:
       days:
         description: Days back, for task rescore (1 to 14) or score-export (1 to 30)
         default: "3"
+      candidates:
+        description: For task preview, a JSON list of sources to fetch in place of industry/source-candidates.json (optional)
+        default: ""
 
 permissions:
   contents: read
@@ -76,6 +79,7 @@ jobs:
         env:
           DAYS: ${{ inputs.days }}
           TASK: ${{ inputs.task }}
+          CANDIDATES: ${{ inputs.candidates }}
         run: |
           case "$DAYS" in ''|*[!0-9]*) echo "::error::days must be a whole number"; exit 1;; esac
           case "$TASK" in
@@ -84,6 +88,12 @@ jobs:
             preview) SCRIPT="scripts/preview-sources.ts";;
             source-health) SCRIPT="scripts/source-health.ts";;
           esac
+          # Candidates given here travel as base64, which needs no quoting on the way to the container.
+          RUN_ENV=""
+          if [ "$TASK" = preview ] && [ -n "$CANDIDATES" ]; then
+            printf %s "$CANDIDATES" | jq -e '.[0].id' >/dev/null || { echo "::error::candidates must be a JSON list of sources"; exit 1; }
+            RUN_ENV="-e PREVIEW_SOURCES_B64=$(printf %s "$CANDIDATES" | base64 -w0)"
+          fi
           gcloud compute ssh "github-deploy@$GCP_VM" --zone="$GCP_ZONE" --quiet \
             --strict-host-key-checking=no --ssh-key-expire-after=30m --command='
             set -eu
@@ -92,7 +102,7 @@ jobs:
             dir=${1%/.git}; owner=$(stat -c %U "$dir")
             sudo -u "$owner" -H sh -c "
               set -eu; cd \"$dir\"
-              docker compose run --rm --no-deps --entrypoint node setup '"$SCRIPT"'
+              docker compose run --rm --no-deps '"$RUN_ENV"' --entrypoint node setup '"$SCRIPT"'
             "'
 
       - name: Pull, rebuild and restart on the VM

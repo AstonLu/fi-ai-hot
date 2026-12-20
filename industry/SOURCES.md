@@ -75,7 +75,7 @@ Google 新聞 RSS 的版權聲明寫明只供個人、非商業的閱讀器使�
 ## RSSHub 與候選來源
 沒有自己 RSS 的中國、香港媒體和顧問公司網站，走同一台主機上的 RSSHub（`docker-compose.yml` 的 `rsshub` 服務，只在內部網路，網址 `http://rsshub:1200/...`）。只用不需要登入、不需要瀏覽器的路由。
 
-新來源先寫進 `source-candidates.json`，在 GitHub Actions 手動跑 Deploy，task 選 `preview`：主機逐一抓一次、不存任何東西，記錄裡列出每個來源抓到幾則、最新日期和前三則標題，失敗的列出原因。抓得到又切題的再搬進 `sources.json`，部署時自動匯入。上線後用 task `source-health` 看每個來源的狀態、最後錯誤和 7 天則數。
+新來源先寫進 `source-candidates.json`，在 GitHub Actions 手動跑 Deploy，task 選 `preview`：主機逐一抓一次、不存任何東西，記錄裡列出每個來源抓到幾則、最新日期和前三則標題，失敗的列出原因。抓得到又切題的再搬進 `sources.json`，部署時自動匯入。手動跑時也可以在 `candidates` 欄位直接貼一個來源清單（JSON 陣列），不用先部署；候選加上 `"previewItems": 20` 會印出前 20 則的網址，用來找沒有 RSS 的網頁裡哪些是文章連結。上線後用 task `source-health` 看每個來源的狀態、最後錯誤和 7 天則數。
 
 2026-12-20 主機預覽後加進 `sources.json` 的 11 個：移動支付網、雷峰網金融科技、量子位金融標籤、36氪搜尋「金融AI」、第一財經金融、晚點、德勤中國金融服務、中央社產經、iThome（`rss-ithome-tw`，舊的 `rss-ithome` 已在主機上，改不了開關，所以另開一個）、機器之心與新智元公眾號（公開的 Wechat2RSS 服務，不用登入微信）。
 
