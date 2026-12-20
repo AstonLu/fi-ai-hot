@@ -1487,6 +1487,82 @@
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": true
+    },
+    {
+      "id": "rss-weiyangx",
+      "name": "未央網",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.weiyangx.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "中國",
+        "媒體",
+        "金融科技"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rss-zhidx",
+      "name": "智東西",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://zhidx.com/rss",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "中國",
+        "媒體",
+        "AI"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "web-jazzyear",
+      "name": "甲子光年",
+      "kind": "web_list",
+      "config": {
+        "url": "https://www.jazzyear.com/",
+        "parseMode": "html",
+        "itemSelector": "a[href*='article_info.html']",
+        "linkSelector": "a",
+        "titleSelector": "[class*=title]",
+        "allowUrlPrefixes": [
+          "https://www.jazzyear.com/article_info.html"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 360,
+      "tags": [
+        "中國",
+        "媒體",
+        "AI"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
     }
   ]
 }
