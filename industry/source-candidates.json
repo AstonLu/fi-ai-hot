@@ -1,5 +1,5 @@
 {
-  "$comment": "候選來源：還沒進資料庫，先在主機用 scripts/preview-sources.ts 預覽（部署工作流程的 preview 任務），抓得到、切題的再搬進 sources.json。http://rsshub:1200 開頭的是同一台主機上的 RSSHub。",
+  "$comment": "候選來源：還沒進資料庫，先在主機用 scripts/preview-sources.ts 預覽（部署工作流程的 preview 任務），抓得到、切題的再搬進 sources.json。http://rsshub:1200 開頭的是同一台主機上的 RSSHub。 wechat2rss 開頭的是別人公開的公眾號轉 RSS 服務，不用登入微信，只收得到它本來就有的帳號。",
   "sources": [
     {
       "id": "rsshub-leiphone-fintech",
@@ -419,6 +419,52 @@
       "tags": [
         "台灣",
         "媒體"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "wechat-jiqizhixin",
+      "name": "機器之心（公眾號）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://wechat2rss.bestblogs.dev/feed/8d97af31b0de9e48da74558af128a4673d78c9a3.xml",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "中國",
+        "公眾號",
+        "AI"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "wechat-xinzhiyuan",
+      "name": "新智元（公眾號）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://wechat2rss.bestblogs.dev/feed/e531a18b21c34cf787b83ab444eef659d7a980de.xml",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "中國",
+        "公眾號",
+        "AI"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false,
