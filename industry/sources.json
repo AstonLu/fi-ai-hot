@@ -1443,6 +1443,50 @@
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": true
+    },
+    {
+      "id": "rsshub-mckinsey-cn-fs",
+      "name": "麥肯錫中國 · 金融服務",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/mckinsey/cn/banking-insurance",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "中國",
+        "顧問"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rsshub-21caijing-finance",
+      "name": "21財經 · 金融",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/21caijing/channel/%E9%87%91%E8%9E%8D",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "中國",
+        "媒體"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
     }
   ]
 }
