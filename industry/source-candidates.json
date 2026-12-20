@@ -2,11 +2,11 @@
   "$comment": "候選來源：還沒進資料庫，先在主機用 scripts/preview-sources.ts 預覽（部署工作流程的 preview 任務），抓得到、切題的再搬進 sources.json。http://rsshub:1200 開頭的是同一台主機上的 RSSHub。 wechat2rss 開頭的是別人公開的公眾號轉 RSS 服務，不用登入微信，只收得到它本來就有的帳號。",
   "sources": [
     {
-      "id": "rsshub-leiphone-fintech",
-      "name": "雷峰網 · 金融科技",
+      "id": "rsshub-mckinsey-cn-fs",
+      "name": "麥肯錫中國 · 金融服務",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://rsshub:1200/leiphone/category/fintech",
+        "feedUrl": "http://rsshub:1200/mckinsey/cn/banking-insurance",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -14,125 +14,10 @@
       "tier": "T2",
       "owner_entity_id": null,
       "participation_mode": "editorial",
-      "interval_minutes": 180,
+      "interval_minutes": 720,
       "tags": [
         "中國",
-        "媒體",
-        "金融科技"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rsshub-leiphone-bank-ai",
-      "name": "雷峰網 · 銀行 AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/leiphone/category/bank",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 240,
-      "tags": [
-        "中國",
-        "媒體",
-        "銀行"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rsshub-mpaypass",
-      "name": "移動支付網",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/mpaypass/news",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 180,
-      "tags": [
-        "中國",
-        "媒體",
-        "支付"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rsshub-qbitai-finance",
-      "name": "量子位 · 金融",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/qbitai/tag/%E9%87%91%E8%9E%8D",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 240,
-      "tags": [
-        "中國",
-        "媒體",
-        "AI"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rsshub-36kr-bank-llm",
-      "name": "36氪 搜尋：銀行 大模型",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/36kr/search/articles/%E9%93%B6%E8%A1%8C%E5%A4%A7%E6%A8%A1%E5%9E%8B",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 360,
-      "tags": [
-        "中國",
-        "媒體",
-        "銀行"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rsshub-36kr-fin-ai",
-      "name": "36氪 搜尋：金融 AI",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/36kr/search/articles/%E9%87%91%E8%9E%8DAI",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 360,
-      "tags": [
-        "中國",
-        "媒體"
+        "顧問"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false,
@@ -161,78 +46,11 @@
       "enabled": true
     },
     {
-      "id": "rsshub-yicai-finance",
-      "name": "第一財經 · 金融",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/yicai/news/jinrong",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 180,
-      "tags": [
-        "中國",
-        "媒體"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
       "id": "rsshub-21caijing-finance",
       "name": "21財經 · 金融",
       "kind": "rss",
       "config": {
         "feedUrl": "http://rsshub:1200/21caijing/channel/%E9%87%91%E8%9E%8D",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 240,
-      "tags": [
-        "中國",
-        "媒體"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rsshub-21caijing-fintech",
-      "name": "21財經 · 金融科技",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/21caijing/channel/%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 240,
-      "tags": [
-        "中國",
-        "媒體",
-        "金融科技"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rsshub-latepost",
-      "name": "晚點 LatePost",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/latepost",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -272,77 +90,11 @@
       "enabled": true
     },
     {
-      "id": "rsshub-mckinsey-cn-fs",
-      "name": "麥肯錫中國 · 金融服務",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/mckinsey/cn/banking-insurance",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 720,
-      "tags": [
-        "中國",
-        "顧問"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rsshub-kpmg-cn",
-      "name": "畢馬威中國 · 洞察",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/kpmg/insights/zh",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 720,
-      "tags": [
-        "中國",
-        "顧問"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rsshub-deloitte-cn-fs",
-      "name": "德勤中國 · 金融服務",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "http://rsshub:1200/deloitte/industries/financial-services",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 720,
-      "tags": [
-        "中國",
-        "顧問"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
       "id": "rsshub-bcg-ai-banking",
       "name": "BCG 搜尋：AI banking",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://rsshub:1200/bcg/search/q%3Dgenerative%20AI%20banking",
+        "feedUrl": "http://rsshub:1200/bcg/search/q=generative%20AI%20banking",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -359,11 +111,33 @@
       "enabled": true
     },
     {
-      "id": "rsshub-cna-business",
-      "name": "中央社 · 產經",
+      "id": "rsshub-bnext",
+      "name": "數位時代",
       "kind": "rss",
       "config": {
-        "feedUrl": "http://rsshub:1200/cna/aie",
+        "feedUrl": "http://rsshub:1200/bnext",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "台灣",
+        "媒體"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rsshub-mingpao-economy",
+      "name": "明報 · 經濟",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/mingpao/ins/s00002",
         "_aihot": {
           "initialBackfillLimit": 8
         }
@@ -373,98 +147,8 @@
       "participation_mode": "editorial",
       "interval_minutes": 180,
       "tags": [
-        "台灣",
+        "香港",
         "媒體"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rss-ithome-tw",
-      "name": "iThome",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.ithome.com.tw/rss",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "台灣",
-        "媒體"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "rss-bnext-tw",
-      "name": "數位時代",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://www.bnext.com.tw/rss",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 120,
-      "tags": [
-        "台灣",
-        "媒體"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "wechat-jiqizhixin",
-      "name": "機器之心（公眾號）",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://wechat2rss.bestblogs.dev/feed/8d97af31b0de9e48da74558af128a4673d78c9a3.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 240,
-      "tags": [
-        "中國",
-        "公眾號",
-        "AI"
-      ],
-      "site_fulltext": false,
-      "syndicate_fulltext": false,
-      "enabled": true
-    },
-    {
-      "id": "wechat-xinzhiyuan",
-      "name": "新智元（公眾號）",
-      "kind": "rss",
-      "config": {
-        "feedUrl": "https://wechat2rss.bestblogs.dev/feed/e531a18b21c34cf787b83ab444eef659d7a980de.xml",
-        "_aihot": {
-          "initialBackfillLimit": 8
-        }
-      },
-      "tier": "T2",
-      "owner_entity_id": null,
-      "participation_mode": "editorial",
-      "interval_minutes": 240,
-      "tags": [
-        "中國",
-        "公眾號",
-        "AI"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false,
