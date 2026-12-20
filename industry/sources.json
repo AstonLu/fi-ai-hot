@@ -1196,6 +1196,253 @@
       "site_fulltext": false,
       "syndicate_fulltext": false,
       "enabled": true
+    },
+    {
+      "id": "rsshub-mpaypass",
+      "name": "移動支付網",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/mpaypass/news",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "中國",
+        "媒體",
+        "支付"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rsshub-leiphone-fintech",
+      "name": "雷峰網 · 金融科技",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/leiphone/category/fintech",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "中國",
+        "媒體",
+        "金融科技"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rsshub-qbitai-finance",
+      "name": "量子位 · 金融",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/qbitai/tag/%E9%87%91%E8%9E%8D",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "中國",
+        "媒體",
+        "AI"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rsshub-36kr-fin-ai",
+      "name": "36氪 搜尋：金融 AI",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/36kr/search/articles/%E9%87%91%E8%9E%8DAI",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 360,
+      "tags": [
+        "中國",
+        "媒體"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rsshub-yicai-finance",
+      "name": "第一財經 · 金融",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/yicai/news/jinrong",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "中國",
+        "媒體"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rsshub-latepost",
+      "name": "晚點 LatePost",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/latepost",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "中國",
+        "媒體"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rsshub-deloitte-cn-fs",
+      "name": "德勤中國 · 金融服務",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/deloitte/industries/financial-services",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "中國",
+        "顧問"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rsshub-cna-business",
+      "name": "中央社 · 產經",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/cna/aie",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "台灣",
+        "媒體"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "rss-ithome-tw",
+      "name": "iThome",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.ithome.com.tw/rss",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "台灣",
+        "媒體"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "wechat-jiqizhixin",
+      "name": "機器之心（公眾號）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://wechat2rss.bestblogs.dev/feed/8d97af31b0de9e48da74558af128a4673d78c9a3.xml",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "中國",
+        "公眾號",
+        "AI"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "wechat-xinzhiyuan",
+      "name": "新智元（公眾號）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://wechat2rss.bestblogs.dev/feed/e531a18b21c34cf787b83ab444eef659d7a980de.xml",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "中國",
+        "公眾號",
+        "AI"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
     }
   ]
 }
