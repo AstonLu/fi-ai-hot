@@ -8,13 +8,13 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 ## 主機與部署
 - Google Cloud 專案 `fi-ai-hot`，主機 `intel`（e2-small，us-west1-b），Docker Compose：Postgres、api、worker、web、RSSHub（只在內部網路，384 MB）、Caddy（HTTPS）。
 - 合併到 main 後 Check 通過，Deploy 工作流程用 Workload Identity 登入主機，`git pull` 後在主機上 `docker compose --profile https up -d --build`，再套用 `sources.json` 的全文與門檻類別，最後確認首頁與 API 有回應。一次約 7 到 15 分鐘。
-- 注意：`deploy/gce/README.md` 和 Image 工作流程的註解寫的是「主機只下載 ghcr 映像檔」，實際部署是在主機上 build；Image 工作流程仍會推映像檔，但部署沒用到。
+- Image 工作流程仍會把映像檔推到 ghcr，但部署沒用到；`deploy/gce/README.md` 的手動更新已改成和 Deploy 一樣在主機上 build。
 - Deploy 手動任務（Actions 的 workflow_dispatch，不用登入主機）：`rescore`（重評近 N 天，會花模型費）、`score-export`（唯讀匯出評分）、`preview`（抓候選來源，不存；可在 `candidates` 欄位直接貼 JSON 清單）、`source-health`（唯讀列出每個來源的狀態與 7 天則數）。
 
 ## 檢查與合併
 - 每個 PR 跑 Check（typecheck、測試、網頁測試、Docker 啟動）與 Cold read（Claude Haiku 只讀 diff 寫摘要，再和 PR 說明比對，不一致就失敗）。main 有 GitHub ruleset「Cold read」，不能直接推 main，要開 PR。
 - Aston 的規則：檢查全過就可以合併，不用再問他。
-- Cold read 失敗多半是說明漏寫或寫錯：改說明會自動重跑。2026-12-15 起 21 次裡 7 次失敗（另 4 次是同一 PR 連續觸發被取消），其中 5 次在建這個檢查的 PR #35 本身（早期換過 GitHub Models、Gemini 兩種審查模型），2 次是說明確實沒寫清楚，補說明後通過。
+- Cold read 失敗多半是說明漏寫或寫錯：改說明會自動重跑。2026-12-15 起 21 次裡 7 次失敗（另 4 次是同一 PR 連續觸發被取消），其中 5 次在建這個檢查的 PR #35 本身（早期換過 GitHub Models、Gemini 兩種審查模型）。另 2 次同一個 commit 改說明後就通過：PR #37 說明寫 21財經留在候選，實際刪了其中「金融科技」頻道，是說明不清；PR #39 是誤判，比對模型以為 `'"$RUN_ENV"'` 的引號會讓所有任務失敗，其實這段只是把變數接進 SSH 指令字串，之後各任務都正常。檢查標準沒有放寬。
 
 ## 來源
 - `industry/sources.json` 79 筆、50 筆開啟；主機資料庫另有在後台手動加的 Google 新聞查詢，以 `source-health` 為準。
@@ -28,6 +28,7 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 - 改門檻或提示詞後要重評，用 Deploy 的 `rescore`，會花模型費。
 
 ## 待辦
+- 在公司（凱基）電腦完整顯示整站：還不知道公司網路有沒有擋 fin-ai.astonlu.com。網站所有資源都來自這個網域（圖片走自家 `/api/img-proxy`，有簽章、會過期，不是開放代理），所以只看這一個網域放不放行。不用鏡像網域繞過公司過濾。
 - 金管會新聞稿 RSS 403：主機在美國，可能被擋境外機房 IP；依規則不繞過，要另找來源（例如台灣境內抓取的資料）再決定。
 
 2026-12-08 三方評鑑留下的，未逐項重新確認：
