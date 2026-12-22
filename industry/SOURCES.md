@@ -95,6 +95,13 @@ Google 新聞 RSS 的版權聲明寫明只供個人、非商業的閱讀器使�
 - 公眾號：兩份公開的 Wechat2RSS 清單（xlab 約 390 個、BestBlogs 約 150 個）沒有金融 AI 的帳號，只有資安類；WeRSS 要掃碼登入微信，不部署。
 同一次預覽連續查 Google 新聞時，第 5 個查詢起回 HTTP 429，隔 5 分鐘重試就正常；正式抓取每個查詢間隔 120 分鐘，不受影響。
 
+## 金管會新聞稿改由台灣機房轉抓
+金管會新聞稿 RSS（`rss-fsc-news`）從 2026-12-18 起從主機抓一律 HTTP 403。主機在美國，推測是金管會擋境外機房；依規則不繞過。改讀 Sharon Radar 每天 07:05（台北）在 Google Cloud asia-east1 抓好的結果：`json-fsc-news-tw-relay` 讀 `https://storage.googleapis.com/sr-news-917285440461/sources/latest.json` 的 `sources.0.items`（標題、連結、日期）。
+- 每天只更新一次；金管會內文頁同樣擋美國機房，所以只有標題，預篩與評分靠標題。
+- 依賴那支抓取程式的輸出結構：金管會必須是 `sources` 的第一個。程式放在專案檔案 `sharon-radar-news-fetch/fetch.py`，那邊改順序或欄位要一起改這裡。
+- JSON 裡的連結仍是 `&amp;`，`json_list` 讀網址時會解碼成 `&`。
+- 舊的 `rss-fsc-news` 在主機上的開關改不了（`sources.json` 只在第一次匯入時決定開關），會繼續 403；要關請到後台。
+
 ## 之後可加
 - 付費媒體：Gmail 標籤加腳本，推到 `/api/ingest/items`。
 - X 帳號：SocialData，每 1,000 則約 US$0.20，要你同意才開。
