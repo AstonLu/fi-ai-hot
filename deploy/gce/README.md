@@ -117,15 +117,14 @@ git clone https://github.com/AstonLu/fi-ai-hot.git && bash fi-ai-hot/deploy/gce/
 
 ## 手動更新
 
-推新的程式到 main，等 GitHub 打包完成，在主機上跑：
+平常不用：合併到 main 後 Deploy 會自動做。自動部署壞掉時，在主機上跑和 Deploy 一樣的指令，映像檔在主機上 build，不用等 Image 流程：
 
 ```
 cd ~/intel && git pull
-docker compose -f docker-compose.yml -f deploy/gce/compose.gce.yml pull
-docker compose -f docker-compose.yml -f deploy/gce/compose.gce.yml --profile https up -d
+docker compose --profile https up -d --build
 ```
 
-`git pull` 會再問一次 GitHub 帳號與第一把權杖。
+`git pull` 會再問一次 GitHub 帳號與第一把權杖。Image 流程推到 ghcr 的映像檔目前部署沒有用到。
 
 ## 記憶體
 

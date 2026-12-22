@@ -1,5 +1,5 @@
 # Builds the app image on GitHub's runners and pushes it to this repository's GitHub container registry
-# (ghcr.io), so the 1 GB Google Cloud VM only pulls a finished image and never builds one.
+# (ghcr.io). The live host does not use it: Deploy (deploy.yml) builds the image on the host itself.
 # Only GitHub-owned actions, pinned to a full commit SHA; login, build and push use the docker CLI.
 name: Image
 
