@@ -1,0 +1,66 @@
+# Cold read of a pull request, as one step any repository can call.
+# A second model reads only the diff, writes its own summary of what changed, and a separate call
+# compares that with the PR title and description. If they disagree, or the review could not run,
+# the step fails, so the job's check fails and the PR is not merged automatically.
+# The script is cold-read.mjs next to this file; its verdict is kept in one PR comment.
+#
+# The calling job must check out the repository with full history first (fetch-depth: 0) and grant
+# contents: read and pull-requests: write. The job's own id is the check name a ruleset requires
+# (here: cold-read), which is why this is a step and not a reusable workflow: a reusable workflow
+# would rename the check to "<caller job> / <called job>".
+name: Cold read
+description: Compare a pull request's title and description with a summary written from its diff alone.
+
+inputs:
+  anthropic-key:
+    description: Anthropic API key for the reviewer (Claude Haiku)
+    required: true
+  github-token:
+    description: Token that reads the pull request and writes its comment
+    required: false
+    default: ${{ github.token }}
+  pr:
+    description: Pull request number, only for a run started by hand (workflow_dispatch) on the PR's branch
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Read the pull request (started by hand)
+      if: inputs.pr != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR: ${{ inputs.pr }}
+        RUN_SHA: ${{ github.sha }}
+      run: |
+        gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > "$RUNNER_TEMP/pr.json"
+        state=$(jq -r .state "$RUNNER_TEMP/pr.json")
+        head=$(jq -r .head.sha "$RUNNER_TEMP/pr.json")
+        headrepo=$(jq -r .head.repo.full_name "$RUNNER_TEMP/pr.json")
+        if [ "$state" != "open" ] || [ "$headrepo" != "$GITHUB_REPOSITORY" ] || [ "$head" != "$RUN_SHA" ]; then
+          echo "::error::Start this run on the open pull request's own branch: PR #$PR is $state, its head is $head in $headrepo, and this run is on $RUN_SHA."
+          exit 1
+        fi
+        {
+          echo "DISPATCH_PR_NUMBER=$PR"
+          echo "DISPATCH_BASE_SHA=$(jq -r .base.sha "$RUNNER_TEMP/pr.json")"
+          echo "DISPATCH_HEAD_SHA=$head"
+          d="EOF_$(openssl rand -hex 8)"
+          echo "DISPATCH_PR_TITLE<<$d"; jq -r .title "$RUNNER_TEMP/pr.json"; echo "$d"
+          echo "DISPATCH_PR_BODY<<$d"; jq -r '.body // ""' "$RUNNER_TEMP/pr.json"; echo "$d"
+        } >> "$GITHUB_ENV"
+    - name: Cold read
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        COLD_READ_ANTHROPIC_KEY: ${{ inputs.anthropic-key }}
+        REPO: ${{ github.repository }}
+        # A pull_request run reads the event; a run started by hand reads what the step above found.
+        PR_NUMBER: ${{ github.event.pull_request.number || env.DISPATCH_PR_NUMBER }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha || env.DISPATCH_BASE_SHA }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha || env.DISPATCH_HEAD_SHA }}
+        PR_TITLE: ${{ github.event.pull_request.title || env.DISPATCH_PR_TITLE }}
+        PR_BODY: ${{ github.event.pull_request.body || env.DISPATCH_PR_BODY }}
+      run: node "$GITHUB_ACTION_PATH/cold-read.mjs"
