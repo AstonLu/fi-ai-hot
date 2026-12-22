@@ -1,0 +1,28 @@
+# Security updates only. open-pull-requests-limit: 0 turns version updates off; it does not limit
+# security updates, which Dependabot opens when an alert appears (alerts and security updates are
+# switched on in the account's Code security settings). Each ecosystem's security fixes are grouped,
+# so a wave of alerts arrives as few pull requests and costs few Actions minutes.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/"]
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Taipei
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directories: ["/"]
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Taipei
+    open-pull-requests-limit: 0
+    groups:
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
