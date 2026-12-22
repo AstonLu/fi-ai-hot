@@ -14,6 +14,7 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 ## 檢查與合併
 - 每個 PR 跑 Check（typecheck、測試、網頁測試、Docker 啟動）與 Cold read（Claude Haiku 只讀 diff 寫摘要，再和 PR 說明比對，不一致就失敗）。main 有 GitHub ruleset「Cold read」，不能直接推 main，要開 PR。
 - Aston 的規則：檢查全過就可以合併，不用再問他。
+- Cold read 的步驟與腳本在 `.github/actions/cold-read/`，這是唯一一份：personal-cfo-dashboard 用 `AstonLu/fi-ai-hot/.github/actions/cold-read@<sha>` 呼叫它，新 repo 照該資料夾的 README 接上即可。改這份等於改所有 repo 的檢查，別的 repo 要換新 sha 才會用到。
 - Cold read 失敗多半是說明漏寫或寫錯：改說明會自動重跑。2026-12-15 起 21 次裡 7 次失敗（另 4 次是同一 PR 連續觸發被取消），其中 5 次在建這個檢查的 PR #35 本身（早期換過 GitHub Models、Gemini 兩種審查模型）。另 2 次同一個 commit 改說明後就通過：PR #37 說明寫 21財經留在候選，實際刪了其中「金融科技」頻道，是說明不清；PR #39 是誤判，比對模型以為 `'"$RUN_ENV"'` 的引號會讓所有任務失敗，其實這段只是把變數接進 SSH 指令字串，之後各任務都正常。檢查標準沒有放寬。
 
 ## 來源
