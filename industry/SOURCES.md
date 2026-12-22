@@ -1,6 +1,6 @@
 # 來源說明
 
-`sources.json` 共 79 個來源，50 個預設開啟（2026-12-22）。下面「AI」到「Google 新聞搜尋」是 2026-11 第一批的說明；之後加的來源都先在主機預覽過，記在「RSSHub 與候選來源」。主機上每個來源的實際狀態用 Deploy 的 `source-health` 任務看。
+`sources.json` 共 80 個來源，50 個預設開啟（2026-12-22）。下面「AI」到「Google 新聞搜尋」是 2026-11 第一批的說明；之後加的來源都先在主機預覽過，記在「RSSHub 與候選來源」。主機上每個來源的實際狀態用 Deploy 的 `source-health` 任務看。
 
 ## AI
 - `json-aihot-selected`：直接讀 aihot.news 公開 API 的精選（`/api/v1/items?mode=selected&window=24h`），每小時一次，原文連結當作條目網址，跟自己的官方來源可以去重。上線前請先讀 aihot.news 的使用條款，確認允許這樣轉用；回應裡的 attribution 欄位建議保留。
@@ -75,7 +75,7 @@ Google 新聞 RSS 的版權聲明寫明只供個人、非商業的閱讀器使�
 ## RSSHub 與候選來源
 沒有自己 RSS 的中國、香港媒體和顧問公司網站，走同一台主機上的 RSSHub（`docker-compose.yml` 的 `rsshub` 服務，只在內部網路，網址 `http://rsshub:1200/...`）。只用不需要登入、不需要瀏覽器的路由。
 
-新來源先寫進 `source-candidates.json`，在 GitHub Actions 手動跑 Deploy，task 選 `preview`：主機逐一抓一次、不存任何東西，記錄裡列出每個來源抓到幾則、最新日期和前三則標題，失敗的列出原因。抓得到又切題的再搬進 `sources.json`，部署時自動匯入。手動跑時也可以在 `candidates` 欄位直接貼一個來源清單（JSON 陣列），不用先部署；候選加上 `"previewItems": 20` 會印出前 20 則的網址，用來找沒有 RSS 的網頁裡哪些是文章連結。上線後用 task `source-health` 看每個來源的狀態、最後錯誤和 7 天則數。
+新來源先寫進 `source-candidates.json`，在 GitHub Actions 手動跑 Deploy，task 選 `preview`：主機逐一抓一次、不存任何東西，記錄裡列出每個來源抓到幾則、最新日期和前三則標題，失敗的列出原因。抓得到又切題的再搬進 `sources.json`，部署時自動匯入。手動跑時也可以在 `candidates` 欄位直接貼一個來源清單（JSON 陣列），不用先部署；候選加上 `"previewItems": 20` 會印出前 20 則的網址，用來找沒有 RSS 的網頁裡哪些是文章連結。上線後用 task `source-health` 看每個來源的狀態、最後錯誤和 7 天則數；要開或關主機上某個來源，用 task `source-enabled`，在 `source` 填來源 id、勾或不勾 `enabled`。
 
 2026-12-20 主機預覽後加進 `sources.json` 的 11 個：移動支付網、雷峰網金融科技、量子位金融標籤、36氪搜尋「金融AI」、第一財經金融、晚點、德勤中國金融服務、中央社產經、iThome（`rss-ithome-tw`，舊的 `rss-ithome` 已在主機上，改不了開關，所以另開一個）、機器之心與新智元公眾號（公開的 Wechat2RSS 服務，不用登入微信）。
 
@@ -100,7 +100,7 @@ Google 新聞 RSS 的版權聲明寫明只供個人、非商業的閱讀器使�
 - 每天只更新一次；金管會內文頁同樣擋美國機房，所以只有標題，預篩與評分靠標題。
 - 依賴那支抓取程式的輸出結構：金管會必須是 `sources` 的第一個。程式放在專案檔案 `sharon-radar-news-fetch/fetch.py`，那邊改順序或欄位要一起改這裡。
 - JSON 裡的連結仍是 `&amp;`，`json_list` 讀網址時會解碼成 `&`。
-- 舊的 `rss-fsc-news` 在主機上的開關改不了（`sources.json` 只在第一次匯入時決定開關），會繼續 403；要關請到後台。
+- 舊的 `rss-fsc-news` 已關閉（2026-12-22）：`sources.json` 標為關閉，主機上用 Deploy 的 `source-enabled` 任務關掉（`sources.json` 只在第一次匯入時決定開關，之後改開關都用這個任務）。
 
 ## 之後可加
 - 付費媒體：Gmail 標籤加腳本，推到 `/api/ingest/items`。
