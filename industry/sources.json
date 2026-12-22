@@ -837,7 +837,7 @@
       ],
       "site_fulltext": true,
       "syndicate_fulltext": false,
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "json-fsc-news-tw-relay",
