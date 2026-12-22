@@ -840,6 +840,34 @@
       "enabled": true
     },
     {
+      "id": "json-fsc-news-tw-relay",
+      "name": "金管會 新聞稿（台灣抓取）",
+      "kind": "json_list",
+      "config": {
+        "url": "https://storage.googleapis.com/sr-news-917285440461/sources/latest.json",
+        "itemsPath": "sources.0.items",
+        "titlePaths": [
+          "title"
+        ],
+        "urlTemplate": "{raw:url}",
+        "publishedAtPath": "published",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "fsc-tw",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "監理",
+        "台灣"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
       "id": "rss-insureai-wire",
       "name": "InsureAI Wire",
       "kind": "rss",

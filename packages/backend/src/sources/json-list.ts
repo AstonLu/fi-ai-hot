@@ -3,7 +3,7 @@ import { credential } from "../config.ts";
 import { languageHeaders, requireOk } from "../lib/http-fetch.ts";
 import { JINA_PREFIX, jinaRead } from "../providers/jina.ts";
 import { fetchListing } from "./listing-fetch.ts";
-import { collapseWhitespace, stripTags } from "../lib/text.ts";
+import { collapseWhitespace, decodeEntities, stripTags } from "../lib/text.ts";
 import { readPublicationDate, type PublicationDate } from "./dates.ts";
 import { FetchError, type Candidate, type SourceRow } from "./types.ts";
 
@@ -217,7 +217,9 @@ export async function fetchJsonList(source: SourceRow): Promise<Candidate[]> {
     if (c.minNumeric && !(Number(getPath(item, c.minNumeric.path)) >= Number(c.minNumeric.min))) continue;
     const title = firstString(item, c.titlePaths);
     const linkedUrl = c.urlTemplate && renderTemplate(c.urlTemplate, item);
-    const url = linkedUrl || (c.urlTemplateFallback && renderTemplate(c.urlTemplateFallback, item));
+    const rendered = linkedUrl || (c.urlTemplateFallback && renderTemplate(c.urlTemplateFallback, item));
+    // Some feeds and relays carry links still HTML-escaped ("?a=1&amp;b=2"); the address is the decoded one.
+    const url = rendered ? decodeEntities(rendered) : rendered;
     if (!title || !url) continue;
     const externalId = c.externalIdPath ? getPath(item, c.externalIdPath) : null;
     const summary = firstString(item, c.summaryPaths);

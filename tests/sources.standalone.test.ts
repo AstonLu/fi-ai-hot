@@ -44,6 +44,7 @@ const pages: Record<string, () => string> = {
     { slug: "first", title: "First [draft] post", categories: ["sglang", "news"] }, { slug: "second", title: "Second post", meta: { tags: [["a"]] } },
   ])},"after":["x"]}]\n`)}])</script></body></html>`,
   // A list API that gives calendar days as yyyymmdd.
+  "/escaped-links.json": () => JSON.stringify({ sources: [{ items: [{ title: "新聞稿", url: "https://example.org/home.jsp?id=96&amp;dataserno=202612210002&amp;dtable=News" }] }] }),
   "/days.json": () => JSON.stringify({ data: { list: [{ seq: 695, ttl: "MCFlow", day: "20260922" }, { seq: 1, ttl: "Bad day", day: "20260230" }] } }),
   // Google Developers Blog: no date in the feed or in meta tags, only in JSON-LD.
   "/ld-post": () =>
@@ -287,6 +288,11 @@ test("a time without a zone is read in the source's offset, in JSON lists and in
 test("posts embedded in a flight payload keep their own arrays and brackets inside strings", async () => {
   const posts = await fetchJsonList({ id: "test-json", config: { url: `${site}/flight`, mode: "html_json_key", jsonKey: "posts", titlePaths: ["title"], urlTemplate: "https://example.org/blog/{slug}" } } as never);
   assert.deepEqual(posts.map((c) => [c.title, c.url]), [["First [draft] post", "https://example.org/blog/first"], ["Second post", "https://example.org/blog/second"]]);
+});
+
+test("a link still HTML-escaped in the JSON is read as the address it stands for", async () => {
+  const [item] = await fetchJsonList({ id: "test-json", config: { url: `${site}/escaped-links.json`, itemsPath: "sources.0.items", titlePaths: ["title"], urlTemplate: "{raw:url}" } } as never);
+  assert.equal(item?.url, "https://example.org/home.jsp?id=96&dataserno=202612210002&dtable=News");
 });
 
 test("dates in yyyymmdd and in JSON-LD are read", async () => {
