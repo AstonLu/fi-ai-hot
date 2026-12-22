@@ -29,7 +29,7 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 - 改門檻或提示詞後要重評，用 Deploy 的 `rescore`，會花模型費。
 
 ## 待辦
-- 在公司（凱基）電腦完整顯示整站：還不知道公司網路有沒有擋 fin-ai.astonlu.com。網站所有資源都來自這個網域（圖片走自家 `/api/img-proxy`，有簽章、會過期，不是開放代理），所以只看這一個網域放不放行。不用鏡像網域繞過公司過濾。
+- 公司（凱基）那邊拿得到文章：2026-12-22 Aston 改成只要公司端拿得到資料，不一定要開這個網址。站上加了 `/feed/plain.xml`（模組 `modules/plain-feed`）：連結指向原文、內容是純文字摘要加推薦理由與分數、時間是收進本站的時間，給 Power Automate 的 RSS 觸發寫進 SharePoint 清單。Power Automate 從微軟雲端抓，不經公司網路；公司租用戶若封鎖 RSS 連接器就停，不繞。
 - 金管會新聞稿 RSS 403：已改讀 Sharon Radar 在台灣機房每天抓的結果（`json-fsc-news-tw-relay`，見 `industry/SOURCES.md`）。舊的 `rss-fsc-news` 還開著、會繼續 403，要從後台關。
 
 2026-12-08 三方評鑑留下的，未逐項重新確認：
