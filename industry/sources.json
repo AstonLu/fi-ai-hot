@@ -1680,6 +1680,52 @@
       "enabled": true
     },
     {
+      "id": "gnews-cn-payment-agent",
+      "name": "Google 新聞：中國支付與智能體",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://news.google.com/rss/search?q=(%E6%94%AF%E4%BB%98%20OR%20%E9%93%B6%E8%81%94%20OR%20%E6%94%AF%E4%BB%98%E5%AE%9D%20OR%20%E8%B4%A2%E4%BB%98%E9%80%9A%20OR%20%E6%95%B0%E5%AD%97%E4%BA%BA%E6%B0%91%E5%B8%81)%20%E6%99%BA%E8%83%BD%E4%BD%93%20-site:mpaypass.com.cn%20when:7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "Google新聞",
+        "中國",
+        "金融科技"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
+      "id": "gnews-cn-fintech-llm",
+      "name": "Google 新聞：中國金融科技大模型落地",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://news.google.com/rss/search?q=%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%20(%E5%A4%A7%E6%A8%A1%E5%9E%8B%20OR%20%E6%99%BA%E8%83%BD%E4%BD%93)%20(%E8%90%BD%E5%9C%B0%20OR%20%E4%B8%8A%E7%BA%BF%20OR%20%E5%8F%91%E5%B8%83)%20-site:mpaypass.com.cn%20when:7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "_aihot": {
+          "initialBackfillLimit": 8
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "Google新聞",
+        "中國",
+        "金融科技"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false,
+      "enabled": true
+    },
+    {
       "id": "gnews-hk-fin-ai",
       "name": "Google 新聞：香港金融 AI",
       "kind": "rss",
