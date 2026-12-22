@@ -1,0 +1,36 @@
+# 今非昔比（fi-ai-hot）現況
+
+更新：2026-12-22。這份只記這個站自己的實況；框架本身的說明看 README 與 `docs/`。
+
+## 一句話
+fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到一般企業導入 AI；一般 AI 新聞不收。程式是 AIHOT 開源框架（MIT）的分支，站名、Logo 不用 AIHOT。
+
+## 主機與部署
+- Google Cloud 專案 `fi-ai-hot`，主機 `intel`（e2-small，us-west1-b），Docker Compose：Postgres、api、worker、web、RSSHub（只在內部網路，384 MB）、Caddy（HTTPS）。
+- 合併到 main 後 Check 通過，Deploy 工作流程用 Workload Identity 登入主機，`git pull` 後在主機上 `docker compose --profile https up -d --build`，再套用 `sources.json` 的全文與門檻類別，最後確認首頁與 API 有回應。一次約 7 到 15 分鐘。
+- 注意：`deploy/gce/README.md` 和 Image 工作流程的註解寫的是「主機只下載 ghcr 映像檔」，實際部署是在主機上 build；Image 工作流程仍會推映像檔，但部署沒用到。
+- Deploy 手動任務（Actions 的 workflow_dispatch，不用登入主機）：`rescore`（重評近 N 天，會花模型費）、`score-export`（唯讀匯出評分）、`preview`（抓候選來源，不存；可在 `candidates` 欄位直接貼 JSON 清單）、`source-health`（唯讀列出每個來源的狀態與 7 天則數）。
+
+## 檢查與合併
+- 每個 PR 跑 Check（typecheck、測試、網頁測試、Docker 啟動）與 Cold read（Claude Haiku 只讀 diff 寫摘要，再和 PR 說明比對，不一致就失敗）。main 有 GitHub ruleset「Cold read」，不能直接推 main，要開 PR。
+- Aston 的規則：檢查全過就可以合併，不用再問他。
+- Cold read 失敗多半是說明漏寫或寫錯：改說明會自動重跑。2026-12-15 起 21 次裡 7 次失敗（另 4 次是同一 PR 連續觸發被取消），其中 5 次在建這個檢查的 PR #35 本身（早期換過 GitHub Models、Gemini 兩種審查模型），2 次是說明確實沒寫清楚，補說明後通過。
+
+## 來源
+- `industry/sources.json` 79 筆、50 筆開啟；主機資料庫另有在後台手動加的 Google 新聞查詢，以 `source-health` 為準。
+- 2026-12-22 03:32 UTC `source-health`：主機上 110 個來源、83 個開啟；75 個正常，6 個偶發失敗（4 個 Google 新聞查詢回 429，21財經、德勤中國逾時），1 個持續失敗：金管會新聞稿 RSS 從 2026-12-18 起連續 17 次 HTTP 403。grok-x 是外部推送，沒有抓取狀態。
+- 新來源流程：先用 Deploy 的 `preview` 試抓，抓得到、切題的才寫進 `sources.json`；合併後自動匯入。採用與不採用的理由記在 `industry/SOURCES.md`。
+- 中國：RSSHub 路由（移動支付網、雷峰網金融科技、量子位金融、36氪、第一財經、晚點、德勤、麥肯錫中國、21財經）、官網 RSS（未央網、智東西）、甲子光年網頁列表、機器之心與新智元（公開 Wechat2RSS）、7 個簡中 Google 新聞查詢。零壹財經從主機連不上；WeRSS 要掃碼登入微信，不部署，也不用 Aston 自己的微信。
+- 香港：1 個繁中 Google 新聞查詢。南華早報、財新、香港經濟日報、明報試過沒加（理由見 `industry/SOURCES.md`）。
+
+## 評分
+- 模型與提示詞在 `site/models.ts`、`industry/prompts/`；門檻在 `industry/selection.ts`，2026-12-14 用兩週 4,932 篇評分重校（PR #32、#33）。
+- 改門檻或提示詞後要重評，用 Deploy 的 `rescore`，會花模型費。
+
+## 待辦
+- 金管會新聞稿 RSS 403：主機在美國，可能被擋境外機房 IP；依規則不繞過，要另找來源（例如台灣境內抓取的資料）再決定。
+
+2026-12-08 三方評鑑留下的，未逐項重新確認：
+- 同一事件去重召回不足（Backbase、盈透接 Claude、FCA 指引曾各出現兩則）。
+- 首頁排序、手機首屏與 logo 圖過大、卡片成熟度標籤、關於頁揭露評分規則。
+- 高盛一則摘要是簡體字（AI Weekly 來源）。

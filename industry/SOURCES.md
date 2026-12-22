@@ -1,6 +1,6 @@
-# 第一批來源說明
+# 來源說明
 
-`sources.json` 共 54 個來源，25 個預設開啟。所有網址都還沒有實際連線驗證，上線後請在後台「來源」頁逐一按「預覽抓取」，抓到的是文章而不是導覽列、日期正確再留著。
+`sources.json` 共 79 個來源，50 個預設開啟（2026-12-22）。下面「AI」到「Google 新聞搜尋」是 2026-11 第一批的說明；之後加的來源都先在主機預覽過，記在「RSSHub 與候選來源」。主機上每個來源的實際狀態用 Deploy 的 `source-health` 任務看。
 
 ## AI
 - `json-aihot-selected`：直接讀 aihot.news 公開 API 的精選（`/api/v1/items?mode=selected&window=24h`），每小時一次，原文連結當作條目網址，跟自己的官方來源可以去重。上線前請先讀 aihot.news 的使用條款，確認允許這樣轉用；回應裡的 attribution 欄位建議保留。
@@ -10,7 +10,7 @@
 - 監理：Fed 演講與新聞稿（開啟）、Bank of England、FSB、BIS（關閉，網址待確認）、金管會新聞稿（網頁列表，選擇器是猜的，關閉）。
 - 國際媒體：Banking Dive、PYMNTS（開啟）；Finextra、Fintech Futures、The Financial Brand、Payments Dive、Insurance Journal（關閉）。2026-11-26 重測：Finextra、Fintech Futures、The Financial Brand 從本機和主機都被 Cloudflare 擋（HTTP 403），不繞過；Payments Dive 回 200，但近 30 天 10 則沒有一則講 AI。這四個維持關閉。
 - 電子報：Fintech Business Weekly、Net Interest、Fintech Brainfood（開啟）、This Week in Fintech（關閉）。只收公開版，付費全文之後走 Gmail 標籤轉進來。
-- 台灣：iThome（開啟）、數位時代（關閉）。
+- 台灣：iThome（舊的 `rss-ithome` 在主機上是關閉的，2026-12-20 另開 `rss-ithome-tw`）、數位時代（官方 RSS 404，RSSHub 路由 0 則，沒加）。
 
 ## Google 新聞搜尋
 金融業導入 AI 的案例以英文報導最多、最早，台灣金控、銀行、保險的中文報導次之，日文選用。這些都靠 Google 新聞搜尋的 RSS 補上。在後台新增 `rss` 來源，`feedUrl` 填搜尋網址：`https://news.google.com/rss/search?q=<查詢，URL 編碼>&<語言參數>`。`when:7d` 的冒號不要編碼。
