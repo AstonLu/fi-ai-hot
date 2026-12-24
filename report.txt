@@ -1,0 +1,12 @@
+webkit slides 4
+webkit after 8s at 1
+webkit paused stays true
+webkit small targets []
+webkit hero {"x":16,"y":60,"width":361,"height":341.0625} width 393
+webkit times ["09:24","09:24","08:46","08:25","06:02","發布 12月23日","04:00","02:57","12月23日","12月23日","12月23日","12月23日","事件 12月11日","12月23日","12月23日","事件 12月10日","事件 12月21日","12月23日","12月23日","12月23日"]
+chromium slides 4
+chromium after 8s at 1
+chromium paused stays true
+chromium small targets []
+chromium hero {"x":16,"y":60,"width":361,"height":341.0625} width 393
+chromium times ["09:24","09:24","08:46","08:25","06:02","發布 12月23日","04:00","02:57","12月23日","12月23日","12月23日","12月23日","事件 12月11日","12月23日","12月23日","事件 12月10日","事件 12月21日","12月23日","12月23日","12月23日"]
