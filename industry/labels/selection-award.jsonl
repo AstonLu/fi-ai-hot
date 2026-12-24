@@ -1,0 +1,20 @@
+{"id": "e65y7fnas4w0a303s4jzqoohq", "title": "中國平安獲金融科技發展獎 11 項，AI 核心業務場景奪一等獎", "decision": "reject", "stratum": "award", "why": "多獎彙整，AI項目未寫流程", "split": "development"}
+{"id": "f2n8grzl079n4jh74vc1w9uy9", "title": "招商基金兩項科技成果獲中國人民銀行2025年度金融科技發展獎三等獎", "decision": "select", "stratum": "award", "why": "債券交易驗券自動化率超95%", "split": "development"}
+{"id": "gzggvfyb8ja3251eaw7ymkyfa", "title": "平安產險山東分公司健康業務 AI 代理獲華彩杯算力大賽二等獎", "decision": "select", "stratum": "award", "why": "福利諮詢回應3小時變5秒", "split": "development"}
+{"id": "uct8hzwu7t4ant1pfs6m7pus1", "title": "通聯支付獲2026澎湃新聞 TOP 金融榜「年度 AI+金融發展樣本」", "decision": "select", "stratum": "award", "why": "智能體已上線，對帳由天縮至小時", "split": "development"}
+{"id": "ht36ljtmnl0hk4jfaws2geh73", "title": "平安銀行獲三項金融科技發展獎，數位金融創新再獲肯定", "decision": "select", "stratum": "award", "why": "原文有市場風險智能體與做市機器人數字", "split": "development"}
+{"id": "eqdwqow1an26843s43i2ypejk", "title": "羅賓斯科技獲台北金融科技獎新創組優勝 保險AI附條款出處", "decision": "either", "stratum": "award", "why": "新創自述，客戶未具名但千人使用", "split": "development"}
+{"id": "uzwid797q0kklgoe72ybuh6lt", "title": "台新銀行AI徵信平台與Richart、LUNA專案獲菁業獎優等", "decision": "select", "stratum": "award", "why": "徵信生成式AI四道防線與名單成效", "mustKeep": true, "split": "development"}
+{"id": "rwks8l0m0e4w187yzm7jy6rob", "title": "中信銀行獲頒「2026國家人才發展獎」傑出個案獎 打造金融業AI人才發展體系", "decision": "reject", "stratum": "award", "why": "人才職系與課程，無AI業務流程", "split": "development"}
+{"id": "t8kd9y5je9l8bhj1sblhttiog", "title": "富邦證券客服中心導入 AI 客服獲 CSEA 最佳 AI 智慧應用團隊獎", "decision": "select", "stratum": "award", "why": "AI客服63萬人次，日誌作業減75%", "mustKeep": true, "split": "development"}
+{"id": "fqg2foleoqvsnssiyw1ca8gv2", "title": "台新新光金控、台新銀行獲2026台灣AI影響力大獎", "decision": "select", "stratum": "award", "why": "推薦引擎導入後轉換率增24%", "split": "development"}
+{"id": "hbcaxorow66491fpcwb14vvzb", "title": "國泰產險 AI 理賠獲 Gartner 2026 保險創新獎 為台灣保險業唯一", "decision": "select", "stratum": "award", "why": "判決估損效率增3倍差異降66.7%", "mustKeep": true, "split": "development"}
+{"id": "xrzyqxgkwmbd0poxcex3ponm8", "title": "台新銀行 AI 企業徵信與 Richart 卡專案獲菁業獎雙優等", "decision": "select", "stratum": "award", "why": "徵信生成式AI四道防線與名單成效", "split": "development"}
+{"id": "unvp5swtbg1ucdxbhdcsl8afi", "title": "中信銀行獲頒「2026國家人才發展獎」 推動「AI驅動職系重構」", "decision": "reject", "stratum": "award", "why": "人才職系與課程，無AI業務流程", "split": "development"}
+{"id": "jr16u3m7y32nhyvriexg76cfv", "title": "台新新光金控、台新銀同獲台灣AI影響力大獎 智慧推薦轉換率增24%", "decision": "select", "stratum": "award", "why": "推薦引擎導入後轉換率增24%", "split": "development"}
+{"id": "ffccmi43vtfhmhpx8t2tgamee", "title": "中信銀獲頒「2026國家人才發展獎」傑出個案獎，打造金融業AI人才發展體系", "decision": "reject", "stratum": "award", "why": "人才職系與課程，無AI業務流程", "split": "development"}
+{"id": "aavmw05qh5lzhb7rxlafpzn1p", "title": "HOYA BIT 榮獲 2026 台北金融科技獎 金融級 AI Agent 接軌國際龍頭", "decision": "reject", "stratum": "award", "why": "新創自述，僅驗證情境未上線", "split": "development"}
+{"id": "n4ax71b6yqzhhvdwr9tp757fj", "title": "信銀理財「萬象」現券交易智能體獲「金信通」權威獎項", "decision": "reject", "stratum": "award", "why": "只有全鏈條形容，無上線無數字", "split": "development"}
+{"id": "i1ik31nbth03nom6favham4qx", "title": "新光人壽AI管理系統獲ISO/IEC 42001認證 為台灣首家壽險業者", "decision": "select", "stratum": "control", "why": "認證稿但AI客服157萬人次精確率99%", "split": "development"}
+{"id": "pf7tuttyovpgwhswwzn9s5dr7", "title": "工商銀行雄安分行申請大模型與 Agent 信貸風控創新應用", "decision": "select", "stratum": "control", "why": "工行信貸風控代理設計與資料控管", "split": "development"}
+{"id": "cvyi8xgfveutjw8jon19nkf0a", "title": "深圳農商銀行申請 AI 大模型貸前盡調創新應用", "decision": "select", "stratum": "control", "why": "貸前盡調大模型流程具體，公示階段", "split": "development"}
