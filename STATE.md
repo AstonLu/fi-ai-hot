@@ -1,6 +1,6 @@
 # 今非昔比（fi-ai-hot）現況
 
-更新：2026-12-22。這份只記這個站自己的實況；框架本身的說明看 README 與 `docs/`。
+更新：2026-12-24。這份只記這個站自己的實況；框架本身的說明看 README 與 `docs/`。
 
 ## 一句話
 fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到一般企業導入 AI；一般 AI 新聞不收。程式是 AIHOT 開源框架（MIT）的分支，站名、Logo 不用 AIHOT。
@@ -17,6 +17,12 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 - Aston 的規則：檢查全過就可以合併，不用再問他。
 - Cold read 的步驟與腳本在 `.github/actions/cold-read/`，這是唯一一份：personal-cfo-dashboard 用 `AstonLu/fi-ai-hot/.github/actions/cold-read@<sha>` 呼叫它，新 repo 照該資料夾的 README 接上即可。改這份等於改所有 repo 的檢查，別的 repo 要換新 sha 才會用到。
 - Cold read 失敗多半是說明漏寫或寫錯：改說明會自動重跑。2026-12-15 起 21 次裡 7 次失敗（另 4 次是同一 PR 連續觸發被取消），其中 5 次在建這個檢查的 PR #35 本身（早期換過 GitHub Models、Gemini 兩種審查模型）。另 2 次同一個 commit 改說明後就通過：PR #37 說明寫 21財經留在候選，實際刪了其中「金融科技」頻道，是說明不清；PR #39 是誤判，比對模型以為 `'"$RUN_ENV"'` 的引號會讓所有任務失敗，其實這段只是把變數接進 SSH 指令字串，之後各任務都正常。檢查標準沒有放寬。
+
+## 套件漏洞
+2026-12-24 `npm audit`：0 critical、6 high、1 moderate，全部來自下面兩個沒有相容修補版的套件，已接受。
+- `domutils` 3.2.2（cheerio 1.2.0 與 linkedom 的 htmlparser2 10 底下；audit 連帶把 `cheerio`、`cheerio-select`、`css-select`、`htmlparser2`、`linkedom` 列為 high）：3.x 沒有修補版。不要用 overrides 換成 4.x：4.x 不再匯出 `isTag`，cheerio 的選擇器會全部壞掉。特製的深層巢狀網頁可能讓解析變慢或堆疊溢位（用 2 萬層標記試過，會溢位）；溢位只讓該來源那次抓取失敗，要被抓到也得先是我們自己選的來源。沒有擋的是直接解析原始網頁的地方（例如 `sources/web-list.ts`）；內文清洗（sanitize-html）在 1000 層就停。linkedom 沒有用到這個 3.2.2，它的選擇器走已修補的 4.1.2。
+- `css-what` 6.2.2（cheerio 底下）：6.x 沒有修補版。要由外部控制 CSS 選擇器才會發生，本站交給 cheerio 的選擇器只來自程式碼與來源設定。
+- 等 cheerio 出新版再重看。
 
 ## 來源
 - `industry/sources.json` 80 筆、50 筆開啟；主機資料庫另有在後台手動加的 Google 新聞查詢，以 `source-health` 為準。

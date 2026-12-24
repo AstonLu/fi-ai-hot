@@ -267,6 +267,12 @@ test("hidden page parts are dropped whole, and a news page's closing blocks are 
   assert.equal(trimTrailingChrome(article), article);
 });
 
+test("a body nested tens of thousands of levels deep is cut short, keeping the text before it", () => {
+  const html = sanitizeBody(`<p>Kept paragraph.</p>${"<blockquote>".repeat(50_000)}`);
+  assert.match(html, /^<p>Kept paragraph\.<\/p>/);
+  assert.ok(html.split("<blockquote>").length <= 1001, "depth is capped");
+});
+
 test("noise words match whatever their case", () => {
   // 笔记本 is noise, but the lower-case exemption agent keeps a post about an Agent product.
   const source = { config: { ingestNoiseFilter: { dropMarkers: ["笔记本", "iphone"], keepIfMatches: ["agent"] } } } as never;
