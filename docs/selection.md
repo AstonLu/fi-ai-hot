@@ -87,6 +87,20 @@ node --env-file=.env scripts/eval-selection.ts --gold .data/gold.jsonl --split d
 
 同一次评测里，不同样本渲染出完全相同的评分输入时，只共享模型的评分结果，各样本仍按自己的预筛结果、信源分级门槛和标注独立计分；失败的结果也在这次运行里共享，这样第一次跑和用已有结果重跑覆盖的样本一样。重复运行会复用已有回执。报告里的 token 用量和平均耗时，按相关回执的全部请求尝试汇总，解析失败后的重试也算在内；用已有结果重跑时，显示的是这些回执累计的用量，不代表这次新增的费用。
 
+### 用已收进来的文章做标注：`industry/labels/`
+
+样本已经在站里时，不用把正文抄进样本文件：`industry/labels/` 只存文章 id、公开标题和标注，正文从数据库读，所以可以进 Git，标错了直接改那一行。
+
+- `selection-*.jsonl`：每行一篇，`decision` 是 `select`／`reject`／`either`，`stratum` 是类型，`why` 是理由，`mustKeep` 标出规则改严时最不能误伤的。
+- `duplicates-*.jsonl`：每行两篇，`relation` 是 `same`（读者看一张卡片就够）或 `different`。
+
+```bash
+node --env-file=.env scripts/eval-labels.ts --what duplicates --split development   # 两两比对，和“精选里一条新闻一张卡片”用的是同一套问法和门槛
+node --env-file=.env scripts/eval-labels.ts --what selection --split development    # 预筛加两次评分
+```
+
+不改动任何文章，只写付费回执；内容和提示词都没变的请求直接用已有回执。用 GitHub 部署时，可以在 Deploy 的 `eval` 任务填分支名，拿那个分支的提示词和标注在主机上试，合并前就看到前后差别。改动只会让精选变少时，`scripts/rescore.ts --shown` 只重评现在在精选里的文章。
+
 ### 3. 看错例，改标准，再跑
 
 在后台 SelectBench 里逐条看判错的资料和模型给的理由：
