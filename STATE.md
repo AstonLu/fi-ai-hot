@@ -19,7 +19,7 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 
 ## 套件漏洞
 2026-12-24 `npm audit`：0 critical、6 high、1 moderate，全部來自下面兩個沒有相容修補版的套件，已接受。
-- `domutils` 3.2.2（cheerio 1.2.0 與 linkedom 的 htmlparser2 10 底下；audit 連帶把 `cheerio`、`cheerio-select`、`css-select`、`htmlparser2`、`linkedom` 列為 high）：3.x 沒有修補版。不要用 overrides 換成 4.x：4.x 不再匯出 `isTag`，cheerio 的選擇器會全部壞掉。特製的深層巢狀網頁可能讓解析變慢或失敗；出錯只讓該來源那次抓取失敗，要被抓到也得先是我們自己選的來源。進站的內文先經 sanitize-html，它在 1000 層就停。linkedom 只用 htmlparser2 的解析器，沒有用到 `domutils`。
+- `domutils` 3.2.2（cheerio 1.2.0 與 linkedom 的 htmlparser2 10 底下；audit 連帶把 `cheerio`、`cheerio-select`、`css-select`、`htmlparser2`、`linkedom` 列為 high）：3.x 沒有修補版。不要用 overrides 換成 4.x：4.x 不再匯出 `isTag`，cheerio 的選擇器會全部壞掉。特製的深層巢狀網頁可能讓解析變慢或堆疊溢位（用 2 萬層標記試過，會溢位）；溢位只讓該來源那次抓取失敗，要被抓到也得先是我們自己選的來源。沒有擋的是直接解析原始網頁的地方（例如 `sources/web-list.ts`）；內文清洗（sanitize-html）在 1000 層就停。linkedom 沒有用到這個 3.2.2，它的選擇器走已修補的 4.1.2。
 - `css-what` 6.2.2（cheerio 底下）：6.x 沒有修補版。要由外部控制 CSS 選擇器才會發生，本站交給 cheerio 的選擇器只來自程式碼與來源設定。
 - 等 cheerio 出新版再重看。
 
