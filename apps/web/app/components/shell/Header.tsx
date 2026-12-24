@@ -9,6 +9,8 @@ import { Link } from "../../lib/link";
 import { pagePath, useLocale, useT } from "../../lib/i18n";
 import { headerItems, navIsActive } from "./nav";
 import { MoreMenu } from "./MoreMenu";
+import { BarButton } from "./PhoneBar";
+import { IconSearch } from "../icons";
 
 /** True while the changelog has an entry newer than the one this reader last opened; never on English pages, which have no changelog. */
 export function useChangelogDot(latestVersion: string | null): boolean {
@@ -36,6 +38,16 @@ export function SearchButton({ className = "" }: { className?: string }) {
     <button type="button" onClick={(event) => openSearch("", event.currentTarget)} className={`btn btn-brand shrink-0 ${className}`}>
       {t("搜尋", "Search")}
     </button>
+  );
+}
+
+/** Search on the phone bar, as a plain icon: the banner under it carries the page's colour. */
+export function SearchIconButton() {
+  const t = useT();
+  return (
+    <BarButton label={t("搜尋", "Search")} onClick={(event) => openSearch("", event.currentTarget)}>
+      <IconSearch size={22} />
+    </BarButton>
   );
 }
 

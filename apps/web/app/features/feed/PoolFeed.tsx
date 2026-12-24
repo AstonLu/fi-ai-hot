@@ -110,7 +110,7 @@ export function PoolFeed({ initial, api, pageHref }: {
     }
   }, [api]);
 
-  const pages = useMemo<BoardEntry[][]>(() => state.pages.map((p) => p.map((item) => ({ key: item.id, item, group: null }))), [state.pages]);
+  const pages = useMemo<BoardEntry[][]>(() => state.pages.map((p) => p.map((item) => ({ key: item.id, item, group: null, listedAt: item.timelineAt }))), [state.pages]);
   const hasMore = state.page < state.pageCount;
   return (
     <>

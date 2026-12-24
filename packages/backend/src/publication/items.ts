@@ -286,10 +286,13 @@ export function toItemSummary(row: ItemRow): ItemSummary {
 
 /**
  * The picture a report's card shows. The site shows an article's pictures where its source allows full text;
- * for the sources in `allowed` (POLICY.coverSources) its card has one beside the summary too.
+ * for the sources in `allowed` (POLICY.coverSources) its card has one beside the summary too. A source's
+ * stand-in picture (POLICY.notCovers) is none.
  */
 export function cardPicture(row: Pick<ItemRow, "source_id" | "body_mode" | "card_picture">, allowed: "all" | readonly string[] = POLICY.coverSources): MediaView | null {
   if (!row.card_picture || !(row.body_mode === "full" || allowed === "all" || allowed.includes(row.source_id))) return null;
+  const { url } = row.card_picture;
+  if (POLICY.notCovers.some((pattern) => pattern.test(url))) return null;
   return mediaView(row.card_picture, "thumb", true);
 }
 

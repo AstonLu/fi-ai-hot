@@ -105,6 +105,9 @@ const article = async (marker: string, extra: Record<string, unknown> = {}) =>
     sourceId: SOURCE, url: `https://example.com/${marker}-${T}`, title: `${marker} model release ${T}`, bodyText: `${marker}: ${LONG} (${T})`,
     bodyStatus: "ok", via: "fetch", publishedAt: new Date("2026-09-28T01:02:03Z"), ...extra,
   } as never)).articleId;
+// The site's own list is set aside: the stubs' answers are in simplified Chinese, which it sends back.
+const WORDING = READER_WORDING as Array<readonly [RegExp, string]>;
+WORDING.length = 0;
 const calls = (marker: string) => requests.filter((r) => r.marker === marker).map((r) => r.step);
 const row = async (id: string) =>
   (await sql<{ selected: boolean; relevance: string; score: string | null; title_zh: string; reason_zh: string | null; category: string | null; tags: string[]; subjects: string[]; receipt_ids: string[]; output: Record<string, any> }[]>`
@@ -129,8 +132,8 @@ test("a selected item: prefilter, two scores, the content understanding and the 
 });
 
 test("a word the site keeps from readers goes back once to be changed; copy without one is not sent", async () => {
-  // A word only this test bans: the pack's list is the site's own (empty in the template).
-  (READER_WORDING as Array<readonly [RegExp, string]>).push([/禁用词/u, "换一个说法"]);
+  // A word only this test bans.
+  WORDING.push([/禁用词/u, "换一个说法"]);
   try {
     const id = await article("WORDY");
     await analyzeArticle(id);
@@ -141,12 +144,12 @@ test("a word the site keeps from readers goes back once to be changed; copy with
     assert.ok(sent.user.includes("标题用了“禁用词”") && sent.user.includes("推薦理由用了“禁用词”"), "each use named");
     assert.ok(!requests.some((q) => q.step === "wording" && q.marker !== "WORDY"), "the other items' copy uses none");
   } finally {
-    (READER_WORDING as Array<readonly [RegExp, string]>).pop();
+    WORDING.pop();
   }
 });
 
 test("the first copy stands when the provider refuses the mend, the mend changes a number or leaves as many such words", async () => {
-  (READER_WORDING as Array<readonly [RegExp, string]>).push([/禁用词/u, "换一个说法"]);
+  WORDING.push([/禁用词/u, "换一个说法"]);
   try {
     for (const marker of ["REFUSAL", "RENUMBER", "UNMENDED"]) {
       const id = await article(marker);
@@ -158,7 +161,7 @@ test("the first copy stands when the provider refuses the mend, the mend changes
       assert.equal(receipt!.status, marker === "REFUSAL" ? "failed" : "completed", `${marker}: the mend's receipt`);
     }
   } finally {
-    (READER_WORDING as Array<readonly [RegExp, string]>).pop();
+    WORDING.pop();
   }
 });
 
@@ -336,7 +339,7 @@ const shutdownProvider = await stub(async (_hit, request) => {
   const content = step === "prefilter" ? { label: "PASS", reason: "AI model release" }
     : step === "score" ? { attentionScore: SELECTING_SCORE }
       : step === "structure" ? { category: "fin-ai", tags: ["模型發布"], subjects: [], fact: { title: "新模型发布" } }
-        : { itemType: "model_release", authorRole: "principal", tags: ["模型發布"], editorialJudgment: "模型有明确的能力提升", titleZh: `新模型发布 ${T}`, summaryZh: "模型发布并提供了评测和价格。" };
+        : { itemType: "model_release", authorRole: "principal", tags: ["模型發布"], editorialJudgment: "模型有明確的能力提升", titleZh: `新模型發布 ${T}`, summaryZh: "模型發布並提供了評測和價格。" };
   return { id: `stub-${active.calls.length}`, choices: [{ message: { content: JSON.stringify(content) } }], usage: { prompt_tokens: 10, completion_tokens: 10, total_tokens: 20 } };
 });
 const children = new Set<ReturnType<typeof spawn>>();
