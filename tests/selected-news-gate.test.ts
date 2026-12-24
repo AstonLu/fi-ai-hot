@@ -73,3 +73,27 @@ test('a confirmed but redundant explanation stays in all, and an editor can expl
   mock.timers.tick(5_100);
   assert.ok((await read('/api/site/timeline?limit=40')).includes(id));
 });
+
+test('grouping an article again keeps its first release date, and a date moved by an earlier regrouping goes back', async () => {
+  const id = await candidate('again');
+  const group = (status: string) => sql`UPDATE articles SET grouping_status=${status},grouped_at=now(),selection_adds_value=true WHERE id=${id}`;
+  const released = async () => (await sql<{ at: Date | null }[]>`SELECT visible_after AS at FROM publications WHERE article_id=${id}`)[0]!.at?.toISOString();
+  await group('complete');
+  await publishArticle(id);
+  const first = new Date().toISOString();
+  assert.equal(await released(), first);
+
+  mock.timers.tick(3600_000);
+  await group('pending');
+  await publishArticle(id);
+  assert.equal(await released(), undefined, 'out of the selection while the decision is open');
+  mock.timers.tick(60_000);
+  await group('complete');
+  await publishArticle(id);
+  assert.deepEqual((await sql`SELECT op FROM selected_ledger WHERE article_id=${id} ORDER BY seq`).map((r) => r.op), ['upsert', 'remove', 'upsert']);
+  assert.equal(await released(), first);
+
+  await sql`UPDATE publications SET visible_after=visible_after+interval '1 minute' WHERE article_id=${id}`;
+  await publishArticle(id);
+  assert.equal(await released(), first);
+});

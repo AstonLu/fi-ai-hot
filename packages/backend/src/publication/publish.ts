@@ -125,6 +125,13 @@ async function appendLedger(tx: Tx, articleId: string, op: "upsert" | "remove", 
   return next;
 }
 
+/** The earlier of the release on record and the article's first entry in the sync ledger, or null when it was never released. */
+async function firstRelease(tx: Tx, articleId: string, recorded: Date | null): Promise<Date | null> {
+  const { at } = one(await tx<{ at: Date | null }[]>`
+    SELECT least(${recorded}::timestamptz, min(changed_at)) AS at FROM selected_ledger WHERE article_id = ${articleId} AND op = 'upsert'`);
+  return at;
+}
+
 /**
  * Seats are per fact, never per story: a launch, a later evaluation and a fix are separate news, each with
  * its own card in its own place; the story page tells how they connect.
@@ -280,7 +287,11 @@ export async function publishArticleTx(tx: Tx, articleId: string, options: Publi
   // Waiting candidates are readable in the pool, with no selected seat, sync entry or push.
   // Completion stamps the actual release after lock waits, including across report cutoffs.
   const selectedReadyAt = previous?.selected_ready_at ?? (selectionCandidate ? options.releasedAt ?? now : null);
-  const visibleAfter = selected ? (previous?.selected && previous.visible_after ? previous.visible_after : options.releasedAt ?? now) : null;
+  // The release is stamped once. Scoring or grouping an article again takes it out of the selection until
+  // the new decision is in; coming back, it keeps the date it was first released.
+  const visibleAfter = selected
+    ? (await firstRelease(tx, articleId, previous?.selected ? previous.visible_after : null)) ?? options.releasedAt ?? now
+    : null;
 
   const indexable = isIndexable({
     visibility, sourceMode: source.participation_mode, hasSummary: !!summary, selected, seoIndexedAt: previous?.seo_indexed_at ?? null, seoExcludedAt: previous?.seo_excluded_at ?? null,
