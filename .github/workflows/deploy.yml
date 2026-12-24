@@ -11,6 +11,8 @@
 # so no Google key is stored anywhere; the one-time Google Cloud side is deploy/gce/github-deploy-setup.sh.
 # Only GitHub-owned actions (none needed here); gcloud is preinstalled on GitHub's Ubuntu runners.
 name: Deploy
+# A deploy is titled "Deploy", any other task "Deploy (task)": the site monitor reads the last deploy's result by that title.
+run-name: Deploy${{ inputs.task && inputs.task != 'deploy' && format(' ({0})', inputs.task) || '' }}
 
 on:
   workflow_run:
