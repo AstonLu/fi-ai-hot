@@ -44,7 +44,7 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 - 手機首屏是一張可滑動的圖片頭條（`HeroPhone.tsx`），沒有圖的用橘底大標；手機一般卡片的圖是右側縮圖。桌機沿用原本的橘色輪播。沒採用的兩版截圖在專案檔案 `fi-ai-hot-ui/`。
 
 ## 待辦
-- 公司（凱基）那邊拿得到文章：2026-12-22 Aston 改成只要公司端拿得到資料，不一定要開這個網址。站上加了 `/feed/plain.xml`（模組 `modules/plain-feed`）：連結指向原文、內容是純文字摘要加推薦理由與分數、時間是收進本站的時間，給 Power Automate 的 RSS 觸發寫進 SharePoint 清單。Power Automate 從微軟雲端抓，不經公司網路；公司租用戶若封鎖 RSS 連接器就停，不繞。
+- 公司（凱基）那邊拿得到文章：2026-12-22 Aston 改成只要公司端拿得到資料，不一定要開這個網址。站上加了 `/feed/plain.xml`（模組 `modules/plain-feed`）：連結指向原文、內容是純文字摘要加推薦理由與分數、時間是收進本站的時間，給 Power Automate 的 RSS 觸發寫進 SharePoint 清單。Power Automate 從微軟雲端抓，不經公司網路；公司租用戶若封鎖 RSS 連接器就停，不繞。2026-12-24 起 Aston 的 SharePoint 清單「金融業AI新聞」已在收資料，他要頁面更像原站卡片牆（含來源圖示與封面，不要頂部輪播、推薦理由與日報）。為此加 `/feed/sharepoint.xml`（同模組 `sharepoint.ts`）：最新 30 則，摘要後接一行 `〔金非昔比〕`，再列分類、來源、分數、時間，以及內嵌的 base64 WebP 來源圖示（48px，≤4 KB）與封面（400px，≤15 KB，超過就不放）；SharePoint HTML 頁面只能顯示 base64 或同網域圖片，所以圖片隨 RSS 走。整份每 10 分鐘最多重做一次。頁面檔不在 repo，在專案檔案 `fi-ai-hot-sharepoint/`。
 
 2026-12-08 三方評鑑留下的，未逐項重新確認：
 - 同一事件去重召回不足（Backbase、盈透接 Claude、FCA 指引曾各出現兩則）。

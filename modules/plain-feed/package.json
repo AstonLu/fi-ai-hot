@@ -9,6 +9,7 @@
     "@aihot/api": "*",
     "@aihot/backend": "*",
     "@aihot/contracts": "*",
-    "@aihot/site": "*"
+    "@aihot/site": "*",
+    "sharp": "0.35.5"
   }
 }
