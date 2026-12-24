@@ -93,7 +93,7 @@ test('grouping an article again keeps its first release date, and a date moved b
   assert.deepEqual((await sql`SELECT op FROM selected_ledger WHERE article_id=${id} ORDER BY seq`).map((r) => r.op), ['upsert', 'remove', 'upsert']);
   assert.equal(await released(), first);
 
-  await sql`UPDATE publications SET visible_after=${new Date()} WHERE article_id=${id}`;
+  await sql`UPDATE publications SET visible_after=visible_after+interval '1 minute' WHERE article_id=${id}`;
   await publishArticle(id);
   assert.equal(await released(), first);
 });
