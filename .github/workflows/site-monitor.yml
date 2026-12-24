@@ -56,6 +56,16 @@ jobs:
             gh api "$issues?state=open&labels=$label&creator=github-actions%5Bbot%5D&per_page=100" |
               jq -r --arg title "$1" '[.[] | select(.title == $title) | .number] | first // empty'
           }
+          # listed <title> <number>: waits until the list shows this number (empty once closed). GitHub's list can trail a change
+          # by several seconds, and runs follow one another, so a run that ends sooner could let the next one open a second issue.
+          listed() {
+            local try
+            for try in $(seq 1 24); do
+              [ "$(open_issue "$1")" != "$2" ] || return 0
+              sleep 5
+            done
+            echo "::error::GitHub's issue list did not catch up within two minutes"; return 1
+          }
           # raise <title> <text>: opens the issue unless it is already open.
           raise() {
             local number; number=$(open_issue "$1")
@@ -63,6 +73,7 @@ jobs:
             gh label create "$label" -R "$GITHUB_REPOSITORY" --description "Opened and closed by the site monitor" 2>/dev/null || true
             number=$(jq -n --arg title "$1" --arg body "$2"$'\n\n'"恢復後這張 issue 會自動關閉。紀錄：$RUN_URL" --arg label "$label" \
               '{title: $title, body: $body, labels: [$label]}' | gh api "$issues" --input - --jq .number)
+            listed "$1" "$number"
             echo "opened: #$number $1"
           }
           # clear <title>: closes the issue if it is open.
@@ -71,6 +82,7 @@ jobs:
             [ -n "$number" ] || return 0
             jq -n --arg body "$(now) 檢查正常，自動關閉。紀錄：$RUN_URL" '{body: $body}' | gh api "$issues/$number/comments" --input - --silent
             gh api -X PATCH "$issues/$number" -f state=closed --silent
+            listed "$1" ""
             echo "closed: #$number $1"
           }
           now() { TZ=Asia/Taipei date '+%Y-%m-%d %H:%M（台北）'; }
@@ -105,7 +117,7 @@ jobs:
 
           if [ "$TASK" = drill ]; then
             count() { gh api "$issues?state=open&labels=$label&creator=github-actions%5Bbot%5D&per_page=100" | jq '[.[] | select(.title | startswith("[演練]"))] | length'; }
-            expect() { sleep 5; local n; n=$(count); echo "open drill issues: $n (expected $1)"; [ "$n" -eq "$1" ] || { echo "::error::drill failed"; exit 1; }; }
+            expect() { local n; n=$(count); echo "open drill issues: $n (expected $1)"; [ "$n" -eq "$1" ] || { echo "::error::drill failed"; exit 1; }; }
             site "[演練] " /site-monitor-drill 2 2; expect 1
             site "[演練] " /site-monitor-drill 2 2; expect 1
             site "[演練] " / 2 2; expect 0
