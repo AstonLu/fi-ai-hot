@@ -9,6 +9,7 @@ import { filterParams, hasFeedFilters, itemListLd, listPath, pageMeta, readFilte
 import type { Screen } from "../components/shell/screens";
 import { Timeline, UnreadToggle } from "../features/feed/Timeline";
 import { Hero } from "../features/feed/Hero";
+import { HeroPhone } from "../features/feed/HeroPhone";
 import { heroStories } from "../features/feed/hero-stories";
 import { ActiveFilters, CategoryRow, FeedBar } from "../features/feed/Filters";
 import { apiIn, L, localeOf, localizePath, translator, useLocale, useT } from "../lib/i18n";
@@ -61,6 +62,7 @@ export default function Home() {
     <div className="board-shell">
       <FeedBar />
       <h1 className="sr-only">{shownTag ? `#${shownTag}` : t("精選", "Top Picks")}</h1>
+      {hero && <HeroPhone stories={hero} />}
       {hero && <Hero stories={hero} />}
       <CategoryRow base="/" category={filters.category} channel={filters.channel}>
         <UnreadToggle />

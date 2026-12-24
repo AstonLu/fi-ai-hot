@@ -2,7 +2,7 @@
 // as a whole, so addresses in its text read short as plain words.
 import { memo, useMemo, type CSSProperties } from "react";
 import type { FeedItemSummary, GroupInfo, TimelineFilters } from "@aihot/contracts/site";
-import { categoryLabel } from "@aihot/contracts/taxonomy";
+import { categoryLabel, displayStage, stageOf } from "@aihot/contracts/taxonomy";
 import { shortAddresses } from "@aihot/contracts/addresses";
 import { IntentLink } from "../../components/ui/IntentLink";
 import { Picture } from "../../components/ui/Picture";
@@ -20,6 +20,8 @@ export interface BoardEntry {
   key: string;
   item: FeedItemSummary;
   group: GroupInfo | null;
+  /** The time its list is ordered by. */
+  listedAt: string;
 }
 
 /** `pages` are the list's parts as they were loaded; `complete` once there are no more. */
@@ -51,7 +53,9 @@ export function Board({ pages, complete = true, filters, isRead, onOpen, fresh }
   );
 }
 
-const Card = memo(function Card({ entry: { item, group }, kind, filters, read, onOpen }: {
+const hasGroup = (group: GroupInfo | null): group is GroupInfo => !!group && (group.additionalSourceCount > 0 || group.reportCount > 1);
+
+const Card = memo(function Card({ entry: { item, group, listedAt }, kind, filters, read, onOpen }: {
   entry: BoardEntry;
   kind: BoardCard["kind"];
   filters?: TimelineFilters;
@@ -77,7 +81,9 @@ const Card = memo(function Card({ entry: { item, group }, kind, filters, read, o
   const source = cardSource(item.source);
   const name = author?.authorName ?? source.name;
   const tone = kind === "over" ? "" : readTone(read, "text-ink");
-  const time = cardTime(item, Date.now(), locale);
+  const time = cardTime(item, listedAt, Date.now(), locale);
+  const stage = stageOf(item);
+  const about = [wide && item.category && !hasGroup(group) ? categoryLabel(item.category, locale) : null, stage && displayStage(stage, locale)].filter(Boolean).join(" · ");
   const picture = cover && (kind === "picture" || kind === "feature" || kind === "over") && (
     <span className="board-picture">
       <Picture
@@ -128,8 +134,9 @@ const Card = memo(function Card({ entry: { item, group }, kind, filters, read, o
           </span>
         )}
         <span className="flex items-center justify-between gap-3">
-          <span className="min-w-0 truncate">
-            {group && (group.additionalSourceCount > 0 || group.reportCount > 1) ? <GroupButton compact group={group} filters={filters} parentId={item.id} /> : wide && item.category ? categoryLabel(item.category, locale) : null}
+          <span className="flex min-w-0 items-center gap-2">
+            {hasGroup(group) && <GroupButton compact group={group} filters={filters} parentId={item.id} />}
+            {about && <span className="truncate">{about}</span>}
           </span>
           <time dateTime={time.dateTime} suppressHydrationWarning className="shrink-0">{time.text}</time>
         </span>

@@ -65,16 +65,18 @@ export function cardSource(source: SourceRef): { id?: string; name: string; icon
 }
 
 /**
- * When a list card dates its report: the day of its event when that came before it was published (eventDate),
- * marked as the event's so it is not read as a late or misplaced report ("事件 10月30日"), else when it was
- * published, or collected when that is unknown. Today's reads as the time, an earlier one as the date.
+ * When a list card dates its report. Lists run by when a report was listed (`listedAt`), so the card shows that
+ * time and the list reads in order: today's as the time, an earlier one as the date. A report from before that
+ * day names what the date is: the day of its event (eventDate, "事件 10月30日"), else the day it was published
+ * ("發布 12月23日"), so a late find is not read as new.
  */
-export function cardTime(item: Pick<FeedItemSummary, "publishedAt" | "discoveredAt" | "eventDate">, now = Date.now(), locale: Locale = "zh"): { dateTime: string; text: string } {
+export function cardTime(item: Pick<FeedItemSummary, "publishedAt" | "eventDate">, listedAt: string, now = Date.now(), locale: Locale = "zh"): { dateTime: string; text: string } {
   const t = translator(locale);
   if (item.eventDate) return { dateTime: item.eventDate, text: t(`事件 ${monthDay(item.eventDate, now, locale)}`, `Event ${monthDay(item.eventDate, now, locale)}`) };
-  const at = item.publishedAt ?? item.discoveredAt;
-  const day = beijingDate(at);
-  return { dateTime: at, text: day === beijingDate(now) ? beijingTime(at) : monthDay(day, now, locale) };
+  const day = beijingDate(listedAt);
+  const published = item.publishedAt ? beijingDate(item.publishedAt) : day;
+  if (published < day) return { dateTime: item.publishedAt!, text: t(`發布 ${monthDay(published, now, locale)}`, `Published ${monthDay(published, now, locale)}`) };
+  return { dateTime: listedAt, text: day === beijingDate(now) ? beijingTime(listedAt) : monthDay(day, now, locale) };
 }
 
 export function sourceInitial(name: string): string {

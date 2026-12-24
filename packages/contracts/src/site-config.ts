@@ -18,6 +18,16 @@ export interface ModelPreset {
   scoreCall?: { temperature: number; maxTokens: number; timeoutMs: number };
 }
 
+/** How items are scored, in the reader's words, on the about page. */
+export interface Scoring {
+  title: string;
+  lead: string;
+  bars: { title: string; rows: Array<[string, number]> };
+  axes: { title: string; rows: Array<[string, string]>; note: string };
+  caps: { title: string; rows: Array<[string, number]>; note: string };
+  caveat: string;
+}
+
 /** The optional founder shown in the site's structured metadata. */
 export interface Founder {
   name: string;
@@ -75,7 +85,6 @@ export interface EnglishEdition {
     quiet: { title: string; paragraph: string };
   };
   about: {
-    kicker: string;
     description: string;
     headline: [string, string];
     /** {sources} is the live number of sources. */

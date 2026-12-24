@@ -58,6 +58,20 @@ export const ENTITY_TAGS = [
   "金管會", "JPMorgan", "DBS", "BIS",
 ] as const;
 
+/**
+ * 導入階段：只給 category 這一類的資料，原文明示時最多一個，卡片左下角顯示；和標籤存在一起，不出現在標籤列。
+ * guide 告訴結構抽取模型每一段的意思（prompts/structure.md）。沒有這種階段的行業設成 null。
+ */
+export const STAGES: { category: string; tags: ReadonlyArray<{ tag: string; guide: string }> } | null = {
+  category: "fin-ai",
+  tags: [
+    { tag: "規劃中", guide: "已公告計畫、招標、採購或簽約，尚未開始使用" },
+    { tag: "試辦中", guide: "概念驗證、監理沙盒或小範圍試行，還沒全面使用" },
+    { tag: "已上線", guide: "已在正式業務或日常作業中使用" },
+    { tag: "已喊停", guide: "已暫停、撤回或終止" },
+  ],
+};
+
 /** 模型常寫的近義詞，統一成詞表裡的寫法。 */
 export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   "教程/玩法": "教程/實踐", "技巧/最佳實踐": "教程/實踐", "合作/生態": "行業動態", "融資/收購": "行業動態", "公司動態": "行業動態",
@@ -93,6 +107,8 @@ export const TAG_DISPLAY: Readonly<Record<string, string | null>> = {
   Agent: "AI 代理",
   "MCP/工具呼叫": "MCP 與工具呼叫",
   "非AI/通用工具": null,
+  // 導入階段由卡片自己顯示（STAGES），不當標籤列出。
+  規劃中: null, 試辦中: null, 已上線: null, 已喊停: null,
 };
 
 // ── 公司與主體 ──────────────────────────────────────────────────────────────────────────

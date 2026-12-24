@@ -1,7 +1,7 @@
 // Public vocabularies shared by the website, the API and the worker. The categories themselves belong to
 // the industry pack (industry/taxonomy.ts); their keys are external identities (URLs, API, RSS) and never change.
 // How the public API, RSS and MCP differ from the website is the site's (site/site.ts PUBLIC_CATEGORIES).
-import { CATEGORIES, TAG_DISPLAY } from "@aihot/industry/taxonomy";
+import { CATEGORIES, STAGES, TAG_DISPLAY } from "@aihot/industry/taxonomy";
 import { CATEGORY_EN, TAG_EN, TOPIC_EN } from "@aihot/industry/english";
 import { PUBLIC_CATEGORIES } from "@aihot/site";
 
@@ -53,6 +53,17 @@ export function isChannelKey(value: unknown): value is ChannelKey {
 /** Reader-facing display label for an article tag; null hides internal-only tags from public cards and chips. */
 export function displayTag(tag: string): string | null {
   return Object.hasOwn(TAG_DISPLAY, tag) ? TAG_DISPLAY[tag]! : tag;
+}
+
+/** The stage of adoption a report's source states (the pack's STAGES), kept among its tags; null when it has none. */
+export function stageOf(item: { category: string | null; tags: readonly string[] }): string | null {
+  if (!STAGES || item.category !== STAGES.category) return null;
+  return STAGES.tags.find((s) => item.tags.includes(s.tag))?.tag ?? null;
+}
+
+/** A stage in the reader's language (displayTag hides it from the tag lists). */
+export function displayStage(stage: string, lang: Lang): string {
+  return lang === "en" ? TAG_EN[stage] ?? stage : stage;
 }
 
 /** Article ids. Also the local-data import validation pattern. */

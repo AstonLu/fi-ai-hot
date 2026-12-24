@@ -308,6 +308,8 @@ test("an article's cover follows the source's licence and is withheld with its o
   assert.equal(cardPicture(row, []), null);
   assert.ok(cardPicture(row, [summaryOnly.source]));
   assert.ok(cardPicture(row, "all"));
+  // A source's stand-in picture is none (2026-12-24: 經濟日報's masthead filled its cards).
+  assert.equal(cardPicture({ ...row, card_picture: { ...cover, kind: "image", url: "https://money.udn.com/static/img/moneyudn.jpg" } } as ItemRow, "all"), null);
   await sql`UPDATE publications SET suppress_original = true WHERE article_id = ${summaryOnly.id}`;
   assert.equal(cardPicture(await of(summaryOnly.id), "all"), null);
 });
