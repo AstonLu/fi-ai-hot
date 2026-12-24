@@ -9,7 +9,7 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 - Google Cloud 專案 `fi-ai-hot`，主機 `intel`（e2-small，us-west1-b），Docker Compose：Postgres、api、worker、web、RSSHub（只在內部網路，384 MB）、Caddy（HTTPS）。
 - 合併到 main 後 Check 通過，Deploy 工作流程用 Workload Identity 登入主機，`git pull` 後在主機上 `docker compose --profile https up -d --build`，再套用 `sources.json` 的全文與門檻類別，最後確認首頁與 API 有回應。一次約 7 到 15 分鐘。
 - Image 工作流程仍會把映像檔推到 ghcr，但部署沒用到；`deploy/gce/README.md` 的手動更新已改成和 Deploy 一樣在主機上 build。
-- Deploy 手動任務（Actions 的 workflow_dispatch，不用登入主機）：`rescore`（重評近 N 天，會花模型費）、`score-export`（唯讀匯出評分）、`preview`（抓候選來源，不存；可在 `candidates` 欄位直接貼 JSON 清單）、`source-health`（唯讀列出每個來源的狀態與 7 天則數）、`source-enabled`（開或關主機上的單一來源，填來源 id）、`vm-status`（不經 SSH，唯讀列出主機狀態與序列埠主控台最後幾行，SSH 連不上時用）、`vm-restart`（正常關機再開機，主機的 Google guest agent 當掉、不收 SSH 金鑰時用）。
+- Deploy 手動任務（Actions 的 workflow_dispatch，不用登入主機）：`rescore`（重評近 N 天，會花模型費；勾 `shown_only` 只重評現在在精選裡的）、`eval`（拿指定分支的提示詞對 `industry/labels/` 的標註跑一遍，會花模型費，不動網站）、`score-export`（唯讀匯出評分）、`preview`（抓候選來源，不存；可在 `candidates` 欄位直接貼 JSON 清單）、`source-health`（唯讀列出每個來源的狀態與 7 天則數）、`source-enabled`（開或關主機上的單一來源，填來源 id）、`vm-status`（不經 SSH，唯讀列出主機狀態與序列埠主控台最後幾行，SSH 連不上時用）、`vm-restart`（正常關機再開機，主機的 Google guest agent 當掉、不收 SSH 金鑰時用）。
 - 存活監看：Site monitor 工作流程（`.github/workflows/site-monitor.yml`）排定每 15 分鐘從外面檢查一次。首頁或資料介面連續 5 分鐘都失敗、超過 12 小時沒有新文章、最近一次部署失敗超過 30 分鐘，各開一張標籤 `site-monitor` 的 issue，已開著就不再開，恢復後自動關閉。手動執行選 `drill` 可演練，不影響網站。
 
 ## 檢查與合併
@@ -34,6 +34,8 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 ## 評分
 - 模型與提示詞在 `site/models.ts`、`industry/prompts/`；門檻在 `industry/selection.ts`，2026-12-14 用兩週 4,932 篇評分重校（PR #32、#33）。
 - 改門檻或提示詞後要重評，用 Deploy 的 `rescore`，會花模型費。
+
+- `industry/labels/`：2026-12-24 由 Fable 5.2 依 Aston 的範圍規則標的 251 篇與 174 對重複樣本（12-14 到 12-24 的精選 195 篇，加低於門檻的 56 篇）。Aston 覺得哪篇標錯，改那一行的 `decision` 或 `relation` 就好。
 
 ## 待辦
 - 公司（凱基）那邊拿得到文章：2026-12-22 Aston 改成只要公司端拿得到資料，不一定要開這個網址。站上加了 `/feed/plain.xml`（模組 `modules/plain-feed`）：連結指向原文、內容是純文字摘要加推薦理由與分數、時間是收進本站的時間，給 Power Automate 的 RSS 觸發寫進 SharePoint 清單。Power Automate 從微軟雲端抓，不經公司網路；公司租用戶若封鎖 RSS 連接器就停，不繞。2026-12-24 起 Aston 的 SharePoint 清單「金融業AI新聞」已在收資料，他要頁面更像原站卡片牆（含來源圖示與封面，不要頂部輪播、推薦理由與日報）。為此加 `/feed/sharepoint.xml`（同模組 `sharepoint.ts`）：最新 30 則，摘要後接一行 `〔金非昔比〕`，再列分類、來源、分數、時間，以及內嵌的 base64 WebP 來源圖示（48px，≤4 KB）與封面（400px，≤15 KB，超過就不放）；SharePoint HTML 頁面只能顯示 base64 或同網域圖片，所以圖片隨 RSS 走。整份每 10 分鐘最多重做一次。頁面檔不在 repo，在專案檔案 `fi-ai-hot-sharepoint/`。
