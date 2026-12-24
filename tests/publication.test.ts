@@ -15,7 +15,7 @@ import { closeDb, sql } from "@aihot/backend/db";
 import { overrideFields, setVisibility } from "@aihot/backend/admin/content";
 import { updateSource } from "@aihot/backend/admin/sources";
 import { upsertMaterial } from "@aihot/backend/content/materials";
-import { stopBoss } from "@aihot/backend/jobs/queue";
+import { QUEUES, stopBoss } from "@aihot/backend/jobs/queue";
 import { publishArticle, republishSource } from "@aihot/backend/publication/publish";
 import { computeHotRanking } from "@aihot/backend/events/hot";
 import { latestHotRanking } from "@aihot/backend/publication/hot";
@@ -558,6 +558,20 @@ test("minimal sync projection preserves snapshot fields, pagination bindings and
   await setVisibility(id, { visibility: 'withdrawn', reason: 'sync test', version: 0 }, 'test');
   const removed = await getChanges(minimalChanges.cursor);
   assert.ok(removed.changes.some((c: any) => c.op === 'remove' && c.id === id));
+});
+
+// Failure cases: a change of script or a typo has the event's digest written again; a corrected fact does not.
+test("a correction of the words alone leaves the event's digest; a corrected fact has it written again", async () => {
+  const id = await article();
+  const publicId = await storyFor(id);
+  await publishArticle(id, released());
+  const digests = async () => (await sql`SELECT count(*)::int AS n FROM pgboss.job j JOIN stories s ON s.id::text = j.data->>'storyId'
+    WHERE j.name = ${QUEUES.digest} AND s.public_id = ${publicId}`)[0]!.n;
+  await overrideFields(id, { fields: { title: '只改字形的標題' }, reason: 'script', version: 0 }, 'test', { wordsOnly: true });
+  assert.equal(JSON.parse((await get(`/api/site/items/${id}`)).body).title, '只改字形的標題');
+  assert.equal(await digests(), 0);
+  await overrideFields(id, { fields: { title: '更正事實的標題' }, reason: 'fact', version: 1 }, 'test');
+  assert.equal(await digests(), 1);
 });
 
 // Failure cases: a new client receives an obsolete revision that its watermark already skips;
