@@ -302,8 +302,11 @@ const FieldsSchema = z
   .partial()
   .strict();
 
-/** Manual corrections win over model output; `clear` removes a correction. */
-export async function overrideFields(id: string, input: { fields: unknown; clear?: string[]; reason: string; version: number }, actor: string) {
+/**
+ * Manual corrections win over model output; `clear` removes a correction. `wordsOnly` says the facts are the
+ * same (another script, a typo): the event's digest stands, where a corrected fact has it written again.
+ */
+export async function overrideFields(id: string, input: { fields: unknown; clear?: string[]; reason: string; version: number }, actor: string, { wordsOnly = false } = {}) {
   z.object({ reason: z.string().trim().min(1), version: z.number().int().nonnegative(), clear: z.array(z.string()).optional() }).parse(input);
   const fields = FieldsSchema.parse(input.fields ?? {});
   const published = await sql.begin(async (tx) => {
@@ -321,7 +324,7 @@ export async function overrideFields(id: string, input: { fields: unknown; clear
       const changedFields = new Set([...Object.keys(fields), ...(input.clear ?? [])]);
       if (changedFields.has("category") || changedFields.has("tags")) await correctReportClassification(tx, id, input.reason);
       const [st] = await tx<{ story_id: number | null }[]>`SELECT story_id FROM publications WHERE article_id = ${id}`;
-      if (st?.story_id && [...changedFields].some(k => k !== "category" && k !== "tags")) {
+      if (st?.story_id && !wordsOnly && [...changedFields].some(k => k !== "category" && k !== "tags")) {
         await enqueue(QUEUES.digest, { storyId: st.story_id }, { singletonKey: `story:${st.story_id}` }, tx);
       }
     }
