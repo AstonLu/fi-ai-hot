@@ -1,0 +1,135 @@
+# Watches the live site from outside. About every 15 minutes (GitHub may start a scheduled run late) it asks three things,
+# and each has at most one open issue, closed by the run that finds the answer good again:
+#   down   — the home page or the public data API fails every try for five minutes, longer than a deploy or vm-restart takes the site away;
+#   stale  — both answer, but no new article has come in for 12 hours, so collection has stopped while the pages still look fine;
+#   deploy — the last deploy of main failed and nothing has replaced it for 30 minutes, so the site runs old code (or the VM refuses SSH).
+# A run stays green when it opens or keeps an issue; red means the monitor itself is broken.
+# This repository is public: issues and logs carry only the site's public address, HTTP codes and times, never a response body.
+# Run by hand with task "drill" to see the whole path without touching the site: it looks for a page that does not exist,
+# opens one issue titled [演練], fails a second time without opening another, then checks the real site and closes it.
+name: Site monitor
+
+on:
+  schedule:
+    - cron: "11,26,41,56 * * * *"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: check, the scheduled check; or drill, a rehearsal that opens and closes one issue titled [演練]
+        type: choice
+        options: [check, drill]
+        default: check
+
+permissions:
+  actions: read
+  issues: write
+
+concurrency:
+  group: site-monitor
+  cancel-in-progress: false
+
+env:
+  SITE: https://fin-ai.astonlu.com
+  SITE_NAME: 金非昔比
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check the site and keep its issues
+        # Named, so a failed call to GitHub inside a pipe stops the run instead of reading as "no open issue".
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TASK: ${{ inputs.task || 'check' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          label=site-monitor
+          issues="repos/$GITHUB_REPOSITORY/issues"
+          body="$RUNNER_TEMP/body"
+          host=${SITE#https://}
+
+          # The open issue with this exact title. Only this workflow can be the creator, so nobody else's issue is ever touched.
+          # The REST list, not search: search lags behind a new issue, which would let a second one through.
+          open_issue() {
+            gh api "$issues?state=open&labels=$label&creator=github-actions%5Bbot%5D&per_page=100" |
+              jq -r --arg title "$1" '[.[] | select(.title == $title) | .number] | first // empty'
+          }
+          # raise <title> <text>: opens the issue unless it is already open.
+          raise() {
+            local number; number=$(open_issue "$1")
+            if [ -n "$number" ]; then echo "still open: #$number $1"; return; fi
+            gh label create "$label" -R "$GITHUB_REPOSITORY" --description "Opened and closed by the site monitor" 2>/dev/null || true
+            number=$(jq -n --arg title "$1" --arg body "$2"$'\n\n'"恢復後這張 issue 會自動關閉。紀錄：$RUN_URL" --arg label "$label" \
+              '{title: $title, body: $body, labels: [$label]}' | gh api "$issues" --input - --jq .number)
+            echo "opened: #$number $1"
+          }
+          # clear <title>: closes the issue if it is open.
+          clear() {
+            local number; number=$(open_issue "$1")
+            [ -n "$number" ] || return 0
+            jq -n --arg body "$(now) 檢查正常，自動關閉。紀錄：$RUN_URL" '{body: $body}' | gh api "$issues/$number/comments" --input - --silent
+            gh api -X PATCH "$issues/$number" -f state=closed --silent
+            echo "closed: #$number $1"
+          }
+          now() { TZ=Asia/Taipei date '+%Y-%m-%d %H:%M（台北）'; }
+
+          # get <path>: the HTTP code, 000 when there was no answer; the body goes to a file that is never printed.
+          get() { : > "$body"; curl -sS --max-time 20 -o "$body" -w '%{http_code}' "$SITE$1" 2>/dev/null || true; }
+          # probe <home path> <tries> <seconds between tries>: sets $problem (empty when both answer), $tried and $newest.
+          probe() {
+            local code
+            for tried in $(seq 1 "$2"); do
+              [ "$tried" -eq 1 ] || sleep "$3"
+              problem=""
+              code=$(get "$1")
+              if [ "$code" != 200 ]; then problem="- 首頁：HTTP $code"$'\n'
+              elif ! grep -qF "$SITE_NAME" "$body"; then problem="- 首頁：HTTP 200，但頁面上沒有站名"$'\n'; fi
+              code=$(get "/api/v1/items?mode=all&limit=20")
+              if [ "$code" != 200 ]; then problem+="- 資料介面：HTTP $code"$'\n'
+              elif ! newest=$(jq -er 'if (.items | type) == "array" then ([.items[].discoveredAt] | max // "none") else null end' "$body" 2>/dev/null); then
+                problem+="- 資料介面：HTTP 200，但內容不是文章清單"$'\n'; fi
+              echo "try $tried: ${problem:-ok}"
+              [ -n "$problem" ] || return 0
+            done
+          }
+          # site <title prefix> <home path> <tries> <seconds>: the down check.
+          site() {
+            local title="$1網站打不開：$host"
+            probe "$2" "$3" "$4"
+            if [ -n "$problem" ]; then
+              raise "$title" "$(now) 連續 $3 次檢查都失敗（HTTP 000 是完全沒有回應）："$'\n'"$problem"$'\n'"處理：手動執行 Deploy 的 \`vm-status\` 看主機狀態，主機卡住就執行 \`vm-restart\`。"
+            elif [ "$tried" -eq 1 ]; then clear "$title"; fi
+          }
+
+          if [ "$TASK" = drill ]; then
+            count() { gh api "$issues?state=open&labels=$label&creator=github-actions%5Bbot%5D&per_page=100" | jq '[.[] | select(.title | startswith("[演練]"))] | length'; }
+            expect() { sleep 5; local n; n=$(count); echo "open drill issues: $n (expected $1)"; [ "$n" -eq "$1" ] || { echo "::error::drill failed"; exit 1; }; }
+            site "[演練] " /site-monitor-drill 2 2; expect 1
+            site "[演練] " /site-monitor-drill 2 2; expect 1
+            site "[演練] " / 2 2; expect 0
+            exit 0
+          fi
+
+          site "" / 10 30
+          if [ -z "$problem" ]; then
+            title="網站停止更新：$host"
+            seen=0; shown=沒有
+            if [ "$newest" != none ]; then seen=$(date -u -d "$newest" +%s); shown=$(TZ=Asia/Taipei date -d "@$seen" '+%Y-%m-%d %H:%M'); fi
+            if [ $(($(date +%s) - seen)) -gt $((12 * 3600)) ]; then
+              raise "$title" "$(now) 網站打得開，但超過 12 小時沒有收進新文章（最新一則：$shown）。平常最長間隔約 4 小時。"$'\n\n'"處理：手動執行 Deploy 的 \`source-health\` 看各來源狀態。"
+            else clear "$title"; fi
+          fi
+
+          # Deploy runs for other tasks carry the task in their title (run-name in deploy.yml), so "Deploy" alone is a deploy.
+          title="部署失敗：$host"
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs?branch=main&status=completed&per_page=50" |
+            jq -c '[.workflow_runs[] | select(.display_title == "Deploy" and (.conclusion == "success" or .conclusion == "failure" or .conclusion == "timed_out"))] | first // empty')
+          if [ -n "$last" ]; then
+            echo "last deploy: $(jq -r '"\(.conclusion) \(.updated_at)"' <<< "$last")"
+            if [ "$(jq -r .conclusion <<< "$last")" = success ]; then clear "$title"
+            elif [ $(($(date +%s) - $(date -u -d "$(jq -r .updated_at <<< "$last")" +%s))) -gt 1800 ]; then
+              raise "$title" "最近一次部署失敗，網站仍是舊版：$(jq -r .html_url <<< "$last")"$'\n\n'"處理：紀錄若是 SSH 被拒，手動執行 Deploy 的 \`vm-status\`，主機卡住就執行 \`vm-restart\`，再執行 \`deploy\`。"
+            fi
+          fi
