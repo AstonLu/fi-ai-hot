@@ -1,10 +1,11 @@
 # Watches the live site from outside. The cron asks for a run every 15 minutes, but GitHub drops most of them: on 2026-12-24 the
-# first came six hours after the file reached main, and it was the only one in seven hours. So never count on the cron for timely
-# detection; a run started from elsewhere (workflow_dispatch) is the one that comes on time. Each run asks three things,
+# first came six hours after the file reached main, and it was the only one in seven hours. So it is not the owner's only watch:
+# an agent outside GitHub reads the home page and /feed/plain.xml three times a day (08:37, 13:37 and 19:37 Taipei) and passes on
+# these issues; and a run also follows every Deploy run, so a failed deploy never waits for the cron. Each run asks three things,
 # and each has at most one open issue, closed by the run that finds the answer good again:
 #   down   — the home page or the public data API fails every try for five minutes, longer than a deploy or vm-restart takes the site away;
 #   stale  — both answer, but no new article has come in for 12 hours, so collection has stopped while the pages still look fine;
-#   deploy — the last deploy of main failed and nothing has replaced it for 30 minutes, so the site runs old code (or the VM refuses SSH).
+#   deploy — the last deploy of main failed, so the site runs old code (or the VM refuses SSH).
 # Each issue is assigned to the repository's owner: GitHub mails an assignee, and mails nobody about an issue a bot merely opens.
 # A run stays green when it opens or keeps an issue; red means the monitor itself is broken.
 # This repository is public: issues and logs carry only the site's public address, HTTP codes and times, never a response body.
@@ -15,6 +16,10 @@ name: Site monitor
 on:
   schedule:
     - cron: "11,26,41,56 * * * *"
+  workflow_run:
+    workflows: [Deploy]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       task:
@@ -144,7 +149,7 @@ jobs:
           if [ -n "$last" ]; then
             echo "last deploy: $(jq -r '"\(.conclusion) \(.updated_at)"' <<< "$last")"
             if [ "$(jq -r .conclusion <<< "$last")" = success ]; then clear "$title"
-            elif [ $(($(date +%s) - $(date -u -d "$(jq -r .updated_at <<< "$last")" +%s))) -gt 1800 ]; then
+            else
               raise "$title" "最近一次部署失敗，網站仍是舊版：$(jq -r .html_url <<< "$last")"$'\n\n'"處理：紀錄若是 SSH 被拒，手動執行 Deploy 的 \`vm-status\`，主機卡住就執行 \`vm-restart\`，再執行 \`deploy\`。"
             fi
           fi
