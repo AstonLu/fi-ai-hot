@@ -1,4 +1,6 @@
-# Watches the live site from outside. About every 15 minutes (GitHub may start a scheduled run late) it asks three things,
+# Watches the live site from outside. The cron asks for a run every 15 minutes, but GitHub drops most of them: on 2026-12-24 the
+# first came six hours after the file reached main, and it was the only one in seven hours. So never count on the cron for timely
+# detection; a run started from elsewhere (workflow_dispatch) is the one that comes on time. Each run asks three things,
 # and each has at most one open issue, closed by the run that finds the answer good again:
 #   down   — the home page or the public data API fails every try for five minutes, longer than a deploy or vm-restart takes the site away;
 #   stale  — both answer, but no new article has come in for 12 hours, so collection has stopped while the pages still look fine;
