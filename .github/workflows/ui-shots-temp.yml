@@ -1,0 +1,27 @@
+# Temporary: pictures of this branch for review; removed before merge.
+name: UI shots (temporary)
+on:
+  push:
+    branches: [claude/project-thread-1vwx7z]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build -w @aihot/web
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk && npx playwright install --with-deps chromium webkit
+      - run: node .tmp-shots/shots.mjs
+      - name: Keep the pictures
+        run: |
+          cd out && cat report.txt
+          git init -q && git config user.name shots && git config user.email shots@users.noreply.github.com
+          git add -A && git commit -qm shots
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/screens/ui-leftovers
