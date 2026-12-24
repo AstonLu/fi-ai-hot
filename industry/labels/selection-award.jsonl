@@ -1,20 +1,68 @@
 {"id": "e65y7fnas4w0a303s4jzqoohq", "title": "中國平安獲金融科技發展獎 11 項，AI 核心業務場景奪一等獎", "decision": "reject", "stratum": "award", "why": "多獎彙整，AI項目未寫流程", "split": "development"}
-{"id": "f2n8grzl079n4jh74vc1w9uy9", "title": "招商基金兩項科技成果獲中國人民銀行2025年度金融科技發展獎三等獎", "decision": "select", "stratum": "award", "why": "債券交易驗券自動化率超95%", "split": "development"}
-{"id": "gzggvfyb8ja3251eaw7ymkyfa", "title": "平安產險山東分公司健康業務 AI 代理獲華彩杯算力大賽二等獎", "decision": "select", "stratum": "award", "why": "福利諮詢回應3小時變5秒", "split": "development"}
-{"id": "uct8hzwu7t4ant1pfs6m7pus1", "title": "通聯支付獲2026澎湃新聞 TOP 金融榜「年度 AI+金融發展樣本」", "decision": "select", "stratum": "award", "why": "智能體已上線，對帳由天縮至小時", "split": "development"}
-{"id": "ht36ljtmnl0hk4jfaws2geh73", "title": "平安銀行獲三項金融科技發展獎，數位金融創新再獲肯定", "decision": "select", "stratum": "award", "why": "原文有市場風險智能體與做市機器人數字", "split": "development"}
-{"id": "eqdwqow1an26843s43i2ypejk", "title": "羅賓斯科技獲台北金融科技獎新創組優勝 保險AI附條款出處", "decision": "either", "stratum": "award", "why": "新創自述，客戶未具名但千人使用", "split": "development"}
-{"id": "uzwid797q0kklgoe72ybuh6lt", "title": "台新銀行AI徵信平台與Richart、LUNA專案獲菁業獎優等", "decision": "select", "stratum": "award", "why": "徵信生成式AI四道防線與名單成效", "mustKeep": true, "split": "development"}
-{"id": "rwks8l0m0e4w187yzm7jy6rob", "title": "中信銀行獲頒「2026國家人才發展獎」傑出個案獎 打造金融業AI人才發展體系", "decision": "reject", "stratum": "award", "why": "人才職系與課程，無AI業務流程", "split": "development"}
-{"id": "t8kd9y5je9l8bhj1sblhttiog", "title": "富邦證券客服中心導入 AI 客服獲 CSEA 最佳 AI 智慧應用團隊獎", "decision": "select", "stratum": "award", "why": "AI客服63萬人次，日誌作業減75%", "mustKeep": true, "split": "development"}
-{"id": "fqg2foleoqvsnssiyw1ca8gv2", "title": "台新新光金控、台新銀行獲2026台灣AI影響力大獎", "decision": "select", "stratum": "award", "why": "推薦引擎導入後轉換率增24%", "split": "development"}
-{"id": "hbcaxorow66491fpcwb14vvzb", "title": "國泰產險 AI 理賠獲 Gartner 2026 保險創新獎 為台灣保險業唯一", "decision": "select", "stratum": "award", "why": "判決估損效率增3倍差異降66.7%", "mustKeep": true, "split": "development"}
-{"id": "xrzyqxgkwmbd0poxcex3ponm8", "title": "台新銀行 AI 企業徵信與 Richart 卡專案獲菁業獎雙優等", "decision": "select", "stratum": "award", "why": "徵信生成式AI四道防線與名單成效", "split": "development"}
-{"id": "unvp5swtbg1ucdxbhdcsl8afi", "title": "中信銀行獲頒「2026國家人才發展獎」 推動「AI驅動職系重構」", "decision": "reject", "stratum": "award", "why": "人才職系與課程，無AI業務流程", "split": "development"}
-{"id": "jr16u3m7y32nhyvriexg76cfv", "title": "台新新光金控、台新銀同獲台灣AI影響力大獎 智慧推薦轉換率增24%", "decision": "select", "stratum": "award", "why": "推薦引擎導入後轉換率增24%", "split": "development"}
-{"id": "ffccmi43vtfhmhpx8t2tgamee", "title": "中信銀獲頒「2026國家人才發展獎」傑出個案獎，打造金融業AI人才發展體系", "decision": "reject", "stratum": "award", "why": "人才職系與課程，無AI業務流程", "split": "development"}
 {"id": "aavmw05qh5lzhb7rxlafpzn1p", "title": "HOYA BIT 榮獲 2026 台北金融科技獎 金融級 AI Agent 接軌國際龍頭", "decision": "reject", "stratum": "award", "why": "新創自述，僅驗證情境未上線", "split": "development"}
-{"id": "n4ax71b6yqzhhvdwr9tp757fj", "title": "信銀理財「萬象」現券交易智能體獲「金信通」權威獎項", "decision": "reject", "stratum": "award", "why": "只有全鏈條形容，無上線無數字", "split": "development"}
-{"id": "i1ik31nbth03nom6favham4qx", "title": "新光人壽AI管理系統獲ISO/IEC 42001認證 為台灣首家壽險業者", "decision": "select", "stratum": "control", "why": "認證稿但AI客服157萬人次精確率99%", "split": "development"}
-{"id": "pf7tuttyovpgwhswwzn9s5dr7", "title": "工商銀行雄安分行申請大模型與 Agent 信貸風控創新應用", "decision": "select", "stratum": "control", "why": "工行信貸風控代理設計與資料控管", "split": "development"}
-{"id": "cvyi8xgfveutjw8jon19nkf0a", "title": "深圳農商銀行申請 AI 大模型貸前盡調創新應用", "decision": "select", "stratum": "control", "why": "貸前盡調大模型流程具體，公示階段", "split": "development"}
+{"id": "rwks8l0m0e4w187yzm7jy6rob", "title": "中信銀行獲頒「2026國家人才發展獎」傑出個案獎 打造金融業AI人才發展體系", "decision": "reject", "stratum": "award", "why": "人才職系與課程，無AI業務流程", "split": "development"}
+{"id": "eqdwqow1an26843s43i2ypejk", "title": "羅賓斯科技獲台北金融科技獎新創組優勝 保險AI附條款出處", "decision": "either", "stratum": "award", "why": "新創自述，客戶未具名但千人使用", "split": "development"}
+{"id": "jr16u3m7y32nhyvriexg76cfv", "title": "台新新光金控、台新銀同獲台灣AI影響力大獎 智慧推薦轉換率增24%", "decision": "select", "stratum": "award", "why": "推薦引擎導入後轉換率增24%", "split": "development"}
+{"id": "gzggvfyb8ja3251eaw7ymkyfa", "title": "平安產險山東分公司健康業務 AI 代理獲華彩杯算力大賽二等獎", "decision": "select", "stratum": "award", "why": "福利諮詢回應3小時變5秒", "split": "development"}
+{"id": "jpv1uvko7cxctoe0xm6wbluli", "title": "浦發銀行獲 2025 年度金融科技發展獎多項獎項", "decision": "select", "stratum": "award", "why": "35智能體嵌180運營流程增效30%", "split": "holdout"}
+{"id": "xvbg4lluyjac97vk6dd6rtlrv", "title": "平安銀行 AI 原生對公營運智能體等三項獲獎，開戶審核自動化率達64%", "decision": "select", "stratum": "award", "why": "對公開戶審核自動化率64%", "mustKeep": true, "split": "holdout"}
+{"id": "uvn1jydoma8ad5sk7tufb98wv", "title": "富邦證券以「富邦AI PRO」榮獲金椽獎創新研發獎", "decision": "either", "stratum": "award", "why": "已上線有控管，只列功能無數字", "split": "holdout"}
+{"id": "ybdnj55sm9daprfksisef33ox", "title": "國泰證券、國泰投信獲金椽獎創新研發獎佳作 以AI服務與永續議合擴大影響力", "decision": "select", "stratum": "award", "why": "AI調額5分鐘審核近70萬人申請", "split": "holdout"}
+{"id": "wc1c99j4hgefhe86lalnml8he", "title": "Jubilee Health 用 AI 將醫療預授權縮至45秒，獲肯亞行銷學會獎", "decision": "select", "stratum": "award", "why": "醫療預授權45秒，一致率97.1%", "split": "holdout"}
+{"id": "hzccfo3i5wyup4vmnp71h1dm4", "title": "Jubilee Health 以 AI 處理醫療預授權獲肯亞行銷獎", "decision": "select", "stratum": "award", "why": "醫療預授權45秒，一致率97.1%", "split": "holdout"}
+{"id": "l0m0bjxc1llkqmiicgr327kr2", "title": "國泰證券、國泰投信獲金椽獎肯定 AI 創新與永續", "decision": "select", "stratum": "award", "why": "AI調額5分鐘審核近70萬人申請", "split": "holdout"}
+{"id": "b9lwzh76z3jfuz15pvy20dlhx", "title": "凱基銀行獲台北金融科技獎 聚焦AI金融與虛擬資產雙主軸", "decision": "reject", "stratum": "award", "why": "獲獎主體為幣享卡，AI僅展示", "split": "holdout"}
+{"id": "tclyq8zl007yxms3iisxrvnh9", "title": "江陰農商銀行榮獲央行「金融科技發展獎」", "decision": "reject", "stratum": "award", "why": "資安平台未交代上線與使用規模", "split": "holdout"}
+{"id": "xn14b1184u12mzif9nm8jjo3f", "title": "FWD Insurance 連續第二年獲 CC-APAC 2026 最佳科技創新白金獎", "decision": "reject", "stratum": "award", "why": "客服AI升級無流程細節與數字", "split": "holdout"}
+{"id": "k9sx3blb95el4ecasjvnc4yd4", "title": "玉山銀行榮獲2026臺灣AI影響力大獎", "decision": "either", "stratum": "award", "why": "財力評估試辦後落地，無數字", "split": "holdout"}
+{"id": "exr906man187h34kcq6if35no", "title": "富邦證券獲金椽獎「創新研發獎」肯定 富邦AI PRO打造智慧投資新體驗", "decision": "either", "stratum": "award", "why": "已上線有控管，只列功能無數字", "split": "holdout"}
+{"id": "s4mrqkxhqe4oup2lbzr53h17k", "title": "中華汽車榮獲2026「台灣AI影響力大獎」標竿AI組織獎，全員AI賦能年省千萬元", "decision": "reject", "stratum": "non_finance", "why": "車廠導入案例，非金融", "split": "holdout"}
+{"id": "aoc1bky8oirx7cvj1v3kh5tx8", "title": "AI轉型效益浮現 台塑年創16億元、中華汽車每年省千萬元", "decision": "reject", "stratum": "award", "why": "頒獎綜述，主體為非金融企業", "split": "holdout"}
+{"id": "yghtpsk3y1tivhtsq05lxusei", "title": "第26屆數位AI經營創新大獎表揚 NH投資證券、新韓人壽等企業", "decision": "either", "stratum": "award", "why": "多獎彙整，僅新韓人壽一例有數字", "split": "holdout"}
+{"id": "f34jmaode28mkkybnz4wzg6ow", "title": "交通銀行廈門分行創新應用公示，以大模型與規則引擎做全流程授信風控", "decision": "select", "stratum": "control", "why": "授信風控大模型加規則引擎雙重校驗", "split": "holdout"}
+{"id": "vtbf0872abqhj8x63a9cnstgy", "title": "天津銀行 AI 手機銀行創新服務入選京津冀跨區域金融科技應用公示", "decision": "either", "stratum": "control", "why": "公示稿僅功能清單", "split": "holdout"}
+{"id": "p3gnf2me53zdorvxa929yiae8", "title": "InfiniteWatch 為 ARAG Spain 租金保險推出 AI 代理，可與個人 AI 助理議價投保", "decision": "select", "stratum": "agent_access", "why": "保險公司代理與個人AI代理議價", "split": "holdout"}
+{"id": "ez84b1mubutbwcl6hu32lw240", "title": "深交所科技大會發布8項AI成果，券商基金展示應用與治理", "decision": "select", "stratum": "asia_adoption", "why": "深交所大會，中信證券數位員工數字", "split": "holdout"}
+{"id": "flkqa2sxecot4cnbuhyg1n1oa", "title": "AI 代理也需要數位身分？Turing Space 與台新新光金控完成證據管理平台概念驗證", "decision": "select", "stratum": "tw_adoption", "why": "台新新光AI代理身分存證POC", "split": "development"}
+{"id": "zb19t1nfs5wehe7mw5334354t", "title": "國聯民生證券於金融科技會議分享 AI 導入進展並發布能力開放平台", "decision": "select", "stratum": "asia_adoption", "why": "券商46應用接模型、數位員工崗位數", "split": "development"}
+{"id": "pc47ygi5d2ndqp091utii5f4f", "title": "Westpac 擬用 AI 代理把離岸外包技術工作搬回澳洲", "decision": "select", "stratum": "global_adoption", "why": "Westpac以代理收回外包，10人變3人", "split": "holdout"}
+{"id": "ghbchwp4qpxq12rfergbl5ruo", "title": "美國運通與 Kudos 讓信用卡優惠更靠近結帳環節", "decision": "select", "stratum": "agent_access", "why": "運通把優惠接進ChatGPT", "split": "development"}
+{"id": "bsv5xpfv37umoubfhm31pl6w3", "title": "Better Markets 分析：金融 AI 監理由州先行，聯邦機構反而退後", "decision": "select", "stratum": "regulation", "why": "美國金融AI監理州先行分析", "split": "holdout"}
+{"id": "rg5nh02sfid249z9c62d3ri5w", "title": "Credem 以生成式 AI 準備功能測試，人工測試工時據報降 30%", "decision": "select", "stratum": "global_adoption", "why": "義大利銀行測試準備POC，工時降30%", "split": "development"}
+{"id": "gf272vanlgsn6lzun5kwcgtca", "title": "調查：美國過半獨立保險代理機構已用 AI，資安與法規風險居首", "decision": "select", "stratum": "survey", "why": "美國獨立保險代理過半用AI", "split": "development"}
+{"id": "vwihovfh42d6qn4zkto8uxqnr", "title": "AI走入真實場景，螞蟻集團再談信任命題", "decision": "either", "stratum": "asia_adoption", "why": "揭牌致詞但提APASS與KYA", "split": "development"}
+{"id": "wbltggu7p449nfk9q35luy0l3", "title": "螞蟻國際在馬來西亞用 AI 服務中小微商家", "decision": "select", "stratum": "asia_adoption", "why": "螞蟻國際AI拒付抗辯已上線附數字", "split": "holdout"}
+{"id": "lsq2i91b1ca99a623gmyksmcp", "title": "AI 如何為印度下一代投資人打造個人化財富管理", "decision": "either", "stratum": "asia_adoption", "why": "券商策略長投書，自述數字", "split": "holdout"}
+{"id": "l5c33a7t6a0erg4smgzv39mgb", "title": "台北金融科技展 八大民營金控展出 AI 代理、刷臉防詐與 RWA 應用", "decision": "select", "stratum": "tw_adoption", "why": "八大金控展會綜述含導入階段", "split": "development"}
+{"id": "gm2d0ilgomt7e2ddp10zxo36w", "title": "網商銀行「AI票據管家」上線跨行管票功能", "decision": "select", "stratum": "asia_adoption", "why": "網商銀行票據AI功能上線，含預測價", "split": "development"}
+{"id": "s60fm8lvjgckdpa0jxuo3pxhc", "title": "Helport AI 為東南亞金融科技放款方部署 300 個自主 AI 代理執行催收", "decision": "either", "stratum": "vendor_pr", "why": "廠商稿客戶未具名，但有對照數字", "split": "development"}
+{"id": "ew314y34q7ca1ippqnboeeyfa", "title": "思邁特協助郵儲銀行福建省分行，Data Agent 落地支行，一線使用占比近六成", "decision": "select", "stratum": "asia_adoption", "why": "郵儲福建Data Agent使用占比，廠商稿", "split": "development"}
+{"id": "unqzautuhrgw4pntbov46gh7s", "title": "永豐金控展示 AI 記帳與投資等智慧金融新應用", "decision": "either", "stratum": "tw_adoption", "why": "永豐大戶投AI功能清單，無數字", "split": "development"}
+{"id": "rzksiqnpqgxq761d9ckxeleiu", "title": "螞蟻、騰訊為何加碼可信AI：智能體從會對話到能執行", "decision": "either", "stratum": "asia_adoption", "why": "可信AI研究中心，3億筆代理支付", "split": "development"}
+{"id": "j5v1e6t7gmjt8wvd3fvpqz1s7", "title": "郵儲銀行發布手機銀行 12.0 並披露 AI 應用成效", "decision": "select", "stratum": "asia_adoption", "why": "郵儲運營審核年省8060萬等數字", "split": "development"}
+{"id": "bc8x02jikwlm0du2j7j6jih00", "title": "Robinhood 開放 AI 代理自動交易，Grok 可無需人工確認下單", "decision": "select", "stratum": "agent_access", "why": "Robinhood開放Grok免確認下單", "split": "development"}
+{"id": "wdlobq96nptay1hjhlegj7q7q", "title": "Toss證券開源AI代理無障礙開發指南", "decision": "select", "stratum": "asia_adoption", "why": "Toss證券用代理修115項無障礙問題", "split": "development"}
+{"id": "a54ok6mfpfukvu0ohi3y3li1h", "title": "「AI就是IT，IT就是AI」玉山金控要打造企業級AI基礎架構", "decision": "select", "stratum": "tw_adoption", "why": "玉山企業級AI平台與刷卡即時偵測", "split": "development"}
+{"id": "bdwcb6fo73qaqtt6ymmjnj5j6", "title": "理財與信託機構談 AI 重塑資管：人機協同、輔助不決策", "decision": "select", "stratum": "asia_adoption", "why": "理財信託坦言AI未創造穩定α", "split": "holdout"}
+{"id": "gqbvdkbqn7dmkmff0150tqwh1", "title": "台北金融科技展 金融業展示AI客服與人臉辨識投保等應用", "decision": "select", "stratum": "tw_adoption", "why": "展會綜述含階段與簽名次數", "split": "development"}
+{"id": "zi16jsoczko3siz2lnhmk9yhw", "title": "摩根大通、富國銀行與花旗修改條款，AI 代理出錯損失改由客戶承擔", "decision": "select", "stratum": "agent_access", "why": "美大行條款轉嫁代理損失，韓國試點", "split": "development"}
+{"id": "nws6cmfcegdgbe3xe2my5wo2f", "title": "富邦金控展出企業級統一 AI 治理平台與各子公司應用", "decision": "either", "stratum": "tw_adoption", "why": "提及統一AI治理平台，無細節", "split": "development"}
+{"id": "cym7shdubf4obtxee8tnrc3hv", "title": "匯豐禁第三方 AI 代理存取客戶帳戶", "decision": "select", "stratum": "agent_access", "why": "匯豐禁代理與授權責任觀點", "split": "development"}
+{"id": "amy9irc5ojokvjxecxqo637m2", "title": "基金公司陸續進駐 AI 工作台，買基金或只需一句話", "decision": "select", "stratum": "agent_access", "why": "基金公司把服務放進AI工作台", "split": "development"}
+{"id": "fnnc533jwp3ofo1btsnol89f3", "title": "蘇商銀行核心業務類AI場景占比達74%，已組建FDE團隊", "decision": "select", "stratum": "asia_adoption", "why": "蘇商信貸七助手，研判2小時變1分鐘", "split": "development"}
+{"id": "z9xn09xapaclnfr6sy6eg8a7u", "title": "國泰人壽如何打造可信任的 AI 新戰力", "decision": "select", "stratum": "tw_adoption", "why": "國壽六大AI案例與數字總覽", "split": "development"}
+{"id": "axpo6ofgpcvswq3crta5d15xr", "title": "國泰金於金融科技展推「金融生活便利店」 小樹點可折抵保費與投資", "decision": "either", "stratum": "tw_adoption", "why": "重點在點數，AI內容薄但有數字", "split": "development"}
+{"id": "c3raoh1yz066ia8x6bgfznj5s", "title": "全國性股份制銀行智能體組織化落地概覽", "decision": "select", "stratum": "asia_adoption", "why": "股份制銀行智能體逐家披露數字", "split": "holdout"}
+{"id": "aarv8ifc4setjua3c3vqfvn4g", "title": "Bank of Singapore 推出 AI 股票引擎 AEIOU，分析逾 16,000 檔股票", "decision": "select", "stratum": "asia_adoption", "why": "新加坡銀行內部AI選股引擎已供DPM用", "split": "holdout"}
+{"id": "ilwt8put4gyrhkz7v7yv2nicq", "title": "韓國信用卡業擬成立聯合工作組，統一AI代理支付規則", "decision": "select", "stratum": "regulation", "why": "韓國卡業擬訂代理支付共同準則", "split": "holdout"}
+{"id": "gdkvlh94aldt302hza5setimg", "title": "美國銀行 EricaAssist 與 AskGPS 兩項內部 AI 應用案例", "decision": "select", "stratum": "global_adoption", "why": "美銀客服與內部查詢AI，1.8萬人用", "split": "holdout"}
+{"id": "tk5hp9hpl52wkbfxnad9ttuiz", "title": "國泰人壽以代理式AI處理法院函文，跨部門作業從5天縮至1天", "decision": "select", "stratum": "tw_adoption", "why": "國壽法院函文代理5天變1天，97%自動", "mustKeep": true, "split": "holdout"}
+{"id": "dy0julwdom2gr24dwpykzpul7", "title": "美國運通與美國銀行工程師如何負責 AI 產出的工作", "decision": "select", "stratum": "global_adoption", "why": "運通美銀對代理寫碼的責任與禁區", "split": "holdout"}
+{"id": "x3m3aie5dbg9ykws7ugyse2m1", "title": "NH投資證券新設AX部門，聘前Kakao Pay Securities AI負責人Lee Hyung-joo主持", "decision": "select", "stratum": "asia_adoption", "why": "韓國券商設AX部門自動化申報書", "split": "development"}
+{"id": "ca5ivljnyu103ueb513uhqaqm", "title": "華南金控攜四家子公司於 FinTech Taipei 展出六項 AI 應用", "decision": "either", "stratum": "tw_adoption", "why": "華南產車險核保Agent首展，無數字", "split": "development"}
+{"id": "j4uk2pqvt0oaa2nu7lg7zgj8h", "title": "104 調查：73% 企業用 AI 協助人資作業，專家示警 3 大風險", "decision": "either", "stratum": "survey", "why": "人資AI調查，非金融業", "split": "development"}
+{"id": "hasv6nynouzjjtvw8x56ptc18", "title": "牧原發布養豬大模型1.0，已在旗下超千個養殖場落地", "decision": "reject", "stratum": "non_finance", "why": "養豬大模型", "split": "holdout"}
+{"id": "rccvmzk8wal6c1dderuwmlbab", "title": "螞蟻國際在馬來西亞以 World Account 測試 AI 普惠服務", "decision": "select", "stratum": "asia_adoption", "why": "螞蟻國際AI拒付抗辯成功率數字", "split": "development"}
+{"id": "rd4br7enedj2w4gn5pneb663d", "title": "凱基金控展現 AI 軟實力，涵蓋應用、科技金融與數位資產", "decision": "reject", "stratum": "other", "why": "凱基展示稿無範圍無數字", "split": "holdout"}
+{"id": "t1nuzo00b6ctkozhjf7meq53b", "title": "Wio Bank 與 Mastercard 規劃 2027 年第一季於 UAE 推出 Agentic 卡片控管", "decision": "select", "stratum": "agent_access", "why": "Wio銀行規劃代理消費控管", "split": "development"}
+{"id": "iwsdytryyfuy4d6sop5kaqm67", "title": "英國三分之一消費者用 AI 詢保險報價，Waniwani 同步推出 Agentic Insurance Protocol", "decision": "select", "stratum": "agent_access", "why": "保險代理協定與英國34.5%用AI詢價", "split": "holdout"}
