@@ -55,7 +55,7 @@
 {"id": "p3e59muqp9tyan1o7lyv76g72", "title": "NYDFS 徵詢消費者 AI Agent 可稽核性意見", "decision": "select", "stratum": "regulation", "why": "NYDFS徵詢的可稽核性重點", "split": "holdout"}
 {"id": "ad92qcjfmxt1m44u89bt8vlin", "title": "Nordnet 測試版開放 AI 助理免逐筆確認下單買股", "decision": "select", "stratum": "agent_access", "why": "北歐券商讓AI助理自主下單測試", "mustKeep": true, "split": "development"}
 {"id": "m3s63yq020uwovp1vf73d4unm", "title": "Nubank AI 催收 WhatsApp 服務 NPS 勝過收債機構", "decision": "select", "stratum": "global_adoption", "why": "Nubank AI催收NPS與回正率", "split": "development"}
-{"id": "sir5ualig016ze3v640456dkg", "title": "Ramp 完成 $3bn 融資，估值 $78bn，AI 成為財務營運核心", "decision": "select", "stratum": "global_adoption", "why": "募資稿但含內部AI成效數字", "mustKeep": true, "split": "development"}
+{"id": "sir5ualig016ze3v640456dkg", "title": "Ramp 完成 $3bn 融資，估值 $78bn，AI 成為財務營運核心", "decision": "either", "stratum": "global_adoption", "why": "募資稿，內文有 AI 導入數字；募資一律壓低後接受失去", "split": "development"}
 {"id": "i34lqyt8o3864cadsxvxpm7dj", "title": "Robinhood 推出 Muse 連接器，支援代理式交易", "decision": "select", "stratum": "agent_access", "why": "Robinhood代理交易帳戶25萬、逐筆核准", "split": "development"}
 {"id": "ypzzzm4izl9rgpoytcfw3dpez", "title": "StashAway 為何讓 AI 法遵檢查與人工並行", "decision": "select", "stratum": "asia_adoption", "why": "StashAway法遵AI與人工並行驗證", "split": "development"}
 {"id": "fpw6dikm8zz8lp1av3won7d6j", "title": "Wise 推出 Wise for AI，讓 ChatGPT 與 Claude 唯讀連接帳戶", "decision": "select", "stratum": "agent_access", "why": "Wise官方MCP唯讀連接帳戶", "split": "development"}

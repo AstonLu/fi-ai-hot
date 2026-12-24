@@ -99,7 +99,7 @@ node --env-file=.env scripts/eval-labels.ts --what duplicates --split developmen
 node --env-file=.env scripts/eval-labels.ts --what selection --split development    # 预筛加两次评分
 ```
 
-不改动任何文章，只写付费回执；内容和提示词都没变的请求直接用已有回执。用 GitHub 部署时，可以在 Deploy 的 `eval` 任务填分支名，拿那个分支的提示词和标注在主机上试，合并前就看到前后差别。改动只会让精选变少时，`scripts/rescore.ts --shown` 只重评现在在精选里的文章。
+不改动任何文章，只写付费回执；内容和提示词都没变的请求直接用已有回执。用 GitHub 部署时，可以在 Deploy 的 `eval` 任务填分支名，拿那个分支的提示词和标注在主机上试，合并前就看到前后差别。上线后用 `scripts/rescore.ts --ids` 只重评这次改动针对的几篇：同一篇两次评分常差 5 到 20 分，整批重评会让门槛附近的好文章随机进出。
 
 ### 3. 看错例，改标准，再跑
 
