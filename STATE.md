@@ -38,7 +38,7 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 - 香港：1 個繁中 Google 新聞查詢。南華早報、財新、香港經濟日報、明報試過沒加（理由見 `industry/SOURCES.md`）。
 
 ## 評分
-- 模型與提示詞在 `site/models.ts`、`industry/prompts/`；門檻在 `industry/selection.ts`，2026-12-14 用兩週 4,932 篇評分重校（PR #32、#33）。2026-12-24 只改提示詞、門檻沒動（PR #65）：招標與採購公告最高 35、純募資最高 20、沒有數字的合作稿與展會稿最高 43；金融機構開放或封鎖外部 AI 代理算金融業導入；具體的監理要求有保底。
+- 模型與提示詞在 `site/models.ts`、`industry/prompts/`；門檻在 `industry/selection.ts`，2026-12-14 用兩週 4,932 篇評分重校（PR #32、#33）。2026-12-24 只改提示詞、門檻沒動（PR #65）：招標與採購公告最高 35、純募資最高 20、沒有數字的合作稿與展會稿最高 43；金融機構開放或封鎖外部 AI 代理算金融業導入；具體的監理要求有保底。同日再改得獎稿（Aston 的規則：得獎、名次、榜單算雜訊，正文講到具體 AI 導入的照留）：正文要有一個 AI 系統寫出誰在用、用在哪個流程、用起來的規模或成效，否則最高 35；課程數、得獎數、集團 Token 用量、非 AI 得獎項目的數字都不算。
 - 關於頁「怎麼評分」的說明在 `site/site.ts` 的 `ABOUT.scoring`：門檻數字直接取自 `industry/selection.ts`；上限、面向是手寫的，改評分提示詞時要一起對。
 - 改門檻或提示詞後要重評，用 Deploy 的 `rescore`，會花模型費。
 - 重評、重新分群會讓文章暫時離開精選再回來；`/feed/plain.xml` 與 `/feed/sharepoint.xml` 的時間固定在第一次進精選的時間（取自 `selected_ledger`），不會變成重跑那天。以前跑亂的日期，重新發布那篇就會改回：用 `fix-copy` 帶 `"selected": null`，不花模型費。
@@ -49,7 +49,7 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 - 標題、摘要、推薦理由寫完會查簡體字（`industry/wording.ts`），有就讓模型改一次。日報導語、事件綜述沒有這道檢查。
 - 來源的預設圖、自家標誌不當封面：網址樣式列在 `site/site.ts` 的 `POLICY.notCovers`，看到新的就加。
 - 手機首屏是一張可滑動的圖片頭條（`HeroPhone.tsx`），沒有圖的用橘底大標；手機一般卡片的圖是右側縮圖。桌機沿用原本的橘色輪播。沒採用的兩版截圖在專案檔案 `fi-ai-hot-ui/`。
-- `industry/labels/`：2026-12-24 由 Fable 5.2 依 Aston 的範圍規則標的 251 篇與 174 對重複樣本（12-14 到 12-24 的精選 195 篇，加低於門檻的 56 篇）。Aston 覺得哪篇標錯，改那一行的 `decision` 或 `relation` 就好。
+- `industry/labels/`：2026-12-24 由 Fable 5.2 依 Aston 的範圍規則標的 291 篇與 174 對重複樣本（12-14 到 12-24 的精選 195 篇、低於門檻的 56 篇，加 11-26 到 12-24 的得獎稿與對照 40 篇）。Aston 覺得哪篇標錯，改那一行的 `decision` 或 `relation` 就好。
 
 ## 待辦
 - 公司（凱基）那邊拿得到文章：2026-12-22 Aston 改成只要公司端拿得到資料，不一定要開這個網址。站上加了 `/feed/plain.xml`（模組 `modules/plain-feed`）：連結指向原文、內容是純文字摘要加推薦理由與分數、時間是收進本站的時間，給 Power Automate 的 RSS 觸發寫進 SharePoint 清單。Power Automate 從微軟雲端抓，不經公司網路；公司租用戶若封鎖 RSS 連接器就停，不繞。2026-12-24 起 Aston 的 SharePoint 清單「金融業AI新聞」已在收資料，他要頁面更像原站卡片牆（含來源圖示與封面，不要頂部輪播、推薦理由與日報）。為此加 `/feed/sharepoint.xml`（同模組 `sharepoint.ts`）：最新 30 則，摘要後接一行 `〔金非昔比〕`，再列分類、來源、分數、時間，以及內嵌的 base64 WebP 來源圖示（48px，≤4 KB）與封面（400px，≤15 KB，超過就不放）；SharePoint HTML 頁面只能顯示 base64 或同網域圖片，所以圖片隨 RSS 走。整份每 10 分鐘最多重做一次。頁面檔不在 repo，在專案檔案 `fi-ai-hot-sharepoint/`。
