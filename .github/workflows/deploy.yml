@@ -27,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: deploy; rescore the recent or the named articles under the current prompts (paid model calls); regroup, which decides the named articles' event and duplicates again (paid model calls); refresh-copy, which lists the recent articles whose copy breaks the wording rules or whose selected report lacks a stage, and with apply on asks their changed steps again (paid model calls; scores stay, tags and category are decided anew); fix-copy, which shows the corrections to single articles' title, summary or reason given in candidates, and with apply on saves them; eval, a check of a branch's prompts against the labels (paid model calls); score-export, a read-only listing of recent scores; preview, a fetch of the candidate sources that stores nothing; source-health, a read-only listing of the live sources; source-enabled, which turns the source named below on or off; vm-status, a read-only look at the VM for when SSH fails; or vm-restart, a clean stop and start of the VM
+        description: deploy; rescore the recent or the named articles under the current prompts (paid model calls); regroup, which decides the named articles' event and duplicates again (paid model calls); refresh-copy, which lists the recent articles whose copy breaks the wording rules or whose selected report lacks a stage, and with apply on asks their changed steps again (paid model calls; scores stay, tags and category are decided anew); fix-copy, which shows the corrections to single articles' title, summary, reason or place in the selected feed given in candidates, and with apply on saves them; eval, a check of a branch's prompts against the labels (paid model calls); score-export, a read-only listing of recent scores; preview, a fetch of the candidate sources that stores nothing; source-health, a read-only listing of the live sources; source-enabled, which turns the source named below on or off; vm-status, a read-only look at the VM for when SSH fails; or vm-restart, a clean stop and start of the VM
         type: choice
         options: [deploy, rescore, regroup, refresh-copy, fix-copy, eval, score-export, preview, source-health, source-enabled, vm-status, vm-restart]
         default: deploy
@@ -55,7 +55,7 @@ on:
         options: [development, holdout, all]
         default: development
       candidates:
-        description: For task preview, a JSON list of sources to fetch in place of industry/source-candidates.json (optional); for task fix-copy, a JSON list of id with title, summary or reason
+        description: For task preview, a JSON list of sources to fetch in place of industry/source-candidates.json (optional); for task fix-copy, a JSON list of id with title, summary, reason or "selected" false
         default: ""
       source:
         description: For task source-enabled, the id of the live source to turn on or off
