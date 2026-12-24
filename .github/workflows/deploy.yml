@@ -1,6 +1,6 @@
 # Deploys main to the Google Cloud VM after the Check workflow passes on it, or on demand.
 # Run by hand with task "rescore", it instead re-scores the last N days on the VM (paid model calls, see scripts/rescore.ts);
-# with task "refresh-copy", it re-asks only the changed steps for recent articles whose card breaks the current copy rules (scripts/refresh-copy.ts);
+# with task "refresh-copy", it lists, or with "apply" re-asks, the recent articles whose card breaks the current copy rules (scripts/refresh-copy.ts);
 # with task "score-export", it prints the last N days of scoring to the log, read-only (scripts/score-export.ts);
 # with task "preview", it fetches the candidate sources in industry/source-candidates.json and stores nothing (scripts/preview-sources.ts);
 # with task "source-health", it prints each live source's health and last error, read-only (scripts/source-health.ts);
@@ -23,13 +23,17 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: deploy; rescore the recent articles under the current prompts (paid model calls); refresh-copy, which re-asks only the changed steps for recent articles whose copy breaks the wording rules or whose selected report lacks a stage (few paid calls, scores stay); score-export, a read-only listing of recent scores; preview, a fetch of the candidate sources that stores nothing; source-health, a read-only listing of the live sources; source-enabled, which turns the source named below on or off; vm-status, a read-only look at the VM for when SSH fails; or vm-restart, a clean stop and start of the VM
+        description: deploy; rescore the recent articles under the current prompts (paid model calls); refresh-copy, which lists the recent articles whose copy breaks the wording rules or whose selected report lacks a stage, and with apply on asks their changed steps again (paid model calls; scores stay, tags and category are decided anew); score-export, a read-only listing of recent scores; preview, a fetch of the candidate sources that stores nothing; source-health, a read-only listing of the live sources; source-enabled, which turns the source named below on or off; vm-status, a read-only look at the VM for when SSH fails; or vm-restart, a clean stop and start of the VM
         type: choice
         options: [deploy, rescore, refresh-copy, score-export, preview, source-health, source-enabled, vm-status, vm-restart]
         default: deploy
       days:
         description: Days back, for task rescore or refresh-copy (1 to 14) or score-export (1 to 30)
         default: "3"
+      apply:
+        description: For task refresh-copy, queue the listed articles instead of only listing them
+        type: boolean
+        default: false
       candidates:
         description: For task preview, a JSON list of sources to fetch in place of industry/source-candidates.json (optional)
         default: ""
@@ -110,6 +114,7 @@ jobs:
         env:
           DAYS: ${{ inputs.days }}
           TASK: ${{ inputs.task }}
+          APPLY: ${{ inputs.apply }}
           CANDIDATES: ${{ inputs.candidates }}
           SOURCE: ${{ inputs.source }}
           ENABLED: ${{ inputs.enabled }}
@@ -117,7 +122,9 @@ jobs:
           case "$DAYS" in ''|*[!0-9]*) echo "::error::days must be a whole number"; exit 1;; esac
           case "$TASK" in
             rescore) SCRIPT="scripts/rescore.ts --days $DAYS --apply";;
-            refresh-copy) SCRIPT="scripts/refresh-copy.ts --days $DAYS --apply";;
+            refresh-copy)
+              SCRIPT="scripts/refresh-copy.ts --days $DAYS"
+              if [ "$APPLY" = true ]; then SCRIPT="$SCRIPT --apply"; fi;;
             score-export) SCRIPT="scripts/score-export.ts --days $DAYS";;
             preview) SCRIPT="scripts/preview-sources.ts";;
             source-health) SCRIPT="scripts/source-health.ts";;

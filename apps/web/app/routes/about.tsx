@@ -240,6 +240,7 @@ function ScoringBlock({ title, rows, figure, note }: { title: string; rows: Read
 
 /** How items are scored (ABOUT.scoring): the bars, what is looked at, and the limits. */
 function Scoring({ copy }: { copy: ScoringCopy }) {
+  const t = useT();
   return (
     <section aria-labelledby="scoring" className="mt-14 xl:mt-20">
       <h2 id="scoring" className="text-ui-heading-lg font-black leading-[1.3] tracking-[-0.02em] text-ink xl:text-ui-title-5">{copy.title}</h2>
@@ -247,7 +248,7 @@ function Scoring({ copy }: { copy: ScoringCopy }) {
       <div className="mt-6 grid gap-8 side:grid-cols-3 side:gap-10">
         <ScoringBlock title={copy.bars.title} rows={copy.bars.rows} figure={String} />
         <ScoringBlock title={copy.axes.title} rows={copy.axes.rows} note={copy.axes.note} />
-        <ScoringBlock title={copy.caps.title} rows={copy.caps.rows} figure={(n) => `最高 ${n}`} note={copy.caps.note} />
+        <ScoringBlock title={copy.caps.title} rows={copy.caps.rows} figure={(n) => t(`最高 ${n}`, `at most ${n}`)} note={copy.caps.note} />
       </div>
       <p className="mt-6 text-ui-label text-ink-4">{copy.caveat}</p>
     </section>

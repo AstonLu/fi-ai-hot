@@ -54,12 +54,12 @@ export function HeroPhone({ stories }: { stories: HeroStory[] }) {
             <li key={s.id} className="hero-slide">
               {s.cover
                 ? <span className="hero-slide-top"><Picture src={s.cover.fullUrl || s.cover.poster || s.cover.url} srcSet={s.cover.srcSet} sizes="100vw" alt="" loading="lazy" decoding="async" /></span>
-                : <span className="hero-slide-top is-words"><span>{s.title}</span></span>}
+                : <span className="hero-slide-top is-words" aria-hidden="true"><span>{s.title}</span></span>}
               <span className="hero-slide-source">
                 <SourceAvatar id={source.id} name={source.name} iconUrl={sourceIcon(source.id) ?? source.iconUrl} iconSrcSet={sourceIcon(source.id) ? undefined : source.iconSrcSet} size={20} />
                 <span className="min-w-0 truncate">{source.name}</span>
               </span>
-              {s.cover ? <span className="hero-slide-title">{s.title}</span> : s.summary && <span className="hero-slide-summary">{shortAddresses(s.summary)}</span>}
+              {s.cover ? <span className="hero-slide-title" aria-hidden="true">{s.title}</span> : s.summary && <span className="hero-slide-summary">{shortAddresses(s.summary)}</span>}
               <IntentLink viewTransition to={`/items/${s.id}`} aria-label={s.title} className="absolute inset-0" />
             </li>
           );

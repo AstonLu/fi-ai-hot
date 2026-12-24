@@ -482,7 +482,7 @@
   .hero-stage:hover .hero-bar, .hero:has(:focus-visible) .hero-bar { animation-play-state: paused; }
 }
 /* Phones have their own (.hero-phone). */
-@media (max-width: 699px) {
+@media (width < 700px) {
   .hero { display: none; }
 }
 @media (min-width: 700px) {
@@ -572,10 +572,10 @@
 .is-lead .board-summary { -webkit-line-clamp: 4; font-size: var(--text-ui-body-lg); line-height: 25px; }
 :is(.is-feature, .is-over) .board-picture { width: auto; margin: -16px -16px 16px; border: 0; border-radius: 0; aspect-ratio: 16 / 9; }
 /* On phones a picture sits beside its report's words, small: a bank's logo or a text card read as a poster there. */
-@media (max-width: 699px) {
+@media (width < 700px) {
   .is-picture { display: grid; grid-template-columns: minmax(0, 1fr) 88px; column-gap: 12px; align-content: start; }
   .is-picture > :is(.board-source, .board-foot) { grid-column: 1 / -1; }
-  .is-picture .board-text { -webkit-line-clamp: 5; }
+  .is-picture .board-text { -webkit-line-clamp: 5; overflow-wrap: anywhere; }
   .is-picture .board-picture { align-self: start; margin-top: 4px; aspect-ratio: 1; }
 }
 @media (min-width: 700px) {

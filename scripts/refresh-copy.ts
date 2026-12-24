@@ -1,7 +1,9 @@
 // Brings recent articles' cards up to the current copy rules without judging them again: copy that uses a word
 // the site keeps from readers (industry/wording.ts), and selected reports of the pack's staged category
 // (industry/taxonomy.ts STAGES) that have no stage. Each goes back through the analysis under its own earlier
-// requests, so what was answered then is reused (scores and copy stay) and only the changed steps are paid.
+// requests, so what was answered then is reused (scores stay) and only the changed steps are paid: the structure
+// step, which decides category, tags and event anew along with the stage, the wording fix, and for reports
+// outside the selection a new summary.
 // An article whose other prompts have changed since it was analysed would be judged anew: keep --days short.
 // node --env-file=.env scripts/refresh-copy.ts --days 7          (lists what would be refreshed)
 // node --env-file=.env scripts/refresh-copy.ts --days 7 --apply  (queues them)

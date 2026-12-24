@@ -10,7 +10,7 @@ test("simplified Chinese goes back to be changed; Taiwan's own words do not", ()
   const copy = (summaryZh: string) => wordingProblems({ titleZh: "標題", summaryZh, reasonZh: null });
   assert.ok(copy("高盛正在讨论将年度初级银行家招聘削减至少10%").length > 0);
   assert.equal(copy("廈門銀行將訪前一頁紙列為刚性要求").length, 1, "one character is enough");
-  assert.deepEqual(copy("台新銀行獲獎，占比逾三成，群益、后里分行與佣金、雇主、諮詢、批准、只要、面對、干預、秘書、床位、恒生"), []);
+  assert.deepEqual(copy("台新銀行獲獎，占比逾三成，群益、后里分行與佣金、雇主、諮詢、批准、只要、面對、干預、秘書、床位、恒生、涂姓主委、厘清、海淀"), []);
 });
 
 test("a report has one stage at most, last among its tags, in its own category only", () => {
