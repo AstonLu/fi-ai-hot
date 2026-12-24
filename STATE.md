@@ -32,7 +32,7 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 - 香港：1 個繁中 Google 新聞查詢。南華早報、財新、香港經濟日報、明報試過沒加（理由見 `industry/SOURCES.md`）。
 
 ## 評分
-- 模型與提示詞在 `site/models.ts`、`industry/prompts/`；門檻在 `industry/selection.ts`，2026-12-14 用兩週 4,932 篇評分重校（PR #32、#33）。
+- 模型與提示詞在 `site/models.ts`、`industry/prompts/`；門檻在 `industry/selection.ts`，2026-12-14 用兩週 4,932 篇評分重校（PR #32、#33）。2026-12-24 只改提示詞、門檻沒動（PR #65）：招標與採購公告最高 35、純募資最高 20、沒有數字的合作稿與展會稿最高 43；金融機構開放或封鎖外部 AI 代理算金融業導入；具體的監理要求有保底。
 - 關於頁「怎麼評分」的說明在 `site/site.ts` 的 `ABOUT.scoring`：門檻數字直接取自 `industry/selection.ts`；上限、面向是手寫的，改評分提示詞時要一起對。
 - 改門檻或提示詞後要重評，用 Deploy 的 `rescore`，會花模型費。
 
@@ -48,4 +48,4 @@ fin-ai.astonlu.com 上線中，只收「金融業導入 AI」，最多放寬到�
 - 公司（凱基）那邊拿得到文章：2026-12-22 Aston 改成只要公司端拿得到資料，不一定要開這個網址。站上加了 `/feed/plain.xml`（模組 `modules/plain-feed`）：連結指向原文、內容是純文字摘要加推薦理由與分數、時間是收進本站的時間，給 Power Automate 的 RSS 觸發寫進 SharePoint 清單。Power Automate 從微軟雲端抓，不經公司網路；公司租用戶若封鎖 RSS 連接器就停，不繞。2026-12-24 起 Aston 的 SharePoint 清單「金融業AI新聞」已在收資料，他要頁面更像原站卡片牆（含來源圖示與封面，不要頂部輪播、推薦理由與日報）。為此加 `/feed/sharepoint.xml`（同模組 `sharepoint.ts`）：最新 30 則，摘要後接一行 `〔金非昔比〕`，再列分類、來源、分數、時間，以及內嵌的 base64 WebP 來源圖示（48px，≤4 KB）與封面（400px，≤15 KB，超過就不放）；SharePoint HTML 頁面只能顯示 base64 或同網域圖片，所以圖片隨 RSS 走。整份每 10 分鐘最多重做一次。頁面檔不在 repo，在專案檔案 `fi-ai-hot-sharepoint/`。
 
 2026-12-08 三方評鑑留下的，未逐項重新確認：
-- 同一事件去重召回不足（Backbase、盈透接 Claude、FCA 指引曾各出現兩則）。
+- 同一事件去重：2026-12-24 PR #65 起，同一場展會的綜述與同一項決定的隔日整理會合成一張卡片；174 對標註裡認出的重複從三成升到七成五，沒有誤併。還會漏的是「一篇同時講兩件事」和「多家銀行的趨勢稿」。
