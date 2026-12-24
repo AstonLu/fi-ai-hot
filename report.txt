@@ -1,0 +1,17 @@
+cards 60, links with href 0
+v6-open-first: detail 1, title "中國平安獲11項金融科技發展獎 一等獎連續四年奪冠", body 192 chars, url "https://k.sina.com.cn/article_3335308660_c6ccc574001025nn6.html?from=tech&subch=otech"
+v6-open-first: hint "已複製，貼到瀏覽器新分頁就能開啟原文。"; frame url unchanged true
+first box {"top":136,"h":662,"wrapH":5768} inside
+after close: detail 0, focus on card true
+v6-open-last: detail 1, title "平安銀行獲三項金融科技發展獎，數位金融創新再獲肯定", body 106 chars, url "https://hainan.ifeng.com/c/8z27iFPPi2b"
+v6-open-last: hint "已複製，貼到瀏覽器新分頁就能開啟原文。"; frame url unchanged true
+last box {"top":5368,"h":316,"wrapH":5768} inside
+after Esc: detail 0
+v6-open-bottom: detail 1, title "2026年金融智能體招投標市場分析報告", body 169 chars, url "https://news.qq.com/rain/a/20261221A0CKI400"
+v6-open-bottom: hint "已複製，貼到瀏覽器新分頁就能開啟原文。"; frame url unchanged true
+bottom box {"top":5392,"h":342,"wrapH":5768} inside
+after shade click: detail 0
+search cards 1
+v6-open-search: detail 1, title "農商行布局智能體，昆山農商行以三個智能體試水零售拓客", body 148 chars, url "https://m.sohu.com/a/1118606576_118622?scm=10001.325_13-325_13.0.0-0-0-0-0.5_1334"
+v6-open-search: hint "已複製，貼到瀏覽器新分頁就能開啟原文。"; frame url unchanged true
+search box {"top":136,"h":342,"wrapH":544} inside
