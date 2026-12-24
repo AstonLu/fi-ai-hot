@@ -2,7 +2,8 @@
 // 網頁和後端都讀它；改完重新構建（docker compose up --build）即可生效。
 // 域名不在這裡：部署時用環境變數 SITE_URL 設定。
 
-import type { Founder } from "@aihot/contracts/site-config";
+import type { Founder, Scoring } from "@aihot/contracts/site-config";
+import { SELECTION } from "@aihot/industry/selection";
 
 /** 英文版（/en/…）上本站自己写的文案；不做英文版就保持 null，网站只有中文版。 */
 export const ENGLISH = null;
@@ -128,6 +129,17 @@ export const POLICY = {
    * 或 "all" 表示全部。圖片經本站代理縮圖並快取，著作權屬於來源，先確認來源允許再寫。允許全文的來源不用寫，一律會放。
    */
   coverSources: "all" as "all" | readonly string[],
+  /**
+   * 不當封面用的圖片網址：來源沒有配圖時放的預設圖和自家標誌，以及只放銀行標誌的來源；卡片改成只有文字。
+   * 2026-12-24 看過站上 234 張精選封面，只列實際出現過的。
+   */
+  notCovers: [
+    /^https:\/\/money\.udn\.com\/(?:static\/img\/moneyudn|.*\/default_logo\/)/,
+    /^https:\/\/p\.udn\.com\.tw\/.*\/noimg_/,
+    /^https:\/\/www\.ecb\.europa\.eu\/.*\/social-default\./,
+    /^https:\/\/www\.10jqka\.com\.cn\/.*\/og-logo\./,
+    /^https:\/\/img2\.mpaypass\.com\.cn\//,
+  ] as readonly RegExp[],
 } as const;
 
 /** 導航（頁首、“更多”選單、“更多”頁）。 */
@@ -157,21 +169,40 @@ interface ContactCard {
 
 /** 關於頁的文案。數字（來源數、收錄數、精選數、日報期數）來自站內即時統計，不用寫在這裡。 */
 export const ABOUT = {
-  kicker: `關於${SITE.name}`,
   /** 頁面描述（搜尋結果、分享卡片）。 */
   description: `關於${SITE.name}：${SITE.description}`,
   /** 大標題：第一行正常顏色，第二行強調色。 */
   headline: ["每天讀懂", "AI 如何改寫金融"] as [string, string],
-  /** 標題下面的一段話。{sources} 會換成即時的來源數（兩邊自動加空格，所以 {sources} 兩邊不寫空格）；統計沒取到時換成 sourcesFallback。 */
-  lead: `${SITE.name}替你盯著{sources}個來源：抓取、歸併、打分、精選，${EDITION_WHEN.daily} 出一份日報。免費，不用註冊。`,
+  /** 標題下面的一句話。{sources} 會換成即時的來源數（兩邊自動加空格，所以 {sources} 兩邊不寫空格）；統計沒取到時換成 sourcesFallback。 */
+  lead: `替你盯著{sources}個來源，${EDITION_WHEN.daily} 出一份日報`,
   sourcesFallback: "十幾",
   /** 來源河動畫下面的四個環節。 */
   steps: {
-    collect: "官方部落格、媒體和個人的訂閱源都在看；更新越勤的源看得越勤，最快 15 分鐘看一次。",
+    collect: "官方網站、媒體和個人帳號都在看；更新越勤的來源看得越勤，最快 15 分鐘看一次。",
     store: "抓到的都存下來，同一件事的報導歸到一起，熱點榜就是從這裡算出來的。",
-    select: `模型先看是不是這個行業的事、有沒有實際資訊，再寫中文標題、摘要和${ITEM_COPY.reasonLabel}；營銷稿和重複轉發進不來。`,
+    select: `模型先看是不是這個行業的事、有沒有實際資訊，再寫中文標題、摘要和${ITEM_COPY.reasonLabel}；行銷稿和重複轉發進不來。`,
     publish: `${EDITION_WHEN.daily} 出日報，${EDITION_WHEN.weekly} 出週報，${EDITION_WHEN.monthly} 出月報。`,
   },
+  /**
+   * 評分規則（選填，null 就不顯示）：讀者看得懂的說法，要和 industry/selection.ts 的門檻、prompts/selection-score.md 的規則一致，
+   * 改了那兩處就回來對一次。bars 裡的數字直接取自門檻。
+   */
+  scoring: {
+    title: "怎麼評分",
+    lead: "模型把每篇文章獨立評兩次，0 到 100 分，平均過門檻才進精選",
+    bars: { title: "門檻", rows: [["官方第一手來源", SELECTION.thresholds.T1!], ["媒體與個人", SELECTION.thresholds.T2!], ["社群轉述", SELECTION.classes.social!.threshold]] },
+    axes: {
+      title: "五個面向",
+      rows: [["實質份量", "事情本身有多大"], ["資訊增量", "有沒有新東西"], ["證據強度", "有沒有數字、文件或具名說法"], ["共振面", "和台灣、亞洲金融從業者的關聯"], ["可用性", "能不能拿來對照自家做法"]],
+      note: "金融機構的導入案例最看重證據強度，占三成",
+    },
+    caps: {
+      title: "上限與保底",
+      rows: [["AI 不是主題", 20], ["談願景、得獎但沒有成果", 35], ["非金融業的案例", 43]],
+      note: "具名機構、說得出流程、已經上線或試辦、又有具體細節的案例，分數有保底",
+    },
+    caveat: "評分由 AI 判斷，可能出錯",
+  } as Scoring | null,
   /**
    * 作者塊（選填），null 就不顯示。
    * avatarSourceId：一個 X 賬號來源的 id，頭像取它的（選填）。
@@ -185,7 +216,7 @@ export const ABOUT = {
     feishu?: ContactCard;
   },
   /** 頁面底部的版權與下架說明，中間接“反饋頁”的連結。 */
-  copyright: [`${SITE.name}是聚合摘要和閱讀索引，原文版權歸各來源所有。如果你是來源方，希望更正、下架或調整展示方式，可以通過`, "聯絡我們。"] as [string, string],
+  copyright: [`${SITE.name}是聚合摘要和閱讀索引，原文著作權歸各來源所有。如果你是來源方，希望更正、下架或調整展示方式，可以透過`, "聯絡我們。"] as [string, string],
   /** 頁面底部“使用規則”連結的錨點 id（選填）：外部文件寫死過這個錨點就填上，以後不要改。 */
   termsAnchor: null as string | null,
 } as const;

@@ -6,7 +6,7 @@ import { CATEGORY_KEYS, categoryLabel, channelLabel, displayTagIn, type Category
 import { IconClose } from "../../components/icons";
 import { IntentLink } from "../../components/ui/IntentLink";
 import { PhoneBar } from "../../components/shell/PhoneBar";
-import { Brand, SearchButton } from "../../components/shell/Header";
+import { Brand, SearchButton, SearchIconButton } from "../../components/shell/Header";
 import { feedListPath } from "../../lib/seo";
 import { reducedMotion } from "../../lib/motion";
 import { Link } from "../../lib/link";
@@ -97,14 +97,14 @@ export function FeedBar() {
   return (
     <PhoneBar
       center={
-        <div className="flex w-full items-center justify-end gap-1 pr-1.5">
+        <div className="flex w-full items-center justify-end gap-1">
           <Link to="/daily" className={item}>{t("日報", "Daily")}</Link>
           <Link to="/starred" className={`${item} hidden min-[360px]:flex`}>{t("收藏", "Saved")}</Link>
           <Link to="/more" className={item}>{t("更多", "More")}</Link>
         </div>
       }
       brand={<Brand size={21} className="h-11 pl-2.5" />}
-      actions={<SearchButton className="mr-2.5" />}
+      actions={<SearchIconButton />}
     />
   );
 }

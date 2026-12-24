@@ -8,6 +8,7 @@ import type { Route } from "./+types/about";
 import { apiGet, cachedPage, pagePathname } from "../lib/api.server";
 import { pageReuse } from "../lib/page-reuse";
 import { breadcrumbLd, organizationLd, pageMeta } from "../lib/seo";
+import type { Scoring as ScoringCopy } from "@aihot/contracts/site-config";
 import { Kicker } from "../components/ui/Kicker";
 import { buttonClass } from "../components/ui/Controls";
 import { IconArrowRight } from "../components/icons";
@@ -219,6 +220,40 @@ function Maker({ maker, contact }: { maker: NonNullable<typeof ABOUT.maker>; con
   );
 }
 
+/** One block of the scoring rules: its name, its rows (what, and the figure or the words for it) and a line under them. */
+function ScoringBlock({ title, rows, figure, note }: { title: string; rows: ReadonlyArray<readonly [string, string | number]>; figure?: (n: string | number) => string; note?: string }) {
+  return (
+    <div className="border-t border-line pt-5">
+      <h3 className="text-ui-body-lg font-bold text-ink">{title}</h3>
+      <dl className="mt-3 space-y-2 text-ui-body-sm leading-[1.7]">
+        {rows.map(([what, value]) => (
+          <div key={what} className={figure ? "flex items-baseline justify-between gap-4" : "flex items-baseline gap-4"}>
+            <dt className={figure ? "text-ink-2" : "shrink-0 font-semibold text-ink-2"}>{what}</dt>
+            <dd className={figure ? "num shrink-0 font-semibold text-ink" : "min-w-0 text-ink-3"}>{figure ? figure(value) : value}</dd>
+          </div>
+        ))}
+      </dl>
+      {note && <p className="mt-3 text-ui-label leading-[1.7] text-ink-4">{note}</p>}
+    </div>
+  );
+}
+
+/** How items are scored (ABOUT.scoring): the bars, what is looked at, and the limits. */
+function Scoring({ copy }: { copy: ScoringCopy }) {
+  return (
+    <section aria-labelledby="scoring" className="mt-14 xl:mt-20">
+      <h2 id="scoring" className="text-ui-heading-lg font-black leading-[1.3] tracking-[-0.02em] text-ink xl:text-ui-title-5">{copy.title}</h2>
+      <p className="mt-2 text-ui-body-plus leading-[1.8] text-ink-3">{copy.lead}</p>
+      <div className="mt-6 grid gap-8 side:grid-cols-3 side:gap-10">
+        <ScoringBlock title={copy.bars.title} rows={copy.bars.rows} figure={String} />
+        <ScoringBlock title={copy.axes.title} rows={copy.axes.rows} note={copy.axes.note} />
+        <ScoringBlock title={copy.caps.title} rows={copy.caps.rows} figure={(n) => `最高 ${n}`} note={copy.caps.note} />
+      </div>
+      <p className="mt-6 text-ui-label text-ink-4">{copy.caveat}</p>
+    </section>
+  );
+}
+
 /** The latest 精選 under the river's paper; it moves on each time an item reaches the paper. */
 function Latest({ item, className = "" }: { item: SiteStats["latest"][number] | undefined; className?: string }) {
   const t = useT();
@@ -258,8 +293,7 @@ export default function AboutPage() {
       <PhoneBar back={BACK} title={t(`關於 ${SITE.name}`, `About ${SITE.name}`)} />
       <header className="grid items-end gap-8 pt-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:pt-0">
         <div>
-          <Kicker>{t(ABOUT.kicker, EN?.kicker ?? ABOUT.kicker)}</Kicker>
-          <h1 data-page-title="" className="mt-5 text-ui-display-1 font-black leading-[1.18] tracking-[-0.03em] text-ink [text-wrap:balance] sm:text-ui-display-6 xl:text-ui-display-8 2xl:text-ui-display-9">
+          <h1 data-page-title="" className="text-ui-display-1 font-black leading-[1.18] tracking-[-0.03em] text-ink [text-wrap:balance] sm:text-ui-display-6 xl:text-ui-display-8 2xl:text-ui-display-9">
             {headline[0]}
             <br />
             <span className="text-accent">{headline[1]}</span>
@@ -320,6 +354,8 @@ export default function AboutPage() {
           ))}
         </ol>
       </section>
+
+      {ABOUT.scoring && locale === "zh" && <Scoring copy={ABOUT.scoring} />}
 
       {ABOUT.maker && (locale === "zh" || EN?.maker) && <Maker maker={ABOUT.maker} contact={contact} />}
 

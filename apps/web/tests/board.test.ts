@@ -1,6 +1,6 @@
 // Failures guarded: two cards share a place; loading a page moves the cards above it; the banner repeats a
-// category, shows a weaker report than it could, or turns with a single story; a card dated by when it was
-// collected (every card of a run said 13:17), or by a later write-up of an older event.
+// category, shows a weaker report than it could, or turns with a single story; a list whose
+// cards' times jump back and forth, or a report of an earlier day that reads as new.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { layoutBoard } from "../app/features/feed/layout.ts";
@@ -45,13 +45,16 @@ test("the banner holds the best report of each category, and needs two", () => {
   assert.deepEqual(heroStories([of("b", "fin-ai", 80), unselected, of("c", "fin-reg", 60)])?.map((s) => s.id), ["b", "c"]);
 });
 
-test("a card is dated by its event when that came first, else by its publication, else by its collection", () => {
+test("a card shows the time its list runs by, and names the date of an older event or report", () => {
   const now = Date.parse("2026-11-26T06:00:00Z"); // 14:00 in Beijing
-  const collected = "2026-11-26T05:17:30Z";
-  const at = (fields: Parameters<typeof cardTime>[0]) => cardTime(fields, now).text;
-  assert.equal(at({ publishedAt: "2026-11-26T00:21:57Z", discoveredAt: collected }), "08:21");
-  assert.equal(at({ publishedAt: "2026-11-24T13:35:08Z", discoveredAt: collected }), "11月24日");
-  assert.equal(at({ publishedAt: null, discoveredAt: collected }), "13:17");
-  assert.equal(at({ publishedAt: "2026-11-20T21:05:45Z", discoveredAt: collected, eventDate: "2026-11-04" }), "事件 11月4日");
-  assert.equal(cardTime({ publishedAt: "2026-11-20T21:05:45Z", discoveredAt: collected, eventDate: "2026-11-04" }, now).dateTime, "2026-11-04");
+  const listed = "2026-11-26T05:17:30Z";
+  const at = (fields: Parameters<typeof cardTime>[0], listedAt = listed) => cardTime(fields, listedAt, now).text;
+  assert.equal(at({ publishedAt: "2026-11-26T00:21:57Z" }), "13:17");
+  // A group listed by its first report shows that time, though its representative came later (2026-12-24).
+  assert.equal(at({ publishedAt: "2026-11-26T05:50:00Z" }), "13:17");
+  assert.equal(at({ publishedAt: "2026-11-25T13:35:08Z" }), "發布 11月25日");
+  assert.equal(at({ publishedAt: null }), "13:17");
+  assert.equal(at({ publishedAt: "2026-11-24T00:21:57Z" }, "2026-11-24T05:17:30Z"), "11月24日");
+  assert.equal(at({ publishedAt: "2026-11-20T21:05:45Z", eventDate: "2026-11-04" }), "事件 11月4日");
+  assert.equal(cardTime({ publishedAt: "2026-11-20T21:05:45Z", eventDate: "2026-11-04" }, listed, now).dateTime, "2026-11-04");
 });

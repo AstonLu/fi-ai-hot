@@ -1,4 +1,4 @@
-// The home page's banner: one story per category on a small stack of cards. The front card's bar fills, and
+// The home page's banner from 700px up (phones: HeroPhone.tsx): one story per category on a small stack of cards. The front card's bar fills, and
 // when it is full the next card comes forward and the headline's word changes with it. Every card and word
 // stays mounted, so each change is one movement. Still under reduced motion, where 下一則 turns the stack.
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
