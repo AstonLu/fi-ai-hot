@@ -30,6 +30,8 @@
   <a href="https://github.com/KKKKhazix/AIHOT/discussions">社区交流</a>
 </p>
 
+> 本仓库是 [金非昔比](https://fin-ai.astonlu.com) 的代码，基于数字生命卡兹克的开源框架 [AIHOT](https://github.com/KKKKhazix/AIHOT)。下面是 AIHOT 的原版说明，文中的“我”是原作者。这个站的问题请提到 [本仓库的 Issues](https://github.com/AstonLu/fi-ai-hot/issues/new/choose)，安全漏洞见 [SECURITY.md](SECURITY.md)。
+
 <br>
 
 ## 这是什么
@@ -168,9 +170,9 @@ docker compose up -d --build
 
 ## 交流与贡献
 
-部署和使用问题到 [问答区](https://github.com/KKKKhazix/AIHOT/discussions/categories/q-a)，新想法到 [想法交流区](https://github.com/KKKKhazix/AIHOT/discussions/categories/ideas)，欢迎在 [作品展示区](https://github.com/KKKKhazix/AIHOT/discussions/categories/show-and-tell) 分享你做出的行业热点站。
+AIHOT 框架的部署和使用问题到 [问答区](https://github.com/KKKKhazix/AIHOT/discussions/categories/q-a)，新想法到 [想法交流区](https://github.com/KKKKhazix/AIHOT/discussions/categories/ideas)，欢迎在 [作品展示区](https://github.com/KKKKhazix/AIHOT/discussions/categories/show-and-tell) 分享你做出的行业热点站。
 
-发现 Bug 或有明确的功能建议，可以 [提交 Issue](https://github.com/KKKKhazix/AIHOT/issues/new/choose)。准备改代码前，先看 [贡献说明](CONTRIBUTING.md)；安全漏洞请走 [私密报告入口](SECURITY.md)。
+发现 AIHOT 框架的 Bug 或有明确的功能建议，可以 [向上游提交 Issue](https://github.com/KKKKhazix/AIHOT/issues/new/choose)。准备改代码前，先看 [贡献说明](CONTRIBUTING.md)；框架的安全漏洞请走 [上游的私密报告入口](https://github.com/KKKKhazix/AIHOT/security/advisories/new)。
 
 ## 最后
 

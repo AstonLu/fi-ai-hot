@@ -30,6 +30,8 @@
   <a href="https://github.com/KKKKhazix/AIHOT/discussions">Discussions</a>
 </p>
 
+> このリポジトリは [金非昔比](https://fin-ai.astonlu.com) のコードで、数字生命卡兹克 (Khazix) 氏のオープンソースフレームワーク [AIHOT](https://github.com/KKKKhazix/AIHOT) をもとにしています。以下は AIHOT の元の README で、文中の「私」は原作者です。このサイトの問題は[このリポジトリの Issues](https://github.com/AstonLu/fi-ai-hot/issues/new/choose) へお寄せください。セキュリティの脆弱性については [SECURITY.md](SECURITY.md) をご覧ください。
+
 <br>
 
 ## これは何か
@@ -172,9 +174,9 @@ When you're done, run npm run typecheck, npm test and node scripts/smoke.ts, and
 
 ## コミュニティとコントリビューション
 
-デプロイや使い方についての質問は [Q&A](https://github.com/KKKKhazix/AIHOT/discussions/categories/q-a) へ、新しいアイデアは [Ideas](https://github.com/KKKKhazix/AIHOT/discussions/categories/ideas) へどうぞ。あなたの分野向けに作ったニュースサイトを [Show and tell](https://github.com/KKKKhazix/AIHOT/discussions/categories/show-and-tell) で紹介していただくのも歓迎します。英語で書いてもかまいません。
+AIHOT フレームワークのデプロイや使い方についての質問は [Q&A](https://github.com/KKKKhazix/AIHOT/discussions/categories/q-a) へ、新しいアイデアは [Ideas](https://github.com/KKKKhazix/AIHOT/discussions/categories/ideas) へどうぞ。あなたの分野向けに作ったニュースサイトを [Show and tell](https://github.com/KKKKhazix/AIHOT/discussions/categories/show-and-tell) で紹介していただくのも歓迎します。英語で書いてもかまいません。
 
-バグや具体的な機能の要望は、[Issue を作成](https://github.com/KKKKhazix/AIHOT/issues/new/choose)してください。コードを変更する前に[コントリビューションガイド](CONTRIBUTING.md)をお読みください。セキュリティの脆弱性は[非公開の報告窓口](SECURITY.md)から報告してください。
+AIHOT フレームワークのバグや具体的な機能の要望は、[上流で Issue を作成](https://github.com/KKKKhazix/AIHOT/issues/new/choose)してください。コードを変更する前に[コントリビューションガイド](CONTRIBUTING.md)をお読みください。フレームワークのセキュリティの脆弱性は[上流の非公開の報告窓口](https://github.com/KKKKhazix/AIHOT/security/advisories/new)から報告してください。
 
 ## 最後に
 
