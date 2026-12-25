@@ -289,3 +289,14 @@
 {"id": "aoc1bky8oirx7cvj1v3kh5tx8", "title": "AI轉型效益浮現 台塑年創16億元、中華汽車每年省千萬元", "decision": "reject", "stratum": "award", "why": "頒獎綜述，主體為非金融企業", "split": "holdout"}
 {"id": "yghtpsk3y1tivhtsq05lxusei", "title": "第26屆數位AI經營創新大獎表揚 NH投資證券、新韓人壽等企業", "decision": "either", "stratum": "award", "why": "多獎彙整，僅新韓人壽一例有數字", "split": "holdout"}
 {"id": "soaboqebaxontqgby7k11gobr", "title": "新北1999導入AI智能客服與雲端異地值機 勇奪2026 IIA國際創新獎", "decision": "reject", "stratum": "non_finance", "why": "市政客服導入，非金融", "split": "development"}
+{"id": "boy00vex0pwmv6vcao0fo1hi9", "title": "匯豐：銀行帳戶不開放 AI 代理，交出密碼不行", "decision": "reject", "stratum": "other", "why": "推文一句話，無新增內容", "split": "development"}
+{"id": "k34rkj2ao4i3bmbaics7c4yv5", "title": "匯豐宣布阻止 AI 代理存取客戶帳戶", "decision": "either", "stratum": "agent_access", "why": "匯豐禁令重述，僅三點理由", "split": "holdout"}
+{"id": "xq986ugst91kyajlk9xmrv1l8", "title": "美國銀行業把 AI Agent 使用的損失責任推回給使用者", "decision": "either", "stratum": "agent_access", "why": "轉述美聯社加作者意見", "split": "development"}
+{"id": "pfei2jk2ghqslon3bzg4skwtp", "title": "摩根大通、花旗、富國銀行等警告客戶，交出登入資料給 AI 代理，損失自行負責", "decision": "select", "stratum": "agent_access", "why": "四行條款與封鎖做法，具名", "split": "development"}
+{"id": "elgcabult7kurvkcvfku54u3q", "title": "中信銀行5項專案獲2025年度中國人民銀行金融科技發展獎", "decision": "reject", "stratum": "award", "why": "AI動作沒寫，數字屬整個平台", "split": "holdout"}
+{"id": "e7cixfxonu7ovucovpd2nsas7", "title": "中信銀行5個項目獲2025年度央行金融科技發展獎，涵蓋零售經營策略與營運自動化", "decision": "reject", "stratum": "award", "why": "AI動作沒寫，數字屬整個平台", "split": "development"}
+{"id": "ut1iaa7cstpphgntp4aue5buu", "title": "中信銀行5個項目獲2025年度中國人民銀行金融科技發展獎", "decision": "reject", "stratum": "award", "why": "AI動作沒寫，數字屬整個平台", "split": "development"}
+{"id": "rpmpkmcgq5quxw9txqm6qx2id", "title": "中信銀行 5 項目獲 2025 年度中國人民銀行金融科技發展獎", "decision": "reject", "stratum": "award", "why": "AI動作沒寫，數字屬整個平台", "split": "holdout"}
+{"id": "rchxwoduf1akhamqyjcgmzrbn", "title": "中信集團 18 項目獲 2025 年金融科技發展獎，中信銀行零售經營策略項目獲一等獎", "decision": "reject", "stratum": "award", "why": "多獎彙整，AI項目未寫動作", "split": "development"}
+{"id": "ar7qk258il2bq8zelu2dct6ur", "title": "中信集團18個項目榮獲2025年度金融科技發展獎，獲獎數量保持行業領先", "decision": "reject", "stratum": "award", "why": "多獎彙整，AI項目未寫動作", "split": "holdout"}
+{"id": "uiylbmcujdlvi4yquexoyd50p", "title": "易鑫一站式AI智慧服務解決方案獲評「2026人工智慧安全治理典型案例」", "decision": "select", "stratum": "award", "why": "45代理九成自主交付，有熔斷", "split": "development"}
