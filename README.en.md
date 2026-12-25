@@ -30,6 +30,8 @@
   <a href="https://github.com/KKKKhazix/AIHOT/discussions">Discussions</a>
 </p>
 
+> This repository is the code of [金非昔比](https://fin-ai.astonlu.com), built on [AIHOT](https://github.com/KKKKhazix/AIHOT), the open-source framework by 数字生命卡兹克 (Khazix). What follows is the original AIHOT README, where "I" is its author. For problems with this site, use [this repository's issues](https://github.com/AstonLu/fi-ai-hot/issues/new/choose); for security vulnerabilities, see [SECURITY.md](SECURITY.md).
+
 <br>
 
 ## What this is
@@ -172,9 +174,9 @@ Stack: Node.js 24 · TypeScript · React Router (server-side rendering) · Fasti
 
 ## Community and contributing
 
-Questions about deploying and using it go to [Q&A](https://github.com/KKKKhazix/AIHOT/discussions/categories/q-a), new ideas to [Ideas](https://github.com/KKKKhazix/AIHOT/discussions/categories/ideas), and you're welcome to share the news site you built for your field in [Show and tell](https://github.com/KKKKhazix/AIHOT/discussions/categories/show-and-tell). Writing in English is fine.
+Questions about deploying and using the AIHOT framework go to [Q&A](https://github.com/KKKKhazix/AIHOT/discussions/categories/q-a), new ideas to [Ideas](https://github.com/KKKKhazix/AIHOT/discussions/categories/ideas), and you're welcome to share the news site you built for your field in [Show and tell](https://github.com/KKKKhazix/AIHOT/discussions/categories/show-and-tell). Writing in English is fine.
 
-For a bug or a concrete feature request, [open an issue](https://github.com/KKKKhazix/AIHOT/issues/new/choose). Before changing code, read the [contributing guide](CONTRIBUTING.md); report security vulnerabilities through the [private reporting channel](SECURITY.md).
+For a bug in the AIHOT framework or a concrete feature request, [open an issue upstream](https://github.com/KKKKhazix/AIHOT/issues/new/choose). Before changing code, read the [contributing guide](CONTRIBUTING.md); report security vulnerabilities in the framework through the [upstream private reporting channel](https://github.com/KKKKhazix/AIHOT/security/advisories/new).
 
 ## Finally
 

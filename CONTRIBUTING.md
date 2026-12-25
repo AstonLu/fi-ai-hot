@@ -1,5 +1,7 @@
 # 参与贡献
 
+> 这是上游 [AIHOT](https://github.com/KKKKhazix/AIHOT) 的贡献说明，把改动提回上游时照它做。金非昔比这个站和本仓库的问题，请到 [本仓库的 Issues](https://github.com/AstonLu/fi-ai-hot/issues/new/choose)。
+
 欢迎提交可复现的问题、文档修正，以及对其他行业也有用的改进。中文或英文都可以。
 
 ## 去哪里交流
@@ -8,7 +10,7 @@
 - [部署与使用问答](https://github.com/KKKKhazix/AIHOT/discussions/categories/q-a)：安装、配置、部署和使用问题；问题解决后可以标记答案。
 - [想法交流](https://github.com/KKKKhazix/AIHOT/discussions/categories/ideas)：先讨论方向和使用场景。
 - [作品展示](https://github.com/KKKKhazix/AIHOT/discussions/categories/show-and-tell)：分享你搭建的行业热点站和实践经验。
-- 安全漏洞请按 [安全报告说明](SECURITY.md) 私密提交。
+- 安全漏洞：AIHOT 框架的请走 [上游的私密漏洞报告](https://github.com/KKKKhazix/AIHOT/security/advisories/new)，本仓库的见 [安全问题报告](SECURITY.md)。
 
 ## 贡献范围
 
