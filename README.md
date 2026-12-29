@@ -1,5 +1,7 @@
 # 金非昔比
 
+> **English summary:** [金非昔比](https://fin-ai.astonlu.com) (Financial Institution AI Daily) collects real cases of banks, insurers and securities firms adopting AI, and tracks what regulators require. A model selects, scores and summarizes articles in Traditional Chinese, with a daily digest at 8 a.m. Taipei time. Free, no sign-up. Built on the open-source [AIHOT](https://github.com/KKKKhazix/AIHOT) framework.
+
 <a href="https://fin-ai.astonlu.com">
   <img src="docs/assets/banner.jpg" alt="金非昔比：掌握金融業如何導入 AI。右側是日報頁與手機版首頁" width="100%">
 </a>
