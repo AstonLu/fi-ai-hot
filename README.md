@@ -1,30 +1,23 @@
-<p align="center">
-  <a href="https://fin-ai.astonlu.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="site/brand/wordmark-dark.svg">
-      <img src="site/brand/wordmark.svg" alt="金非昔比" width="300">
-    </picture>
-  </a>
-</p>
+# 金非昔比
 
-<p align="center">
-  <a href="https://fin-ai.astonlu.com"><b>fin-ai.astonlu.com</b></a>
-</p>
+<a href="https://fin-ai.astonlu.com">
+  <img src="docs/assets/banner.jpg" alt="金非昔比：每天讀懂 AI 如何改寫金融。右側是日報頁與手機版首頁" width="100%">
+</a>
 
-<p align="center">
-  <a href="https://fin-ai.astonlu.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/site-home-dark.jpg">
-      <img src="docs/assets/site-home-light.jpg" alt="金非昔比首頁：上方輪播近期值得看的監理動態，下方是可依分類篩選的精選卡片" width="100%">
-    </picture>
-  </a>
-</p>
+**網站：<https://fin-ai.astonlu.com>**
 
 金非昔比每天整理金融業怎麼導入和管理 AI。它追蹤銀行、保險、證券的實際做法和監理機關的要求，用模型篩選、評分，寫成繁體中文摘要，每天早上 8 點出一份日報。網站免費，不用註冊。
 
 這是 Aston Lu 的個人專案，2026 年 11 月上線。程式改自數字生命卡茲克的開源框架 [AIHOT](https://github.com/KKKKhazix/AIHOT)。
 
 ## 收什麼內容
+
+<a href="https://fin-ai.astonlu.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/site-home-dark.jpg">
+    <img src="docs/assets/site-home-light.jpg" alt="金非昔比首頁：上方輪播近期值得看的監理動態，下方是可依分類篩選的精選卡片" width="100%">
+  </picture>
+</a>
 
 | 分類 | 內容 |
 |---|---|
@@ -51,12 +44,7 @@
 
 ## 一篇文章怎麼進精選
 
-1. **採集**：定時抓取來源，先去掉重複的文章。
-2. **預篩**：模型判斷文章是否和金融業 AI 有關、有沒有實際資訊。
-3. **評分**：模型獨立評兩次，每次 0 到 100 分，取平均。
-4. **寫作**：寫出繁體中文標題、摘要和推薦理由。
-5. **歸組**：把不同媒體對同一件事的報導合成一個事件，並用獨立來源的數量計算熱度。
-6. **出刊**：過門檻且不重複的文章進精選，再編成日報。
+<img src="docs/assets/pipeline.png" alt="流程圖：採集、預篩、兩次評分、寫作、歸組、精選、日報七個步驟，分成收集、篩選、整理、發布四個階段" width="100%">
 
 評分看五個面向：實質份量、資訊增量、證據強度、和台灣及亞洲金融從業者的關聯，以及能不能拿來對照自家做法。金融機構的導入案例最看重證據強度。
 
@@ -118,7 +106,7 @@ docker compose up -d --build
 
 打開 <http://localhost:3000>。後台在 `/admin`，密碼是 `.env` 裡的 `ADMIN_PASSWORD`。換用其他模型的寫法見 [`.env.example`](.env.example)。
 
-`docs/` 是 AIHOT 的框架文件，多數仍是簡體中文：[部署](docs/deploy.md)、[架構](docs/architecture.md)、[來源](docs/sources.md)、[精選與校準](docs/selection.md)、[事件歸組](docs/grouping.md)、[改成其他行業](docs/customize.md)。想做自己行業的網站，建議直接從 [AIHOT](https://github.com/KKKKhazix/AIHOT) 開始。
+部署方式見 [`deploy/gce/`](deploy/gce)，程式架構見 [`docs/architecture.md`](docs/architecture.md)。`docs/` 裡多數是 AIHOT 原本的簡體文件。
 
 ## 回報問題
 
@@ -126,6 +114,6 @@ docker compose up -d --build
 
 ## 致謝與授權
 
-感謝 [數字生命卡茲克](https://github.com/KKKKhazix) 開源 AIHOT。程式依 [MIT 授權](LICENSE) 釋出，保留原作者的著作權聲明。AIHOT 的名稱與 Logo 不在授權範圍內，本站沒有使用。字型等第三方素材見 [NOTICE](NOTICE)。
+感謝 [數字生命卡茲克](https://github.com/KKKKhazix) 開源 AIHOT。對框架有興趣，請看 [原本的 repo](https://github.com/KKKKhazix/AIHOT)。程式依 [MIT 授權](LICENSE) 釋出，保留原作者的著作權聲明。AIHOT 的名稱與 Logo 不在授權範圍內，本站沒有使用。字型等第三方素材見 [NOTICE](NOTICE)。
 
 網站只整理摘要和連結，原文著作權歸各來源所有。
