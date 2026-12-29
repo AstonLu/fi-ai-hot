@@ -1,12 +1,12 @@
 # 金非昔比
 
 <a href="https://fin-ai.astonlu.com">
-  <img src="docs/assets/banner.jpg" alt="金非昔比：每天讀懂 AI 如何改寫金融。右側是日報頁與手機版首頁" width="100%">
+  <img src="docs/assets/banner.jpg" alt="金非昔比：掌握金融業如何導入 AI。右側是日報頁與手機版首頁" width="100%">
 </a>
 
 **網站：<https://fin-ai.astonlu.com>**
 
-金非昔比每天整理金融業怎麼導入和管理 AI。它追蹤銀行、保險、證券的實際做法和監理機關的要求，用模型篩選、評分，寫成繁體中文摘要，每天早上 8 點出一份日報。網站免費，不用註冊。
+金非昔比每天收集金融業導入 AI 的實例，讓讀者掌握銀行、保險、證券業者把 AI 用在哪個流程、做到哪個階段、有什麼成效。監理機關對 AI 的要求也一併追蹤。文章由模型篩選、評分，寫成繁體中文摘要，每天早上 8 點出一份日報。網站免費，不用註冊。
 
 這是 Aston Lu 的個人專案，2026 年 11 月上線。程式改自數字生命卡茲克的開源框架 [AIHOT](https://github.com/KKKKhazix/AIHOT)。
 
@@ -21,7 +21,7 @@
 
 | 分類 | 內容 |
 |---|---|
-| 金融 AI | 具名金融機構的上線、試辦、採購、成效數字，也包括喊停的專案 |
+| **金融 AI（重點）** | 具名金融機構導入 AI 的實例，包括上線、試辦、採購、成效數字和喊停的專案 |
 | 監理 | 金融監理機關、央行和國際組織對 AI 的規範、指引、裁罰與演講 |
 | 產業 | 公司經營、併購、合作、一般 AI 政策，以及 AI 廠商推出的金融版產品 |
 | 研究 | 論文、技術報告、產業調查與指數 |
@@ -29,7 +29,25 @@
 
 一般 AI 新聞不收。金融 AI 類的文章如果寫明進度，卡片會標出導入階段：規劃中、試辦中、已上線或已喊停。
 
-來源涵蓋台灣、香港、中國、東南亞和歐美，包括金管會、Fed、英格蘭銀行、BIS 等官方網站，以及媒體、電子報和 Google 新聞搜尋。每個來源採用或不採用的理由記在 [`industry/SOURCES.md`](industry/SOURCES.md)。
+## 收錄來源
+
+截至 2026 年 12 月 29 日，網站開啟 82 個來源。
+
+| 類型 | 數量 | 來源 |
+|---|---:|---|
+| 監理機關與國際組織 | 13 | 金管會、Fed（演講、新聞稿）、英格蘭銀行（演講、新聞）、FINRA（新聞稿、公告）、SEC、OCC、FCA、ECB 銀行監理、BIS、FSB |
+| 台灣媒體 | 2 | iThome、中央社產經 |
+| 中國媒體 | 12 | 移動支付網、未央網、第一財經、21財經、36氪、雷峰網、量子位、機器之心、新智元、智東西、甲子光年、晚點 LatePost |
+| 香港與東南亞媒體 | 3 | Fintech News 香港、新加坡、馬來西亞 |
+| 銀行與支付媒體 | 7 | American Banker、ABA Banking Journal、Banking Dive、Payments Dive、PYMNTS、Tearsheet、National Mortgage News |
+| 保險媒體 | 3 | Digital Insurance、InsureAI Wire、InsuranceIndustry.ai |
+| 財富管理與資本市場媒體 | 3 | WealthManagement.com、Traders Magazine、AI Street |
+| 金融科技媒體與電子報 | 9 | FinTech Global、The Fintech Times、Fintech Blueprint、Fintech Brainfood、Fintech Business Weekly、Net Interest、Builders in Fintech、Emerj、Stripe Blog |
+| 顧問公司 | 2 | 麥肯錫中國、德勤中國 |
+| Google 新聞關鍵字 | 27 | 英文 12 組、台灣 7 組、中國 7 組、香港 1 組，涵蓋銀行、保險、證券、財富管理、支付與監理 |
+| X 貼文 | 1 | 金融 AI 相關貼文，由 Grok 整理後推送 |
+
+採用或不採用的理由記在 [`industry/SOURCES.md`](industry/SOURCES.md)。
 
 ## 日報
 
