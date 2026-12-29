@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>一篇文章要過兩道篩選、併成事件，才會進日報</title>
+<style>/* Aston figure kit. White page; one cool hue per meaning; colour only where it
+   carries meaning (stage name, step number, light zone fill). Rose marks the
+   one place data crosses the boundary. No green, no warm fill, no gradient or
+   glow (design/anti-patterns.md AP-05). Values reviewed against OpenAI's
+   "How we built Intelligent UI" figures, 2026-12-21. */
+:root {
+  --ink: #17191d;
+  --body: #343a43;
+  --muted: #5b6370;
+  --line: #cbd5e1;       /* neutral card border */
+  --page: #ffffff;
+
+  --slate: #526174;  --slate-tint: #f4f6f8;
+  --blue: #2764c8;   --blue-tint: #edf4ff;
+  --cyan: #167ba8;   --cyan-tint: #edf7fc;
+  --violet: #7051c5; --violet-tint: #f3f1fc;
+
+  --local: #3974cd; --local-tint: #eaf3ff; --local-card: #8eb3e6;  /* claim boundary */
+  --flow: #2563d9;                                                  /* data moving */
+  --rose: #db4f8a;                                                  /* crosses the boundary */
+  --out-fill: #f5f6f8; --out-line: #a7b1c0;                          /* outside systems */
+
+  --sans: "SF Pro Text", -apple-system, "Helvetica Neue", "PingFang TC", "Noto Sans TC", sans-serif;
+  --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.page { margin: 0 auto; padding: 44px 32px 36px; }
+.page > h1 { margin: 0 0 30px; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; }
+.fig { position: relative; }
+.fig > svg.wires { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.t, .s, .d-t { text-wrap: pretty; }
+.code { font-family: var(--mono); }
+
+.h-slate  { --h: var(--slate);  --ht: var(--slate-tint); }
+.h-blue   { --h: var(--blue);   --ht: var(--blue-tint); }
+.h-cyan   { --h: var(--cyan);   --ht: var(--cyan-tint); }
+.h-violet { --h: var(--violet); --ht: var(--violet-tint); }
+
+/* ---------- map ---------- */
+.k-map .zone { position: absolute; background: var(--ht); border-radius: 14px; padding: 16px; }
+.k-map .zone-label { font-size: 14px; font-weight: 500; color: var(--muted); margin: 0 2px 12px; }
+.stage-head { position: absolute; top: 0; font-size: 21px; font-weight: 500; color: var(--h); }
+.in-tag { font-size: 14px; font-weight: 500; color: #526174; line-height: 1.2; margin: 0 0 6px 32px; }
+
+.k-map .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 13px 15px 14px; }
+.k-map .zone > .card + .card { margin-top: 12px; }
+.k-map .card.optional { border-style: dashed; }
+.k-map .head { display: flex; gap: 10px; align-items: flex-start; }
+.k-map .card .t { font-size: 21px; line-height: 1.35; font-weight: 500; }
+.k-map .card .s { font-size: 15px; line-height: 1.5; color: var(--muted); margin-top: 2px; }
+.k-map .card .s.code { font-size: 15px; }
+.badge {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; margin-top: 2px;
+  background: var(--h); color: #fff; font-size: 12.5px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums;
+}
+/* support components: no frame, detail rows inside their step's card */
+.details { margin: 11px 0 0 32px; border-top: 1px solid #e3e8ef; }
+.detail { padding: 8px 0 0; }
+.detail .d-t { font-size: 17px; line-height: 1.4; font-weight: 400; color: var(--body); }
+.detail .d-t .opt { font-size: 12.5px; font-weight: 500; color: var(--muted); border: 1px dashed var(--out-line); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
+.detail .s { font-size: 15px; line-height: 1.45; color: var(--muted); }
+.detail .s.code { font-size: 15px; }
+.k-map .zone.out { background: none; padding: 0; }
+.k-map .card.entry { background: none; border: none; padding: 6px 15px 0; }
+.k-map .zone.out .zone-label { color: var(--rose); }
+.k-map .zone.out .card { background: var(--out-fill); border-color: var(--out-line); }
+
+/* ---------- claim ---------- */
+.k-claim .local { position: absolute; background: var(--local-tint); border-radius: 14px; padding: 22px 24px 0; }
+.k-claim .zone-label { font-size: 14px; font-weight: 500; color: var(--local); margin: 0 0 14px; }
+.k-claim .card { background: #fff; border: 1px solid var(--local-card); border-radius: 10px; padding: 20px 20px 18px; min-height: 108px; }
+.k-claim .card .t { font-size: 25px; line-height: 1.3; font-weight: 500; }
+.k-claim .card .s { font-size: 18px; line-height: 1.45; color: var(--body); margin-top: 6px; }
+.k-claim .card .s + .s { margin-top: 0; }
+.k-claim .card .s.code { font-size: 18px; }
+.k-claim .card.outside { position: absolute; background: var(--out-fill); border-color: var(--out-line); }
+.out-label { position: absolute; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.gate {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  background: #fff; border: 1.5px solid var(--rose); border-radius: 8px;
+  padding: 6px 13px; font-size: 17px; font-weight: 500; color: var(--ink);
+}
+.gate.optional { border-style: dashed; }
+.stop-note { position: absolute; text-align: center; white-space: nowrap; }
+.stop-note .t { font-size: 20px; font-weight: 500; line-height: 1.3; }
+.stop-note .s { font-size: 16px; color: var(--body); margin-top: 6px; }
+.wire-label { position: absolute; white-space: nowrap; font-size: 16px; color: var(--body); background: var(--local-tint); padding: 0 6px; }
+.wire-label.on-white { background: #fff; }
+.wire-label.side { background: none; padding: 0; }
+
+/* legend (map only) */
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 24px; font-size: 15px; color: var(--body); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend .sw { width: 26px; height: 16px; border-radius: 5px; border: 1px solid; background: #fff; }
+.legend .ln { width: 28px; height: 0; border-top: 2px solid; }
+
+html.static .dot { display: none; }
+@media (prefers-reduced-motion: reduce) { .dot { display: none; } }
+</style></head>
+<body><main class="page">
+<h1>一篇文章要過兩道篩選、併成事件，才會進日報</h1>
+</main>
+<script>window.FIG = {"kind": "map", "title": "一篇文章要過兩道篩選、併成事件，才會進日報", "stages": [{"id": "a", "name": "收集", "hue": "slate", "rows": [{"step": 1, "id": "s1", "title": "採集", "sub": ["RSS、網頁、介面、推送", "重複的文章只留一篇"]}, {"support": true, "title": "官方第一手", "sub": "金管會、Fed、BIS"}, {"support": true, "title": "媒體與電子報", "sub": "iThome、Banking Dive"}, {"support": true, "title": "Google 新聞", "sub": "連結還原成原文網址"}]}, {"id": "b", "name": "篩選", "hue": "blue", "rows": [{"step": 2, "id": "s2", "title": "預篩", "sub": ["是不是金融業的 AI", "有沒有實際資訊"]}, {"step": 3, "id": "s3", "title": "兩次評分", "sub": ["各評 0 到 100 分再平均", "官方 45、媒體 47、社群 60"]}]}, {"id": "c", "name": "整理", "hue": "cyan", "rows": [{"step": 4, "id": "s4", "title": "寫作", "sub": ["繁體中文標題與摘要", "推薦理由"]}, {"step": 5, "id": "s5", "title": "歸組", "sub": ["同一件事併成一個事件", "依獨立來源數計算熱度"]}]}, {"id": "d", "name": "發布", "hue": "violet", "rows": [{"step": 6, "id": "s6", "title": "精選", "sub": ["網站、RSS、API、MCP"]}, {"step": 7, "id": "s7", "title": "日報", "sub": ["每天 08:00", "週報、月報由日報彙編"]}]}], "handoffs": [{"from": "s1", "to": "s2", "label": "新文章"}, {"from": "s3", "to": "s4", "label": "文章與分數"}, {"from": "s5", "to": "s6", "label": "過門檻的事件"}]};</script>
+<script>// Aston figure kit: lays out a "map" (overview) or "claim" (one point) figure
+// from window.FIG, measures the HTML, then draws every line in one SVG.
+// Rule: a line always ends on the centre or edge of its real destination.
+(() => {
+  const F = window.FIG;
+  const claimKind = F.kind === 'claim';
+  const W = F.width || (claimKind ? 1000 : 1280), PAD = 32, NS = 'http://www.w3.org/2000/svg';
+  const C = { flow: '#2563d9', rose: '#db4f8a', stop: '#8a94a3', rail: '#8a94a3', local: '#3974cd', ink: '#17191d' };
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.body.classList.add(claimKind ? 'k-claim' : 'k-map');
+  const page = document.querySelector('.page');
+  page.style.width = (W + 2 * PAD) + 'px';
+  const fig = document.createElement('div');
+  fig.className = 'fig'; fig.style.width = W + 'px';
+  page.querySelector('h1').after(fig);
+  const svg = document.createElementNS(NS, 'svg');
+  svg.classList.add('wires');
+
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const s = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const box = e => { const f = fig.getBoundingClientRect(), r = e.getBoundingClientRect(); return { l: r.left - f.left, t: r.top - f.top, r: r.right - f.left, b: r.bottom - f.top, w: r.width, h: r.height, cx: (r.left + r.right) / 2 - f.left }; };
+  const list = v => Array.isArray(v) ? v : v ? [v] : [];
+  // code names (ASCII only) read as mono; Chinese stays in the text face
+  const subs = sub => list(sub).map(x => `<div class="s${/^[\x20-\x7e]+$/.test(x) ? ' code' : ''}">${esc(x)}</div>`).join('');
+  const byId = id => fig.querySelector(`[data-id="${id}"]`);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  const defs = () => {
+    const d = s('defs', {});
+    for (const [n, c] of Object.entries(C)) {
+      const m = s('marker', { id: 'ch-' + n, viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 10, markerHeight: 10, orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' }, d);
+      m.innerHTML = `<path d="M3 1.5L8.5 5L3 8.5" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    const p = s('pattern', { id: 'hatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, d);
+    p.innerHTML = '<rect width="8" height="8" fill="#cde3fc"/><path d="M0 0V8" stroke="#6898d6" stroke-width="1"/>';
+  };
+  // a line with chevron heads and a slow travelling dot (hidden in the PNG and under reduced motion)
+  const wire = (d, color, { end = true, start = false, dashed = false, dot = true } = {}) => {
+    const p = s('path', { d, fill: 'none', stroke: C[color], 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    if (dashed) p.setAttribute('stroke-dasharray', '4 5');
+    if (end) p.setAttribute('marker-end', `url(#ch-${color})`);
+    if (start) p.setAttribute('marker-start', `url(#ch-${color})`);
+    if (dot) {
+      const dur = Math.max(1.6, p.getTotalLength() / 60).toFixed(2);
+      s('circle', { r: 3, fill: C[color], class: 'dot' }).innerHTML = `<animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/>`;
+    }
+  };
+  const elbow = pts => { // orthogonal polyline with 8 px rounded corners
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [px, py] = pts[i - 1], [x, y] = pts[i], [nx, ny] = pts[i + 1];
+      const r = Math.min(8, Math.hypot(x - px, y - py) / 2, Math.hypot(nx - x, ny - y) / 2);
+      d += `L${x - Math.sign(x - px) * r} ${y - Math.sign(y - py) * r}Q${x} ${y} ${x + Math.sign(nx - x) * r} ${y + Math.sign(ny - y) * r}`;
+    }
+    const [lx, ly] = pts[pts.length - 1];
+    return d + `L${lx} ${ly}`;
+  };
+  const label = (text, x, y, cls = '') => {
+    const e = el('div', 'wire-label ' + cls, esc(text)); fig.appendChild(e);
+    e.style.left = (x - e.offsetWidth / 2) + 'px'; e.style.top = (y - e.offsetHeight / 2) + 'px';
+  };
+  const finish = H => { fig.style.height = H + 'px'; svg.setAttribute('width', W); svg.setAttribute('height', H); fig.appendChild(svg); defs(); };
+
+  function map() {
+    const st = F.stages, G = 40, ZT = 46;
+    const sum = st.reduce((a, x) => a + (x.width || 1), 0), avail = W - G * (st.length - 1);
+    let x = 0;
+    st.forEach(z => { z.x = x; z.w = Math.round(avail * (z.width || 1) / sum); x += z.w + G; });
+    const inTag = {}; // the data a step receives, named on the step itself
+    (F.handoffs || []).forEach(h => { if (h.label) inTag[h.to] = h.label; });
+    if (F.loop) inTag[F.loop.to] = F.loop.label;
+    const rowsInto = (zone, rows) => {
+      let host = null;
+      rows.forEach(r => {
+        if (r.support && host) { // no frame: a detail row inside the step it serves
+          let d = host.querySelector('.details'); if (!d) { d = el('div', 'details'); host.appendChild(d); }
+          const row = el('div', 'detail', `<div class="d-t">${esc(r.title)}${r.optional ? '<span class="opt">選用</span>' : ''}</div>${subs(r.sub)}`);
+          if (r.id) row.dataset.id = r.id;
+          d.appendChild(row); return;
+        }
+        // a second way in (no step number) is frameless, so it never reads as a missing step
+        host = el('div', `card${r.optional ? ' optional' : ''}${r.entry ? ' entry' : ''}`,
+          `${r.id && inTag[r.id] ? `<div class="in-tag">${esc(inTag[r.id])}</div>` : ''}<div class="head">${r.step ? `<span class="badge">${esc(r.step)}</span>` : ''}<div><div class="t">${esc(r.title)}</div>${subs(r.sub)}</div></div>`);
+        if (r.id) host.dataset.id = r.id;
+        zone.appendChild(host);
+      });
+    };
+    st.forEach(z => {
+      const h = el('div', `stage-head h-${z.hue}`, esc(z.name)); h.style.left = z.x + 'px'; fig.appendChild(h);
+      const zone = el('div', `zone h-${z.hue}`);
+      Object.assign(zone.style, { left: z.x + 'px', top: ZT + 'px', width: z.w + 'px' });
+      rowsInto(zone, z.rows); fig.appendChild(zone); z.el = zone;
+    });
+    const o = F.outside;
+    if (o) {
+      const under = st.find(z => z.id === o.under);
+      const oz = el('div', 'zone out', `<div class="zone-label">${esc(o.zone)}</div>`);
+      Object.assign(oz.style, { left: under.x + 'px', width: under.w + 'px', top: (ZT + under.el.offsetHeight + 48) + 'px' });
+      rowsInto(oz, o.rows); fig.appendChild(oz);
+    }
+    const base = Math.max(...[...fig.querySelectorAll('.zone')].map(e => box(e).b));
+    finish(base + (F.loop ? 32 : 0));
+    if (F.loop) { // back to an earlier step: under the columns, up the left margin, into its input tag
+      svg.style.overflow = 'visible';
+      const a = box(byId(F.loop.from)), dest = byId(F.loop.to), g = box(dest.querySelector(':scope > .in-tag'));
+      const ax = (a.l + a.r) / 2, gy = g.t + g.h / 2, by = base + 24;
+      wire(elbow([[ax, a.b + 2], [ax, by], [-18, by], [-18, gy], [box(dest).l - 2, gy]]), 'flow');
+    }
+    // hand-offs: from the real step to the real step, through the gutter; the line ends at the
+    // destination's input tag, which names the data, so the line itself stays unbroken
+    const used = {};
+    (F.handoffs || []).forEach(h => {
+      const dest = byId(h.to), tb = box(dest), tag = dest.querySelector(':scope > .in-tag');
+      const y2 = tag ? box(tag).t + box(tag).h / 2 : tb.t + 26;
+      list(h.from).forEach(f => {
+        const ab = box(byId(f)), g0 = Math.round((ab.r + tb.l) / 2);
+        const k = used[g0] = (used[g0] ?? -1) + 1;
+        const gx = g0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 8, y1 = ab.t + ab.h / 2;
+        wire(elbow(Math.abs(y1 - y2) < 2 ? [[ab.r + 2, y2], [tb.l - 2, y2]] : [[ab.r + 2, y1], [gx, y1], [gx, y2], [tb.l - 2, y2]]), 'flow');
+      });
+    });
+    // exits: out of the source card's left edge, along the gutter, into the destination card
+    const bySrc = {};
+    (F.exits || []).forEach(xt => (bySrc[xt.from] ||= []).push(xt));
+    Object.values(bySrc).forEach(group => group.forEach((xt, k) => {
+      const src = byId(xt.from), sb = box(src), zl = box(src.closest('.zone')).l, tb = box(byId(xt.to));
+      const off = (k - (group.length - 1) / 2) * 12;
+      const gx = zl - G / 2 + (k - (group.length - 1) / 2) * 10, y1 = sb.t + sb.h / 2 + off, y2 = tb.t + tb.h / 2;
+      const pts = tb.l > gx ? [[sb.l, y1], [gx, y1], [gx, y2], [tb.l - 2, y2]] : [[sb.l, y1], [gx, y1], [gx, y2], [tb.r + 2, y2]];
+      wire(elbow(pts), 'rose', { start: !!xt.two_way, dashed: !!xt.optional });
+    }));
+    // the legend names only what this figure uses
+    const has = q => !!fig.querySelector(q);
+    const lg = el('div', 'legend', [
+      ['<span class="badge" style="--h:#526174;width:20px;height:20px;font-size:11px;margin:0">1</span>', '主要步驟', has('.badge')],
+      ['<span style="width:22px;border-top:1px solid #cbd5e1"></span>', '步驟明細', has('.details')],
+      [`<span class="ln" style="border-color:${C.flow}"></span>`, '交付下一步', !!(F.handoffs || []).length || !!F.loop],
+      [`<span class="ln" style="border-color:${C.rose}"></span>`, '資料傳出本機', !!(F.exits || []).length],
+      ['<span class="sw" style="border-color:#a7b1c0;border-style:dashed"></span>', '選用', has('.optional, .opt')],
+    ].filter(e => e[2]).map(([k, t]) => `<span>${k}${esc(t)}</span>`).join(''));
+    fig.after(lg);
+  }
+
+  function claim() {
+    const WALL = 16, DROP = 64;
+    const local = el('div', 'local', `<div class="zone-label">${esc(F.inside.zone)}</div>`);
+    // stop notes live inside the boundary (they are local facts); measure them to size the space above the wall
+    const noteHtml = d => `<div class="t">${esc(d.title)}</div>${d.note ? `<div class="s">${esc(d.note)}</div>` : ''}`;
+    const noteH = Math.max(0, ...(F.blocked || []).map(d => { const n = el('div', 'stop-note', noteHtml(d)); fig.appendChild(n); const h = n.offsetHeight; n.remove(); return h; }));
+    const RUN = Math.max(96, noteH ? noteH + 72 : 0);
+    Object.assign(local.style, { left: 0, top: 0, width: W + 'px', paddingBottom: (RUN + WALL) + 'px' });
+    // the gap between cards fits the widest step label, so a label never sits on a card's border
+    const lw = Math.max(0, ...(F.steps || []).filter(x => x.label).map(x => { const t = el('div', 'wire-label', esc(x.label)); fig.appendChild(t); const w = t.offsetWidth; t.remove(); return w; }));
+    const row = el('div'); row.style.cssText = `display:flex;gap:${Math.max(36, lw + 14)}px;align-items:stretch`;
+    const downs = {};
+    (F.exits || []).forEach(e => (downs[e.from] ||= []).push(e));
+    const gw = {}; // measure gates first: a card with several exits must keep them (and any return line) apart
+    (F.exits || []).forEach(xt => { const g = el('div', 'gate', esc(xt.gate)); g.style.visibility = 'hidden'; fig.appendChild(g); gw[xt.gate] = g.offsetWidth; g.remove(); });
+    const lane = xt => gw[xt.gate] + (xt.two_way ? 22 : 0); // a return line sits just right of its gate
+    F.inside.cards.forEach(c => {
+      const e = el('div', 'card', `<div class="t">${esc(c.title)}</div>${subs(c.sub)}`); e.dataset.id = c.id;
+      const mine = downs[c.id] || [];
+      // never narrower than its text on one line, and wide enough for its exits
+      e.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; fig.appendChild(e);
+      const natural = Math.ceil(e.getBoundingClientRect().width) + 2; e.remove(); e.style.cssText = '';
+      e.style.flex = `${Math.max(1, mine.length)} 1 0`;
+      e.style.minWidth = Math.max(natural, mine.reduce((a, d) => a + lane(d) + 24, 0)) + 'px';
+      row.appendChild(e);
+    });
+    local.appendChild(row); fig.appendChild(local);
+    const zb = box(local), wallY = zb.b - WALL / 2, rowTop = zb.b + DROP;
+
+    // below the wall: only outside systems, each under the exit that reaches it
+    const items = [];
+    for (const [id, mine] of Object.entries(downs)) {
+      const b = box(byId(id));
+      mine.forEach((d, k) => items.push({ ...d, src: b, want: b.l + b.w * (k + 0.5) / mine.length }));
+    }
+    const lower = [];
+    (F.outside?.cards || []).forEach(c => {
+      const e = el('div', 'card outside', `<div class="t">${esc(c.title)}</div>${subs(c.sub)}`); e.dataset.id = c.id;
+      e.style.whiteSpace = 'nowrap'; fig.appendChild(e);
+      const first = items.find(d => d.to === c.id);
+      const w = c.width || Math.max(200, Math.ceil(e.getBoundingClientRect().width) + 2, first?.two_way ? lane(first) + 60 : 0); // natural width: titles never wrap
+      e.style.whiteSpace = '';
+      lower.push({ e, w, want: first ? first.want : W / 2 });
+    });
+    lower.sort((a, b) => a.want - b.want);
+    let prev = -Infinity;
+    lower.forEach(p => { p.l = Math.max(p.want - p.w / 2, prev + 20); prev = p.l + p.w; });
+    // then pull back from the right edge only as far as needed, so left items keep their place
+    let next = W + 20;
+    for (let i = lower.length - 1; i >= 0; i--) { const p = lower[i]; p.l = Math.max(0, Math.min(p.l, next - 20 - p.w)); next = p.l; }
+    let maxH = 0;
+    lower.forEach(p => { Object.assign(p.e.style, { left: p.l + 'px', top: rowTop + 'px', width: p.w + 'px' }); maxH = Math.max(maxH, p.e.offsetHeight); });
+    lower.forEach(p => { p.e.style.height = maxH + 'px'; });
+    // a two-way exit gets two parallel lines: out through the gate, back beside it
+    items.forEach(d => {
+      const cx = box(byId(d.to)).cx;
+      if (d.two_way) { const sp = gw[d.gate] / 2 + 12; d.x = Math.min(Math.round(cx + sp / 2), W - gw[d.gate] / 2 - 28); d.back = d.x - sp; } else d.x = cx;
+    });
+    if (lower.length && F.outside.zone) {
+      const lab = el('div', 'out-label', esc(F.outside.zone)); fig.appendChild(lab);
+      const L = Math.min(...lower.map(p => p.l)), R = Math.max(...lower.map(p => p.l + p.w));
+      Object.assign(lab.style, { left: ((L + R) / 2 - lab.offsetWidth / 2) + 'px', top: (rowTop + maxH + 12) + 'px' });
+    }
+    // stop notes under their source card, inside the boundary
+    const stops = (F.blocked || []).map(d => {
+      const b = box(byId(d.from)), n = el('div', 'stop-note', noteHtml(d)); fig.appendChild(n);
+      Object.assign(n.style, { left: (b.cx - n.offsetWidth / 2) + 'px', top: (b.b + 14) + 'px' });
+      return { x: b.cx, nb: box(n).b };
+    });
+    finish(Math.max(...[...fig.children].map(e => box(e).b)));
+
+    // the boundary: tint, hatched wall clipped to the rounded corners, outline on top
+    s('clipPath', { id: 'zclip' }).innerHTML = `<rect x="${zb.l}" y="${zb.t}" width="${zb.w}" height="${zb.h}" rx="14"/>`;
+    s('rect', { x: zb.l, y: zb.b - WALL, width: zb.w, height: WALL, fill: 'url(#hatch)', 'clip-path': 'url(#zclip)' });
+    s('line', { x1: zb.l, x2: zb.r, y1: zb.b - WALL, y2: zb.b - WALL, stroke: C.local, 'stroke-width': 1 });
+    s('rect', { x: zb.l + .5, y: zb.t + .5, width: zb.w - 1, height: zb.h - 1, rx: 14, fill: 'none', stroke: C.local, 'stroke-width': 1 });
+
+    (F.steps || []).forEach(stp => {
+      const a = box(byId(stp.from)), b = box(byId(stp.to)), y = a.t + 40;
+      wire(`M${a.r + 6} ${y}H${b.l - 6}`, 'flow');
+      if (stp.label) label(stp.label, (a.r + b.l) / 2, y - 18);
+    });
+    const down = (d, x, yEnd) => { // straight down where it can; otherwise one bend above the wall
+      const sx = clamp(x, d.src.l + 16, d.src.r - 16), y0 = d.src.b + 6;
+      return sx === x ? `M${x} ${y0}V${yEnd}` : elbow([[sx, y0], [sx, y0 + 26], [x, y0 + 26], [x, yEnd]]);
+    };
+    items.forEach(d => {
+      const g = el('div', 'gate' + (d.optional ? ' optional' : ''), esc(d.gate)); fig.appendChild(g);
+      Object.assign(g.style, { left: d.x + 'px', top: wallY + 'px' });
+      const gh = g.offsetHeight / 2, tb = box(byId(d.to));
+      wire(down(d, d.x, wallY - gh - 3), 'flow', { end: false, dashed: !!d.optional });
+      wire(`M${d.x} ${wallY + gh + 3}V${tb.t - 6}`, 'flow', { dashed: !!d.optional });
+      if (d.two_way) {
+        wire(`M${d.back} ${tb.t - 6}V${d.src.b + 6}`, 'flow');
+        if (d.label) { // beside the return line, not on it, so it never reads as a gate
+          const t = el('div', 'wire-label side', esc(d.label)); fig.appendChild(t);
+          Object.assign(t.style, { left: (d.back - 8 - t.offsetWidth) + 'px', top: ((d.src.b + wallY) / 2 - t.offsetHeight / 2) + 'px' });
+        }
+      } else if (d.label) label(d.label, d.x, (d.src.b + wallY - gh) / 2);
+    });
+    stops.forEach(p => {
+      wire(`M${p.x} ${p.nb + 8}V${wallY - 13}`, 'stop', { end: false, dashed: true, dot: false });
+      s('circle', { cx: p.x, cy: wallY, r: 11, fill: C.ink });
+      s('path', { d: `M${p.x - 4} ${wallY - 4}l8 8M${p.x + 4} ${wallY - 4}l-8 8`, stroke: '#fff', 'stroke-width': 1.7, 'stroke-linecap': 'round' });
+    });
+  }
+
+  (claimKind ? claim : map)();
+
+  // a wrapped line that ends with only one or two characters reads as a layout accident
+  const warn = [];
+  document.querySelectorAll('.t, .s, .d-t, .zone-label, .handoff').forEach(e => {
+    const walker = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    let last = null; while (walker.nextNode()) if (walker.currentNode.textContent.trim()) last = walker.currentNode;
+    if (!last) return;
+    const txt = last.textContent.replace(/\s+$/, ''), n = txt.length; if (n < 3) return;
+    const r = document.createRange(); r.setStart(last, n - 3); r.setEnd(last, n);
+    const tops = new Set([...r.getClientRects()].map(q => Math.round(q.top)));
+    if (tops.size > 1) warn.push(e.textContent.trim());
+  });
+  const root = document.documentElement;
+  root.dataset.warn = JSON.stringify(warn);
+  root.dataset.height = Math.ceil(page.getBoundingClientRect().bottom);
+  root.dataset.width = W + 2 * PAD;
+  // narrow windows: scale the finished figure down instead of scrolling sideways
+  const fit = () => { document.body.style.zoom = Math.min(1, innerWidth / (W + 2 * PAD)); };
+  if (!root.classList.contains('static')) { fit(); addEventListener('resize', fit); }
+})();
+</script>
+</body></html>

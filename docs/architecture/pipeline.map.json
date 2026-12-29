@@ -1,0 +1,29 @@
+{
+ "kind": "map",
+ "title": "一篇文章要過兩道篩選、併成事件，才會進日報",
+ "stages": [
+  {"id": "a", "name": "收集", "hue": "slate", "rows": [
+   {"step": 1, "id": "s1", "title": "採集", "sub": ["RSS、網頁、介面、推送", "重複的文章只留一篇"]},
+   {"support": true, "title": "官方第一手", "sub": "金管會、Fed、BIS"},
+   {"support": true, "title": "媒體與電子報", "sub": "iThome、Banking Dive"},
+   {"support": true, "title": "Google 新聞", "sub": "連結還原成原文網址"}
+  ]},
+  {"id": "b", "name": "篩選", "hue": "blue", "rows": [
+   {"step": 2, "id": "s2", "title": "預篩", "sub": ["是不是金融業的 AI", "有沒有實際資訊"]},
+   {"step": 3, "id": "s3", "title": "兩次評分", "sub": ["各評 0 到 100 分再平均", "官方 45、媒體 47、社群 60"]}
+  ]},
+  {"id": "c", "name": "整理", "hue": "cyan", "rows": [
+   {"step": 4, "id": "s4", "title": "寫作", "sub": ["繁體中文標題與摘要", "推薦理由"]},
+   {"step": 5, "id": "s5", "title": "歸組", "sub": ["同一件事併成一個事件", "依獨立來源數計算熱度"]}
+  ]},
+  {"id": "d", "name": "發布", "hue": "violet", "rows": [
+   {"step": 6, "id": "s6", "title": "精選", "sub": ["網站、RSS、API、MCP"]},
+   {"step": 7, "id": "s7", "title": "日報", "sub": ["每天 08:00", "週報、月報由日報彙編"]}
+  ]}
+ ],
+ "handoffs": [
+  {"from": "s1", "to": "s2", "label": "新文章"},
+  {"from": "s3", "to": "s4", "label": "文章與分數"},
+  {"from": "s5", "to": "s6", "label": "過門檻的事件"}
+ ]
+}

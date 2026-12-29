@@ -45,7 +45,7 @@ export const SITE = {
   /** llms.txt 裡一句話介紹下面的一段詳細介紹（選填）。 */
   llmsIntro: null as string | null,
   /** 一行小字：分享圖、海報下方。 */
-  tagline: "每天讀懂 AI 如何改寫金融",
+  tagline: "掌握金融業如何導入 AI",
   /** 搜尋引擎讀到的關鍵詞（首頁結構化資料）。 */
   keywords: ["AI 新聞", "金融科技", "金融業 AI 導入", "金融監理", "AI 日報"] as string[],
   /**
@@ -172,7 +172,7 @@ export const ABOUT = {
   /** 頁面描述（搜尋結果、分享卡片）。 */
   description: `關於${SITE.name}：${SITE.description}`,
   /** 大標題：第一行正常顏色，第二行強調色。 */
-  headline: ["每天讀懂", "AI 如何改寫金融"] as [string, string],
+  headline: ["掌握金融業", "如何導入 AI"] as [string, string],
   /** 標題下面的一句話。{sources} 會換成即時的來源數（兩邊自動加空格，所以 {sources} 兩邊不寫空格）；統計沒取到時換成 sourcesFallback。 */
   lead: `替你盯著{sources}個來源，${EDITION_WHEN.daily} 出一份日報`,
   sourcesFallback: "十幾",
